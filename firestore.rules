@@ -45,8 +45,10 @@ service cloud.firestore {
       }
 
       // Questions
+      // Students must retrieve exam questions only through the trusted Exam API.
+      // This prevents direct Firestore reads from exposing correctAnswer fields.
       match /questions/{questionId} {
-        allow read: if signedIn();
+        allow read: if isAdmin();
         allow create, update, delete: if isAdmin();
       }
     }
