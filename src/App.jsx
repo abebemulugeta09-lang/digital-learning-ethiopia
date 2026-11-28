@@ -23,6 +23,7 @@ import Results from "./Results";
 import Certificates from "./Certificates";
 import CertificateVerification from "./CertificateVerification";
 import Admin from "./Admin";
+import EGovernance from "./EGovernance";
 
 const languages = {
   am: {
@@ -492,6 +493,13 @@ export default function App() {
         </button>
 
         <button
+          className={page === "egov" ? "active" : ""}
+          onClick={() => setPage("egov")}
+        >
+          {language === "en" ? "E-Governance" : language === "om" ? "E-Governance" : "ኢ-ገቨርናንስ"}
+        </button>
+
+        <button
           className={page === "results" ? "active" : ""}
           onClick={() => setPage("results")}
         >
@@ -542,6 +550,10 @@ export default function App() {
             profile={profile}
             language={language}
           />
+        )}
+
+        {page === "egov" && (
+          <EGovernance user={user} language={language} />
         )}
 
         {page === "results" && (
