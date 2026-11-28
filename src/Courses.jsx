@@ -18,6 +18,7 @@ writeBatch
 } from "firebase/firestore";
 
 import { db } from "./firebase";
+import EGovernance from "./EGovernance";
 import { getExamQuestions, submitExam, getLockedCourseIds } from "./examApi";
 
 const words = {
@@ -691,6 +692,12 @@ borderRadius: "6px", overflowWrap: "anywhere"
 </div>
 )}
 
+<article style={{ ...sectionStyle, border: "2px solid #2563eb" }}>
+<h3>{language === "en" ? "E-Governance Foundations" : language === "om" ? "Bu’uura E-Governance" : "የኢ-ገቨርናንስ መሠረታዊ ሥልጠና"}</h3>
+<p>{language === "en" ? "A complete 10-module course on digital public services, data governance, cybersecurity, transparency, and implementation in Ethiopia." : language === "om" ? "Koorsii moojuloota 10 qabu waa’ee tajaajila mootummaa dijitaalaa, bulchiinsa odeeffannoo, nageenya saayibarii, iftoomina fi hojiirra oolmaa Itoophiyaa." : "በዲጂታል የመንግሥት አገልግሎት፣ በመረጃ አስተዳደር፣ በሳይበር ደህንነት፣ በግልጽነትና በኢትዮጵያ አተገባበር ላይ የተዘጋጀ 10 ሞጁል ያለው ሙሉ ኮርስ።"}</p>
+<p>{language === "en" ? "10 lessons · 3 languages · Final knowledge check · 70% pass mark" : language === "om" ? "Moojuloota 10 · Afaanota 3 · Qormaata xumuraa · Qabxii darbuuf 70%" : "10 የትምህርት ክፍሎች · 3 ቋንቋዎች · የመጨረሻ ራስ-ምዘና · የማለፊያ ነጥብ 70%"}</p>
+<button type="button" onClick={() => { setMessage(""); setView("egov-course"); }}>{t.open}</button>
+</article>
 {visibleCourses.length === 0 && <p>{t.empty}</p>}
 {visibleCourses.map(course => (
 <article key={course.id} style={sectionStyle}>
@@ -711,6 +718,13 @@ borderRadius: "6px", overflowWrap: "anywhere"
 )}
 </article>
 ))}
+</>
+)}
+
+{view === "egov-course" && (
+<>
+<button type="button" onClick={goBack}>{t.back}</button>
+<EGovernance user={user} language={language} />
 </>
 )}
 
