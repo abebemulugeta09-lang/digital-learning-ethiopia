@@ -217,6 +217,12 @@ const quiz = [
     { am: "ሁሉንም መረጃ ያለ ዓላማ መሰብሰብ", en: "Collect all data without a purpose", om: "Kaayyoo malee odeeffannoo hunda walitti qabuu" },
     { am: "መረጃን ለማንኛውም ሰው ማስተላለፍ", en: "Share data with anyone", om: "Odeeffannoo nama kamiyyuu waliin qooduu" },
     { am: "የመረጃ ጥበቃን መተው", en: "Ignore data protection", om: "Eegumsa odeeffannoo dhiisuu" }
+  ], a: 0 },
+  { q: { am: "የመረጃ ምትኬ (backup) ዋና ዓላማ ምንድን ነው?", en: "What is the main purpose of a data backup?", om: "Kaayyoon guddaan kuusaa deeggarsa odeeffannoo maali?" }, o: [
+    { am: "መረጃ ሲጠፋ ወይም ሲበላሽ መመለስ እንዲቻል", en: "To restore information after loss or damage", om: "Odeeffannoon yeroo badu yookaan miidhamu deebisanii argachuuf" },
+    { am: "የይለፍ ቃል ለሁሉም ማጋራት", en: "To share passwords with everyone", om: "Jecha darbii nama hundaaf qooduu" },
+    { am: "የመረጃ ጥበቃን ማቆም", en: "To stop protecting data", om: "Eegumsa odeeffannoo dhaabuu" },
+    { am: "የአገልግሎት ጊዜን ማራዘም", en: "To increase service time", om: "Yeroo tajaajilaa dheeressuu" }
   ], a: 0 }
 
 ];
