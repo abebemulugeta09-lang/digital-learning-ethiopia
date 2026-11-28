@@ -157,8 +157,6 @@ const quiz = [
     { am: "በሎጎ ቀለም", en: "By logo colour", om: "Halluu asxaa dhaabbataatiin" },
     { am: "በሰነድ ብዛት ብቻ", en: "Only by the number of documents", om: "Baay’ina sanadaa qofaan" }
   ], a: 1 }
-];
-
 
   { q: { am: "የዲጂታል ክፍተትን ለመቀነስ ተገቢው እርምጃ የትኛው ነው?", en: "Which action helps reduce the digital divide?", om: "Tarkaanfiin kam addaan fageenya dijitaalaa hir’isa?" }, o: [
     { am: "አገልግሎትን በአንድ ቋንቋ ብቻ ማቅረብ", en: "Offering services in only one language", om: "Tajaajila afaan tokko qofaan kennuu" },
