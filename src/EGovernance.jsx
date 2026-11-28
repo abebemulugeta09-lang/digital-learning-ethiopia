@@ -88,6 +88,20 @@ const lessons = [
   }
 ];
 
+
+const activities = [
+ { am: "ተግባር፦ በወረዳዎ ውስጥ በወረቀት የሚከናወን አንድ አገልግሎት ይምረጡ። በዲጂታል እንዴት እንደሚቀየር እና ለዜጋው ምን ጥቅም እንደሚያመጣ ይጻፉ።", en: "Activity: Choose one paper-based service in your woreda. Describe how it could become digital and how this would benefit citizens.", om: "Shaakala: Tajaajila waraqaan kennamu tokko aanaa keessan keessaa filadhu. Akka dijitaalaatti jijjiiramu fi lammiileef faayidaa isaa ibsi." },
+ { am: "ተግባር፦ ለአንድ ዲጂታል አገልግሎት የዜጋ ፍላጎት፣ ግልጽነት፣ ተደራሽነትና የመረጃ ጥበቃ የሚያረጋግጡ 4 መስፈርቶችን ይዘርዝሩ።", en: "Activity: List four requirements that ensure citizen needs, transparency, accessibility, and data protection in a digital service.", om: "Shaakala: Tajaajila dijitaalaa tokko keessatti fedhii lammii, iftoomina, dhaqqabummaa fi eegumsa odeeffannoo mirkaneessan ulaagaalee afur tarreessi." },
+ { am: "ተግባር፦ የንግድ ፈቃድ ማመልከቻ፣ የሠራተኛ ሥልጠና መዝገብና የተቋማት መረጃ ልውውጥን በG2B፣ G2E ወይም G2G ይመድቡ።", en: "Activity: Classify a business licence application, staff training record, and inter-agency data exchange as G2B, G2E, or G2G.", om: "Shaakala: Iyyata hayyama daldalaa, galmee leenjii hojjettootaa fi odeeffannoo dhaabbilee gidduu jiru G2B, G2E yookaan G2Gtti ramadi." },
+ { am: "ተግባር፦ አንድ የወረዳ አገልግሎት የሚያልፍባቸውን ደረጃዎች ይሳሉ፤ የማያስፈልጉ ደረጃዎችን ለይተው ያስወግዱ።", en: "Activity: Map the steps in one woreda service, identify unnecessary steps, and propose a simpler user journey.", om: "Shaakala: Tarkaanfiiwwan tajaajila aanaa tokkoo kaasi; kan hin barbaachifne adda baasiitii adeemsa salphaa dhiyeessi." },
+ { am: "ተግባር፦ በአንድ የዜጋ ምዝገባ ሥርዓት ውስጥ የሚሰበሰቡ መረጃዎችን ይዘርዝሩ፤ ማን ማየትና ማሻሻል እንደሚችል ይወስኑ።", en: "Activity: List data collected in a citizen-registration system and define who may view or update each data item.", om: "Shaakala: Sirna galmee lammii keessatti odeeffannoo walitti qabamu tarreessi; eenyu ilaaluu fi haaromsuu akka danda’u murteessi." },
+ { am: "ተግባር፦ የማስገር ኢሜይል ምሳሌ ያስቡ። ሠራተኛው እንዴት ሊለየውና ለማን ሪፖርት ሊያደርግ እንደሚችል ይጻፉ።", en: "Activity: Consider a phishing email. Explain how an employee should recognize it and whom they should notify.", om: "Shaakala: Imeelii gowwoomsaa tokko yaadi. Hojjetaan akkamitti adda baasuu fi eenyuuf gabaasuu akka qabu ibsi." },
+ { am: "ተግባር፦ ለአንድ የመንግሥት ኦንላይን ክፍያ የማንነት ማረጋገጫ፣ የክፍያ ማረጋገጫና የቅሬታ መፍቻ ደረጃዎችን ይንደፉ።", en: "Activity: Design identity verification, payment confirmation, and complaint-resolution steps for an online government payment.", om: "Shaakala: Kaffaltii mootummaa toora interneetii irratti eenummaa mirkaneessuu, kaffaltii mirkaneessuu fi komii furuu qopheessi." },
+ { am: "ተግባር፦ ዜጎች በዲጂታል መንገድ አስተያየትና ቅሬታ እንዲያቀርቡ የሚያስችል ሂደት ይግለጹ።", en: "Activity: Describe a process that allows citizens to submit feedback and complaints digitally and track the response.", om: "Shaakala: Lammiileen yaada fi komii dijitaalaan dhiyeessanii deebii hordofuu akka danda’an adeemsa ibsi." },
+ { am: "ተግባር፦ ለአንድ ዲጂታል ፕሮጀክት የ3 ወር የሙከራ ዕቅድ፣ ኃላፊዎችና የስኬት መለኪያዎችን ያዘጋጁ።", en: "Activity: Prepare a three-month pilot plan for a digital project, including responsible roles and success measures.", om: "Shaakala: Pirojektii dijitaalaa tokkoof karoora yaalii ji'a sadii, itti gaafatamtootaa fi safartuu milkaa'inaa qopheessi." },
+ { am: "ተግባር፦ በአካባቢዎ ሊዲጂታል የሚደረግ አንድ አገልግሎት ይምረጡ፤ ቋንቋ፣ ኔትወርክ፣ ኤሌክትሪክ፣ ስልጠናና የጥገና ፍላጎት ያካተተ አጭር የትግበራ ዕቅድ ያቅርቡ።", en: "Activity: Select a local service to digitize and prepare a short implementation plan covering language, connectivity, power, training, and maintenance.", om: "Shaakala: Tajaajila naannoo kee keessaa dijitaala gochuuf filadhu; karoora gabaabaa afaan, interneetii, ibsaa, leenjii fi suphaa hammate qopheessi." }
+];
+
 const quiz = [
   { q: { am: "ኢ-ገቨርናንስ በዋናነት ምንን ይጠቀማል?", en: "What does e-governance primarily use?", om: "E-Governance irra caalaa maal fayyadama?" }, o: [
     { am: "የመረጃና የመገናኛ ቴክኖሎጂ", en: "Information and communication technology", om: "Teeknooloojii odeeffannoo fi qunnamtii" },
@@ -143,6 +157,70 @@ const quiz = [
     { am: "በሎጎ ቀለም", en: "By logo colour", om: "Halluu asxaa dhaabbataatiin" },
     { am: "በሰነድ ብዛት ብቻ", en: "Only by the number of documents", om: "Baay’ina sanadaa qofaan" }
   ], a: 1 }
+];
+
+
+  { q: { am: "የዲጂታል ክፍተትን ለመቀነስ ተገቢው እርምጃ የትኛው ነው?", en: "Which action helps reduce the digital divide?", om: "Tarkaanfiin kam addaan fageenya dijitaalaa hir’isa?" }, o: [
+    { am: "አገልግሎትን በአንድ ቋንቋ ብቻ ማቅረብ", en: "Offering services in only one language", om: "Tajaajila afaan tokko qofaan kennuu" },
+    { am: "ቀላል አጠቃቀም፣ ብዙ ቋንቋና ተደራሽነት ማረጋገጥ", en: "Ensuring usability, multiple languages, and accessibility", om: "Salphina, afaanota hedduu fi dhaqqabummaa mirkaneessuu" },
+    { am: "የአካል ጉዳተኞችን መተው", en: "Excluding people with disabilities", om: "Namoota qaama miidhamtoota hambisuu" },
+    { am: "የኢንተርኔት አገልግሎትን መገደብ", en: "Restricting internet access", om: "Interneetii daangessuu" }
+  ], a: 1 },
+  { q: { am: "የዳታ ጥራት የትኛውን ያካትታል?", en: "Which is an element of data quality?", om: "Qulqullina odeeffannoo keessaa kami?" }, o: [
+    { am: "ትክክለኛነትና ወቅታዊነት", en: "Accuracy and timeliness", om: "Sirrummaa fi yeroo isaa eeguu" },
+    { am: "የፋይል ቀለም", en: "File colour", om: "Halluu faayilaa" },
+    { am: "የማያ ብርሃን", en: "Screen brightness", om: "Ifa iskiriinii" },
+    { am: "የኮምፒውተር መጠን", en: "Computer size", om: "Hammamtaa kompiitaraa" }
+  ], a: 0 },
+  { q: { am: "የሥራ ሚና መሠረት የመዳረሻ ቁጥጥር ምን ያደርጋል?", en: "What does role-based access control do?", om: "To’annoon hayyama gahee hojii irratti hundaa’e maal godha?" }, o: [
+    { am: "ሁሉም ሰው ሁሉንም መረጃ እንዲያይ ያደርጋል", en: "Allows everyone to see all data", om: "Namni hundi odeeffannoo hunda akka argu godha" },
+    { am: "መዳረሻን በሥራ ሀላፊነት መሠረት ይገድባል", en: "Limits access according to job responsibilities", om: "Hayyama hojii irratti hundaa’uun daangessa" },
+    { am: "የይለፍ ቃልን ያስወግዳል", en: "Removes passwords", om: "Jecha darbii balleessa" },
+    { am: "ምትኬን ይሰርዛል", en: "Deletes backups", om: "Kuusaa deeggarsaa haqa" }
+  ], a: 1 },
+  { q: { am: "ዲጂታል ፊርማ በዋናነት ምንን ለማረጋገጥ ይረዳል?", en: "What does a digital signature primarily help verify?", om: "Mallattoon dijitaalaa irra caalaa maal mirkaneessa?" }, o: [
+    { am: "የሰነዱን ምንጭና ትክክለኛነት", en: "The document's origin and integrity", om: "Madda fi guutummaa sanadaa" },
+    { am: "የኮምፒውተሩን ቀለም", en: "The computer's colour", om: "Halluu kompiitaraa" },
+    { am: "የኢንተርኔት ፍጥነት", en: "Internet speed", om: "Saffisa interneetii" },
+    { am: "የሰነዱን መጠን ብቻ", en: "Only the document size", om: "Hammamtaa sanadaa qofa" }
+  ], a: 0 },
+  { q: { am: "ክፍት መንግሥት ምንን ያበረታታል?", en: "What does open government promote?", om: "Mootummaan banaamaan maal jajjabeessa?" }, o: [
+    { am: "የዜጎችን ተሳትፎና ተጠያቂነት", en: "Citizen participation and accountability", om: "Hirmaannaa lammiilee fi itti gaafatamummaa" },
+    { am: "መረጃን ያለ ምክንያት መደበቅ", en: "Hiding information without reason", om: "Sababa malee odeeffannoo dhoksuu" },
+    { am: "ቅሬታን መከልከል", en: "Rejecting complaints", om: "Komii diduu" },
+    { am: "ውሳኔን ከሕዝብ መደበቅ", en: "Hiding decisions from the public", om: "Murtii uummata irraa dhoksuu" }
+  ], a: 0 },
+  { q: { am: "የዲጂታል ፕሮጀክት ሙከራ (pilot) ለምን ይጠቅማል?", en: "Why is a pilot useful in a digital project?", om: "Yaaliin jalqabaa pirojektii dijitaalaa maaliif fayyada?" }, o: [
+    { am: "ችግሮችን በትንሽ ደረጃ ለመለየትና ለማሻሻል", en: "To identify and fix problems on a small scale", om: "Rakkoo sadarkaa xiqqaatti adda baasuu fi sirreessuuf" },
+    { am: "ሁሉንም አደጋ ለመጨመር", en: "To increase all risks", om: "Balaa hunda dabaluuf" },
+    { am: "ስልጠናን ለመተው", en: "To avoid training", om: "Leenjii dhiisuuf" },
+    { am: "ወጪን ሳይመዝኑ ለመጨመር", en: "To increase costs without assessment", om: "Baasii madaallii malee dabaluuf" }
+  ], a: 0 },
+  { q: { am: "የኦንላይን ክፍያ ሥርዓት ምን መያዝ አለበት?", en: "What should an online payment system include?", om: "Sirni kaffaltii toora interneetii maal qabaachuu qaba?" }, o: [
+    { am: "የክፍያ ማረጋገጫና የቅሬታ መፍቻ ሂደት", en: "Payment confirmation and dispute resolution", om: "Mirkaneessa kaffaltii fi furmaata komii" },
+    { am: "የማይታይ የክፍያ መዝገብ", en: "An invisible payment record", om: "Galmee kaffaltii hin mul’anne" },
+    { am: "የደህንነት ቁጥጥር አለመኖር", en: "No security controls", om: "To’annoo nageenyaa dhabuu" },
+    { am: "ያለ ማረጋገጫ ግብይት", en: "Transactions without verification", om: "Mirkaneessa malee daldaluu" }
+  ], a: 0 },
+  { q: { am: "የኢ-ገቨርናንስ ስኬትን ለመለካት ተገቢው መለኪያ የትኛው ነው?", en: "Which is a suitable measure of e-governance success?", om: "Safartuun milkaa’ina E-Governance kami?" }, o: [
+    { am: "የተጠቃሚ እርካታና የአገልግሎት ጊዜ", en: "User satisfaction and service time", om: "Quufinsa fayyadamaa fi yeroo tajaajilaa" },
+    { am: "የስርዓቱ የጀርባ ቀለም", en: "The system background colour", om: "Halluu duubbee sirnichaa" },
+    { am: "የቢሮ ግድግዳ ቁመት", en: "Office wall height", om: "Dheerina dallaa waajjiraa" },
+    { am: "የማስታወቂያ ብዛት ብቻ", en: "Only the number of announcements", om: "Baay’ina beeksisaa qofa" }
+  ], a: 0 },
+  { q: { am: "ዲጂታል ሥርዓት ሲዘጋጅ የአካባቢ ቋንቋዎችን ማካተት ለምን ያስፈልጋል?", en: "Why should local languages be included when designing a digital system?", om: "Sirna dijitaalaa yeroo qopheessinu afaanota naannoo maaliif hammachiisuu qabna?" }, o: [
+    { am: "አገልግሎቱን ለብዙ ዜጎች ተደራሽና ግልጽ ለማድረግ", en: "To make the service accessible and clear to more citizens", om: "Tajaajila lammiilee hedduuf dhaqqabamaa fi ifa gochuuf" },
+    { am: "የመረጃ ጥራትን ለመቀነስ", en: "To reduce data quality", om: "Qulqullina odeeffannoo hir’isuuf" },
+    { am: "አገልግሎትን ለማዘግየት", en: "To delay services", om: "Tajaajila harkisuuf" },
+    { am: "የዜጎችን ተሳትፎ ለመከልከል", en: "To prevent citizen participation", om: "Hirmaannaa lammiilee dhorkuuf" }
+  ], a: 0 },
+  { q: { am: "የግል መረጃ ሲሰበሰብ የትኛው ተግባር ትክክል ነው?", en: "What is the correct practice when collecting personal data?", om: "Odeeffannoo dhuunfaa yeroo walitti qabnu gochi sirrii kami?" }, o: [
+    { am: "ለተገለጸና ሕጋዊ ዓላማ አስፈላጊውን ብቻ መሰብሰብ", en: "Collect only what is needed for a stated lawful purpose", om: "Kaayyoo seera qabeessaaf kan barbaachisu qofa walitti qabuu" },
+    { am: "ሁሉንም መረጃ ያለ ዓላማ መሰብሰብ", en: "Collect all data without a purpose", om: "Kaayyoo malee odeeffannoo hunda walitti qabuu" },
+    { am: "መረጃን ለማንኛውም ሰው ማስተላለፍ", en: "Share data with anyone", om: "Odeeffannoo nama kamiyyuu waliin qooduu" },
+    { am: "የመረጃ ጥበቃን መተው", en: "Ignore data protection", om: "Eegumsa odeeffannoo dhiisuu" }
+  ], a: 0 }
+
 ];
 
 const ui = {
@@ -242,6 +320,7 @@ export default function EGovernance({ user, language = "am" }) {
               {completed.includes(lesson.id) && <span className="egov-done">{t.done}</span>}
             </div>
             {lesson.body[lang].map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+            <div className="egov-activity"><strong>{lang === "en" ? "Practical activity" : lang === "om" ? "Shaakala hojii" : "ተግባራዊ ልምምድ"}</strong><p>{activities[index][lang]}</p></div>
             <label className="egov-check">
               <input type="checkbox" checked={completed.includes(lesson.id)} onChange={event => toggleLesson(lesson.id, event.target.checked)} disabled={saving} />
               {completed.includes(lesson.id) ? t.done : t.complete}
