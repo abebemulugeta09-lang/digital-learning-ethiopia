@@ -632,7 +632,8 @@ clearCourseForm(); clearQuestionForm();
 }
 
 const visibleCourses = courses.filter(course =>
-showArchived ? course.isArchived === true : course.isArchived !== true
+course.id !== "e-governance-foundations-v1" &&
+(showArchived ? course.isArchived === true : course.isArchived !== true)
 );
 
 const fieldStyle = {
