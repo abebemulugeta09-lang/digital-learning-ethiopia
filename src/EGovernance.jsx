@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
+import { doc, getDoc, setDoc, updateDoc, serverTimestamp } from "firebase/firestore";
 import { db } from "./firebase";
 import { getExamQuestions, submitExam } from "./examApi";
 
@@ -104,9 +104,9 @@ const activities = [
 ];
 
 const ui = {
-  am: { intro: "ይህ ኮርስ የኢ-ገቨርናንስን መሠረታዊ ግንዛቤ፣ የዲጂታል አገልግሎት ንድፍ፣ የመረጃ ጥበቃና ተግባራዊ አተገባበርን ያስተምራል።", modules: "የትምህርት ሞጁሎች", complete: "ጨርሻለሁ", done: "ተጠናቋል", progress: "እድገት", quiz: "የመጨረሻ ሙከራ", submit: "መልሶችን አስገባ", retry: "እንደገና ሞክር", score: "ውጤት", pass: "አልፈሃል", fail: "ለማለፍ 70% ያስፈልጋል", mark: "የማለፊያ ውጤት", loading: "በመጫን ላይ...", saved: "እድገትህ ተቀምጧል።", error: "እድገትን ማስቀመጥ አልተቻለም።", note: "ጥያቄዎቹ ከደህንነቱ የፈተና አገልጋይ ይመጣሉ፤ መልሶች በServer ይመዘናሉ።", certificate: "ለዚህ ኮርስ ሰርተፊኬት አሰጣጥ አሁን አልተፈቀደም።", examUnavailable: "የፈተና ጥያቄዎች ገና አልተዘጋጁም።", examLoading: "የፈተና ጥያቄዎችን በመጫን ላይ...", manageQuestions: "የደህንነት የፈተና ጥያቄዎችን አስተዳድር", certificateCode: "የሰርተፊኬት ቁጥር" },
-  en: { intro: "This course introduces e-governance foundations, digital service design, data protection, and practical implementation.", modules: "Learning modules", complete: "Mark complete", done: "Completed", progress: "Progress", quiz: "Final knowledge check", submit: "Submit answers", retry: "Try again", score: "Score", pass: "Passed", fail: "A score of 70% is required", mark: "Pass mark", loading: "Loading...", saved: "Your progress has been saved.", error: "Could not save your progress.", note: "Questions are delivered by the secure exam service and graded on the server.", certificate: "Certificate issuance is currently disabled for this course.", examUnavailable: "Exam questions have not been configured yet.", examLoading: "Loading secure exam questions...", manageQuestions: "Manage secure exam questions", certificateCode: "Certificate code" },
-  om: { intro: "Koorsiin kun bu’uura E-Governance, saxaxa tajaajila dijitaalaa, eegumsa odeeffannoo fi hojiirra oolmaa barsiisa.", modules: "Moojuloota barnootaa", complete: "Xumurame mallatteessi", done: "Xumurameera", progress: "Adeemsa", quiz: "Qormaata beekumsaa xumuraa", submit: "Deebii ergi", retry: "Irra deebi’ii yaali", score: "Qabxii", pass: "Darbitteetta", fail: "Darbuuf 70% barbaachisa", mark: "Qabxii darbuuf", loading: "Fe'amaa jira...", saved: "Adeemsi barnootaa kee olkaa'ameera.", error: "Adeemsa olkaa'uun hin danda'amne.", note: "Gaaffileen tajaajila qormaataa nageenya qabu irraa dhufu; deebiin server irratti madaalama.", certificate: "Kenniinsi ragaa koorsii kanaaf yeroo ammaa hin dandeessifamne.", examUnavailable: "Gaaffileen qormaataa amma hin qophoofne.", examLoading: "Gaaffilee qormaataa fe'aa jira...", manageQuestions: "Gaaffilee qormaataa nageenya qaban bulchi", certificateCode: "Lakkoofsa ragaa" }
+  am: { intro: "ይህ ኮርስ የኢ-ገቨርናንስን መሠረታዊ ግንዛቤ፣ የዲጂታል አገልግሎት ንድፍ፣ የመረጃ ጥበቃና ተግባራዊ አተገባበርን ያስተምራል።", modules: "የትምህርት ሞጁሎች", complete: "ጨርሻለሁ", done: "ተጠናቋል", progress: "እድገት", quiz: "የመጨረሻ ሙከራ", submit: "መልሶችን አስገባ", retry: "እንደገና ሞክር", score: "ውጤት", pass: "አልፈሃል", fail: "ለማለፍ 70% ያስፈልጋል", mark: "የማለፊያ ውጤት", loading: "በመጫን ላይ...", saved: "እድገትህ ተቀምጧል።", error: "እድገትን ማስቀመጥ አልተቻለም።", note: "ጥያቄዎቹ ከደህንነቱ የፈተና አገልጋይ ይመጣሉ፤ መልሶች በServer ይመዘናሉ።", certificate: "ለዚህ ኮርስ ሰርተፊኬት አሰጣጥ አሁን አልተፈቀደም።", examUnavailable: "የፈተና ጥያቄዎች ገና አልተዘጋጁም።", examLoading: "የፈተና ጥያቄዎችን በመጫን ላይ...", manageQuestions: "የደህንነት የፈተና ጥያቄዎችን አስተዳድር", certificateCode: "የሰርተፊኬት ቁጥር", certificateToggle: "ማለፍ ሲቻል ኦፊሴላዊ ሰርተፊኬት ይስጥ" },
+  en: { intro: "This course introduces e-governance foundations, digital service design, data protection, and practical implementation.", modules: "Learning modules", complete: "Mark complete", done: "Completed", progress: "Progress", quiz: "Final knowledge check", submit: "Submit answers", retry: "Try again", score: "Score", pass: "Passed", fail: "A score of 70% is required", mark: "Pass mark", loading: "Loading...", saved: "Your progress has been saved.", error: "Could not save your progress.", note: "Questions are delivered by the secure exam service and graded on the server.", certificate: "Certificate issuance is currently disabled for this course.", examUnavailable: "Exam questions have not been configured yet.", examLoading: "Loading secure exam questions...", manageQuestions: "Manage secure exam questions", certificateCode: "Certificate code", certificateToggle: "Issue an official certificate when passed" },
+  om: { intro: "Koorsiin kun bu’uura E-Governance, saxaxa tajaajila dijitaalaa, eegumsa odeeffannoo fi hojiirra oolmaa barsiisa.", modules: "Moojuloota barnootaa", complete: "Xumurame mallatteessi", done: "Xumurameera", progress: "Adeemsa", quiz: "Qormaata beekumsaa xumuraa", submit: "Deebii ergi", retry: "Irra deebi’ii yaali", score: "Qabxii", pass: "Darbitteetta", fail: "Darbuuf 70% barbaachisa", mark: "Qabxii darbuuf", loading: "Fe'amaa jira...", saved: "Adeemsi barnootaa kee olkaa'ameera.", error: "Adeemsa olkaa'uun hin danda'amne.", note: "Gaaffileen tajaajila qormaataa nageenya qabu irraa dhufu; deebiin server irratti madaalama.", certificate: "Kenniinsi ragaa koorsii kanaaf yeroo ammaa hin dandeessifamne.", examUnavailable: "Gaaffileen qormaataa amma hin qophoofne.", examLoading: "Gaaffilee qormaataa fe'aa jira...", manageQuestions: "Gaaffilee qormaataa nageenya qaban bulchi", certificateCode: "Lakkoofsa ragaa", certificateToggle: "Yoo darbe ragaa ofiisaa kenni" }
 };
 
 export default function EGovernance({ user, language = "am", isAdmin = false, onManageExam }) {
@@ -120,6 +120,7 @@ export default function EGovernance({ user, language = "am", isAdmin = false, on
   const [examSaving, setExamSaving] = useState(false);
   const [examError, setExamError] = useState("");
   const [passingScore, setPassingScore] = useState(PASS_MARK);
+  const [certificateEnabled, setCertificateEnabled] = useState(false);
   const [saving, setSaving] = useState(false);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
@@ -166,6 +167,9 @@ export default function EGovernance({ user, language = "am", isAdmin = false, on
               createdAt: serverTimestamp(),
               updatedAt: serverTimestamp()
             });
+            setCertificateEnabled(false);
+          } else {
+            setCertificateEnabled(courseSnap.data().certificateEnabled === true);
           }
         }
         const data = await getExamQuestions(COURSE_ID);
@@ -204,6 +208,23 @@ export default function EGovernance({ user, language = "am", isAdmin = false, on
       setMessage(t.saved);
     } catch (error) {
       setCompleted(completed);
+      setMessage(error.message || t.error);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const updateCertificateSetting = async checked => {
+    if (!isAdmin || saving) return;
+    setSaving(true);
+    setMessage("");
+    try {
+      await updateDoc(doc(db, "courses", COURSE_ID), {
+        certificateEnabled: checked,
+        updatedAt: serverTimestamp()
+      });
+      setCertificateEnabled(checked);
+    } catch (error) {
       setMessage(error.message || t.error);
     } finally {
       setSaving(false);
@@ -267,8 +288,14 @@ export default function EGovernance({ user, language = "am", isAdmin = false, on
       <section className="egov-quiz">
         <h3>{t.quiz}</h3>
         <p>{t.note}</p>
-        {isAdmin && onManageExam && (
-          <button type="button" onClick={onManageExam}>{t.manageQuestions}</button>
+        {isAdmin && (
+          <div className="egov-admin-tools">
+            <label className="egov-check">
+              <input type="checkbox" checked={certificateEnabled} onChange={event => updateCertificateSetting(event.target.checked)} disabled={saving} />
+              {t.certificateToggle}
+            </label>
+            {onManageExam && <button type="button" onClick={onManageExam}>{t.manageQuestions}</button>}
+          </div>
         )}
         {examLoading ? (
           <p role="status">{t.examLoading}</p>
