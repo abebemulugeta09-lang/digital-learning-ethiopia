@@ -11,9 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Set up Java
@@ -33,10 +33,44 @@ jobs:
         env:
           ANDROID_RELEASE_KEYSTORE_BASE64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 }}
         run: |
-          test -n "$ANDROID_RELEASE_KEYSTORE_BASE64"
-          mkdir -p android/app
-          printf '%s' "$ANDROID_RELEASE_KEYSTORE_BASE64" | base64 --decode > android/app/release-key.jks
-          test -s android/app/release-key.jks
+          python3 - <<'PY'
+          import base64
+          import os
+          import re
+          from pathlib import Path
+
+          raw = os.environ.get("ANDROID_RELEASE_KEYSTORE_BASE64", "")
+          compact = re.sub(r"\s+", "", raw).replace("-", "+").replace("_", "/")
+
+          if not compact:
+              raise SystemExit("ANDROID_RELEASE_KEYSTORE_BASE64 is empty.")
+          if len(compact) != 6020:
+              raise SystemExit(
+                  f"Keystore secret length is {len(compact)} Base64 characters; expected 6020. "
+                  "The GitHub secret is incomplete or contains extra text. Re-save the full Base64 file."
+              )
+          if not re.fullmatch(r"[A-Za-z0-9+/]*={0,2}", compact):
+              raise SystemExit(
+                  "Keystore secret contains characters outside standard Base64. "
+                  "Copy the file contents only, without command text."
+              )
+
+          try:
+              decoded = base64.b64decode(compact, validate=True)
+          except Exception as exc:
+              raise SystemExit(f"Keystore secret is not valid Base64: {type(exc).__name__}") from None
+
+          if not decoded:
+              raise SystemExit("Decoded keystore is empty.")
+
+          output = Path("android/app/release-key.jks")
+          output.parent.mkdir(parents=True, exist_ok=True)
+          output.write_bytes(decoded)
+          print(
+              f"Keystore Base64 accepted: {len(compact)} characters; "
+              f"decoded file size: {len(decoded)} bytes."
+          )
+          PY
       - name: Configure Gradle release signing
         run: |
           python3 - <<'PY'
@@ -96,7 +130,7 @@ jobs:
                 store.load(in, storePassword.toCharArray());
               } catch (Exception e) {
                 throw new IllegalStateException(
-                    "Keystore could not be opened as PKCS12: check Base64 file and STORE_PASSWORD.", e);
+                    "Keystore could not be opened as PKCS12: check STORE_PASSWORD or confirm the uploaded Base64 belongs to the local keystore.", e);
               }
 
               if (!store.containsAlias(alias)) {
