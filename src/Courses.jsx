@@ -50,7 +50,7 @@ passed: "አልፈሃል", failed: "አላለፍክም", certificate: "ሰርተ
 student: "ተማሪ", date: "ቀን", correctCount: "ትክክለኛ መልሶች",
 totalQuestions: "ጠቅላላ ጥያቄዎች",
 confirmDelete: "ይህን ነገር ማስወገድ ትፈልጋለህ?",
-confirmArchive: "ይህን ኮርስ ወደ ማህደር ማስገባት ትፈልጋለህ?",
+confirmArchive: "ይህን ትምህርት ከንቁ ዝርዝር ማስወገድ ትፈልጋለህ? በማህደር ውስጥ ይቀመጣል።",
 added: "ተጨምሯል።", updated: "ተስተካክሏል።",
 deleted: "ተወግዷል።", archived: "ወደ ማህደር ገብቷል።",
 error: "ስህተት ተፈጥሯል።", required: "እባክህ አስፈላጊውን መረጃ ሙላ።",
@@ -85,7 +85,7 @@ result: "Exam Result", score: "Your Score", passed: "Passed",
 failed: "Failed", certificate: "Certificate", student: "Student",
 date: "Date", correctCount: "Correct Answers", totalQuestions: "Total Questions",
 confirmDelete: "Are you sure you want to remove this item?",
-confirmArchive: "Are you sure you want to archive this course?",
+confirmArchive: "Remove this course from the active list? It will be kept in the archive.",
 added: "Added successfully.", updated: "Updated successfully.",
 deleted: "Removed successfully.", archived: "Course archived successfully.",
 error: "An error occurred.", required: "Please complete all required fields.",
@@ -348,9 +348,9 @@ passingScore: score, certificateEnabled, isArchived: false, updatedAt: serverTim
 try {
 if (editingCourse) {
 await setDoc(doc(db, "courses", editingCourse.id), data, { merge: true });
-setCourses(previous => previous.map(course =>
-course.id === editingCourse.id ? { ...course, ...data } : course
-));
+setCourses(previous => previous.some(course => course.id === editingCourse.id)
+? previous.map(course => course.id === editingCourse.id ? { ...course, ...data } : course)
+: [...previous, { ...editingCourse, ...data }]);
 setMessage(t.updated);
 } else {
 const newData = { ...data, createdBy: user.uid, createdAt: serverTimestamp() };
@@ -580,9 +580,9 @@ if (!admin || !window.confirm(t.confirmArchive)) return;
 setSaving(true); setMessage("");
 try {
 await setDoc(doc(db, "courses", courseId), { isArchived: true, updatedAt: serverTimestamp() }, { merge: true });
-setCourses(previous => previous.map(course =>
-course.id === courseId ? { ...course, isArchived: true } : course
-));
+setCourses(previous => previous.some(course => course.id === courseId)
+? previous.map(course => course.id === courseId ? { ...course, isArchived: true } : course)
+: [...previous, { id: courseId, isArchived: true }]);
 if (selected?.id === courseId) { setSelected(null); setView("courses"); }
 setMessage(t.archived);
 } catch (error) {
@@ -597,9 +597,9 @@ if (!admin) return;
 setSaving(true); setMessage("");
 try {
 await setDoc(doc(db, "courses", courseId), { isArchived: false, updatedAt: serverTimestamp() }, { merge: true });
-setCourses(previous => previous.map(course =>
-course.id === courseId ? { ...course, isArchived: false } : course
-));
+setCourses(previous => previous.some(course => course.id === courseId)
+? previous.map(course => course.id === courseId ? { ...course, isArchived: false } : course)
+: [...previous, { id: courseId, isArchived: false }]);
 setMessage(t.updated);
 } catch (error) {
 setMessage(error.message || t.error);
