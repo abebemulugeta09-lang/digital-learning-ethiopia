@@ -197,7 +197,8 @@ export default function EGovernance({ user, language = "am", isAdmin = false, on
 
   const percent = useMemo(() => Math.round((completed.length / lessons.length) * 100), [completed]);
   const toggleLesson = async (lessonId, checked) => {
-    const next = checked ? [...new Set([...completed, lessonId])] : completed.filter(id => id !== lessonId);
+    if (!checked || saving || completed.includes(lessonId)) return;
+    const next = [...new Set([...completed, lessonId])];
     setCompleted(next);
     setSaving(true);
     setMessage("");
@@ -208,6 +209,7 @@ export default function EGovernance({ user, language = "am", isAdmin = false, on
         courseTitle: "የኢ-ገቨርናንስ መሠረታዊ ሥልጠና",
         totalLessons: lessons.length,
         completedLessonIds: next,
+        lastLessonCompletedAt: serverTimestamp(),
         lastAccessedAt: serverTimestamp(),
         updatedAt: serverTimestamp()
       }, { merge: true });
