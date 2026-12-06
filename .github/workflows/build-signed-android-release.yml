@@ -40,7 +40,7 @@ jobs:
           from pathlib import Path
 
           raw = os.environ.get("ANDROID_RELEASE_KEYSTORE_BASE64", "")
-          compact = re.sub(r"\\s+", "", raw).replace("-", "+").replace("_", "/")
+          compact = re.sub(r"\s+", "", raw).replace("-", "+").replace("_", "/")
 
           if not compact:
               raise SystemExit("ANDROID_RELEASE_KEYSTORE_BASE64 is empty.")
@@ -93,8 +93,8 @@ jobs:
               1,
           )
           source, count = re.subn(
-              r"(buildTypes\\s*\\{\\s*release\\s*\\{)",
-              r"\\1\\n            signingConfig signingConfigs.release",
+              r"(buildTypes\s*\{\s*release\s*\{)",
+              r"\1\n            signingConfig signingConfigs.release",
               source,
               count=1,
           )
