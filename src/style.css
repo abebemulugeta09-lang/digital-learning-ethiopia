@@ -419,3 +419,114 @@ input[type="radio"] {
   .egov-module, .egov-quiz { padding: 14px; }
   .egov-module-heading h4 { min-width: 180px; }
 }
+
+
+/* Public multilingual landing page */
+.auth-page {
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 48px);
+}
+.auth-layout {
+  width: min(1080px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+.public-intro {
+  color: #fff;
+  padding: 18px 0;
+}
+.public-badge {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 30px;
+  background: rgba(255,255,255,.12);
+  font-size: 14px;
+  font-weight: 700;
+}
+.public-intro h1 {
+  max-width: 650px;
+  margin: 22px 0 14px;
+  color: #fff;
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.2;
+}
+.public-description {
+  max-width: 620px;
+  color: rgba(255,255,255,.9);
+  font-size: 17px;
+  line-height: 1.85;
+}
+.public-benefits {
+  display: grid;
+  gap: 13px;
+  margin: 26px 0;
+  padding: 0;
+  list-style: none;
+}
+.public-benefits li {
+  position: relative;
+  padding-left: 30px;
+  color: #fff;
+  line-height: 1.65;
+}
+.public-benefits li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.18);
+  font-weight: 800;
+}
+.public-cta {
+  margin: 4px 0 12px;
+  padding: 14px 22px;
+  background: #fff;
+  color: #123d78;
+  font-weight: 800;
+}
+.public-cta:hover {
+  background: #eaf2ff;
+  color: #0d3d91;
+}
+.public-note {
+  max-width: 560px;
+  color: rgba(255,255,255,.76);
+  font-size: 13px;
+  line-height: 1.7;
+}
+@media (max-width: 760px) {
+  .auth-layout {
+    max-width: 500px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .public-intro {
+    padding: 8px 4px;
+  }
+  .public-intro h1 {
+    margin-top: 14px;
+    font-size: clamp(29px, 8vw, 40px);
+  }
+  .public-description {
+    font-size: 15px;
+  }
+  .public-benefits {
+    gap: 9px;
+    margin: 18px 0;
+  }
+  .public-note {
+    margin-bottom: 0;
+  }
+  .auth-card {
+    max-width: none;
+  }
+}

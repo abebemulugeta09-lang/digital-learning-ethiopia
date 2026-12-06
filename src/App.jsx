@@ -40,6 +40,15 @@ const languages = {
     logout: "ውጣ",
     loading: "በመጫን ላይ...",
     welcome: "እንኳን ወደ ትምህርት ስርዓታችን በደህና መጡ",
+    heroTitle: "ትምህርት ለሁሉም፣ በነፃ",
+    heroDescription: "በDigital Learning Ethiopia በራስዎ ፍጥነት ይማሩ፣ እውቀትዎን ይፈትኑ፣ እድገትዎንም ይከታተሉ።",
+    freeLabel: "ነፃ የትምህርት መድረክ",
+    benefitCourses: "የተለያዩ ኮርሶችና የትምህርት ይዘቶች",
+    benefitExams: "የእውቀት ፈተናና የውጤት ክትትል",
+    benefitLanguages: "አማርኛ፣ English እና Afaan Oromoo",
+    benefitCertificates: "ብቁ ለሆኑ ኮርሶች ሰርተፊኬት",
+    getStarted: "ነፃ መለያ ፍጠር",
+    publicNote: "ለግለሰቦችና ለተቋማት የተዘጋጀ የዲጂታል ትምህርት መድረክ።",
     show: "አሳይ",
     hide: "ደብቅ",
     forgot: "የይለፍ ቃል ረሳሁ",
@@ -79,6 +88,15 @@ const languages = {
     logout: "Sign out",
     loading: "Loading...",
     welcome: "Welcome to our learning platform",
+    heroTitle: "Learning for everyone, free",
+    heroDescription: "Learn at your own pace, test your knowledge, and track your progress with Digital Learning Ethiopia.",
+    freeLabel: "Free learning platform",
+    benefitCourses: "A range of courses and learning materials",
+    benefitExams: "Knowledge assessments and result tracking",
+    benefitLanguages: "Amharic, English, and Afaan Oromoo",
+    benefitCertificates: "Certificates for eligible courses",
+    getStarted: "Create a free account",
+    publicNote: "A digital learning platform designed for individuals and institutions.",
     show: "Show",
     hide: "Hide",
     forgot: "Forgot password?",
@@ -118,6 +136,15 @@ const languages = {
     logout: "Ba'i",
     loading: "Fe'amaa jira...",
     welcome: "Gara sirna barnootaa keenyaatti baga nagaan dhuftan",
+    heroTitle: "Barnoota hundaaf, bilisaan",
+    heroDescription: "Digital Learning Ethiopia irratti saffisa keessaniin baradhaa, beekumsa keessan qormaataan mirkaneeffadhaa, guddina keessan hordofaa.",
+    freeLabel: "Waltajjii barnootaa bilisaa",
+    benefitCourses: "Koorsiiwwan fi qabiyyee barnootaa adda addaa",
+    benefitExams: "Qormaata beekumsaa fi hordoffii bu'aa",
+    benefitLanguages: "Afaan Oromoo, Afaan Amaaraa fi English",
+    benefitCertificates: "Ragaa koorsiiwwan ulaagaa guutaniif",
+    getStarted: "Herrega bilisaa banadhu",
+    publicNote: "Waltajjii barnootaa dijitaalaa namoota dhuunfaa fi dhaabbileeef qophaa'e.",
     show: "Agarsiisi",
     hide: "Dhoksi",
     forgot: "Jecha darbii irraanfatte?",
@@ -345,7 +372,27 @@ export default function App() {
   if (!user) {
     return (
       <main className="auth-page">
-        <section className="auth-card">
+        <div className="auth-layout">
+          <section className="public-intro">
+            <span className="public-badge">{t.freeLabel}</span>
+            <h1>{t.heroTitle}</h1>
+            <p className="public-description">{t.heroDescription}</p>
+            <ul className="public-benefits">
+              <li>{t.benefitCourses}</li>
+              <li>{t.benefitExams}</li>
+              <li>{t.benefitLanguages}</li>
+              <li>{t.benefitCertificates}</li>
+            </ul>
+            <button className="public-cta" type="button" onClick={() => {
+              setIsRegister(true);
+              setMessage("");
+              setPassword("");
+            }}>
+              {t.getStarted}
+            </button>
+            <p className="public-note">{t.publicNote}</p>
+          </section>
+          <section className="auth-card">
           <h1>{t.title}</h1>
 
           <select
@@ -427,7 +474,8 @@ export default function App() {
           </button>
 
           {message && <p role="alert">{message}</p>}
-        </section>
+          </section>
+        </div>
       </main>
     );
   }
