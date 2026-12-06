@@ -148,6 +148,12 @@ export default function EGovernance({ user, language = "am", isAdmin = false, on
   useEffect(() => {
     let active = true;
     async function initializeSecureExam() {
+      if (!isAdmin && !lessons.every(lesson => completed.includes(lesson.id))) {
+        setExamQuestions([]);
+        setExamLoading(false);
+        return;
+      }
+      setExamLoading(true);
       try {
         if (isAdmin) {
           const courseRef = doc(db, "courses", COURSE_ID);
@@ -185,7 +191,7 @@ export default function EGovernance({ user, language = "am", isAdmin = false, on
     }
     initializeSecureExam();
     return () => { active = false; };
-  }, [isAdmin, user.uid]);
+  }, [isAdmin, user.uid, completed]);
 
 
 
