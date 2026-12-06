@@ -99,13 +99,13 @@ export default function StrategicPlanning({user,language="am",isAdmin=false,onMa
  const [examLoading,setExamLoading]=useState(false);
  useEffect(()=>{let alive=true;(async()=>{try{if(isAdmin){await setDoc(doc(db,"courses",COURSE_ID),{title:"የእቅድ፣ የስትራቴጂክ እቅድና የካስኬዲንግ ሥልጠና",titleEn:"Planning, Strategic Planning and Cascading",titleOm:"Karoora, Karoora Tarsiimoo fi Cascading",description:"የእቅድና የካስኬዲንግ ሙሉ ሥልጠና",descriptionEn:"Comprehensive planning and cascading course",descriptionOm:"Koorsii guutuu karooraa fi cascading",passingScore:70,certificateEnabled:false,isArchived:false,updatedAt:serverTimestamp()},{merge:true});}if(user?.uid){const snap=await getDoc(doc(db,"courseProgress",user.uid+"_"+COURSE_ID));if(alive&&snap.exists()){const ids=snap.data().completedLessonIds;setCompleted(Array.isArray(ids)?ids:[]);}}}catch(e){if(alive)setMessage(t.error);}finally{if(alive)setLoading(false);}})();return()=>{alive=false;};},[user?.uid,isAdmin]);
  async function markComplete(id){if(!user?.uid||completed.includes(id))return;const next=[...new Set([...completed,id])];setCompleted(next);try{await setDoc(doc(db,"courseProgress",user.uid+"_"+COURSE_ID),{userId:user.uid,courseId:COURSE_ID,courseTitle:modules[0].title.am,totalLessons:modules.length,completedLessonIds:next,lastAccessedAt:serverTimestamp(),updatedAt:serverTimestamp()},{merge:true});setMessage(t.saved);}catch(e){setCompleted(completed);setMessage(t.error);}}
- async function loadExam(){if(completed.length!==modules.length||!modules.every(m=>completed.includes(m.id))){setExamError(t.locked);return;}setExamLoading(true);setExamError("");try{const data=await getExamQuestions(COURSE_ID);setExamQuestions(Array.isArray(data.questions)?data.questions:[]);if(!data.questions?.length)setExamError(t.noExam);}catch(e){setExamError(e.message||t.noExam);}finally{setExamLoading(false);}}
+ async function loadExam(){if(completedCount!==modules.length){setExamError(t.locked);return;}setExamLoading(true);setExamError("");try{const data=await getExamQuestions(COURSE_ID);setExamQuestions(Array.isArray(data.questions)?data.questions:[]);if(!data.questions?.length)setExamError(t.noExam);}catch(e){setExamError(e.message||t.noExam);}finally{setExamLoading(false);}}
  async function submit(event){event.preventDefault();if(examQuestions.some(q=>!answers[q.id])){setExamError(lang==="am"?"እባክህ ሁሉንም ጥያቄዎች መልስ።":"Please answer every question.");return;}setExamLoading(true);try{const result=await submitExam(COURSE_ID,answers,lang);setExamResult(result);setExamError("");}catch(e){setExamError(e.message||t.error);}finally{setExamLoading(false);}}
  if(loading)return <section><p>{t.loading}</p></section>;
- const percent=Math.round(completed.length/modules.length*100);
+ const completedCount=modules.filter(m=>completed.includes(m.id)).length;const percent=Math.round(completedCount/modules.length*100);
  return <section className="course-detail">
  <h2>{lang==="en"?"Planning, Strategic Planning and Cascading":lang==="om"?"Karoora, Karoora Tarsiimoo fi Cascading":"የእቅድ፣ የስትራቴጂክ እቅድና የካስኬዲንግ ሥልጠና"}</h2>
- <p>{t.intro}</p><p><strong>{t.progress}: {percent}% ({completed.length}/{modules.length})</strong></p>
+ <p>{t.intro}</p><p><strong>{t.progress}: {percent}% ({completedCount}/{modules.length})</strong></p>
  <progress value={percent} max="100" style={{width:"100%"}}/>
  {message&&<p role="status">{message}</p>}
  <h3>{t.modules}</h3>
@@ -120,7 +120,7 @@ export default function StrategicPlanning({user,language="am",isAdmin=false,onMa
  <section style={{border:"1px solid #dbe2ea",borderRadius:"10px",padding:"16px",marginTop:"20px"}}>
  <h3>{t.exam} · 70%</h3><p>{t.certificate}</p>
  {isAdmin&&<button type="button" onClick={onManageExam}>{t.manage}</button>}
- {!isAdmin&&percent<100&&<p role="status">{t.locked} · {completed.length}/{modules.length}</p>}
+ {!isAdmin&&percent<100&&<p role="status">{t.locked} · {completedCount}/{modules.length}</p>}
  {!isAdmin&&percent===100&&<button type="button" onClick={loadExam} disabled={examLoading}>{examLoading?t.loading:t.exam}</button>}
  {examError&&<p role="alert">{examError}</p>}
  {examQuestions.length>0&&!isAdmin&&percent===100&&<form onSubmit={submit}>{examQuestions.map((q,i)=>{const questionText=lang==="en"?(q.questionEn||q.question):lang==="om"?(q.questionOm||q.question):q.question;const optionSet=lang==="en"?(q.optionsEn||q.options):lang==="om"?(q.optionsOm||q.options):q.options;return <fieldset key={q.id}><legend>{i+1}. {questionText}</legend>{["A","B","C","D"].map(k=><label key={k} style={{display:"block",padding:"5px"}}><input type="radio" name={q.id} value={k} checked={answers[q.id]===k} onChange={e=>setAnswers(v=>({...v,[q.id]:e.target.value}))}/>{k}. {optionSet?.[k]}</label>)}</fieldset>;})}<button type="submit" disabled={examLoading}>{t.submit}</button></form>}
