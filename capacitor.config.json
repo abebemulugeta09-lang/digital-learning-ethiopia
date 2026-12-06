@@ -1,0 +1,8 @@
+{
+  "appId": "et.dle.digitallearning",
+  "appName": "Digital Learning Ethiopia",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
