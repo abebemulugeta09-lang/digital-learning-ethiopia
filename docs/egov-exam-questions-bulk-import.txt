@@ -1,87 +1,87 @@
 Question: ኢ-ገቨርናንስ በዋናነት ምንን ያመለክታል?
 QuestionEn: What does e-governance primarily mean?
 QuestionOm: E-Governance irra caalaa maal jechuu dha?
-A: መንግሥት ድረ-ገጽ መክፈት ብቻ
+A: የመንግሥትን ሥራ ለግል ድርጅቶች ማስረከብ
 B: ቴክኖሎጂን በመጠቀም የመንግሥት አገልግሎትና አሠራርን ማሻሻል
 C: የወረቀት ሰነዶችን በሙሉ ማጥፋት
-D: የመንግሥትን ሥራ ለግል ድርጅቶች ማስረከብ
-AEn: Opening a government website only
+D: መንግሥት ድረ-ገጽ መክፈት ብቻ
+AEn: Transferring all government work to private companies
 BEn: Improving public services and government operations through technology
 CEn: Eliminating all paper documents
-DEn: Transferring all government work to private companies
-AOm: Marsariitii mootummaa qofa banuu
+DEn: Opening a government website only
+AOm: Hojii mootummaa hunda dhaabbilee dhuunfaaf kennuu
 BOm: Teeknooloojii fayyadamuun tajaajila uummataa fi hojii mootummaa fooyyessuu
 COm: Sanadoota waraqaa hunda balleessuu
-DOm: Hojii mootummaa hunda dhaabbilee dhuunfaaf kennuu
-Correct: B
+DOm: Marsariitii mootummaa qofa banuu
+Correct: D
 
 Question: የኢ-ገቨርናንስ ዋና ዓላማ የትኛው ነው?
 QuestionEn: Which is a central objective of e-governance?
 QuestionOm: Kaayyoon ijoo E-Governance isa kami?
-A: አገልግሎትን ፈጣን፣ ተደራሽና ተጠያቂ ማድረግ
+A: ሁሉንም ውሳኔዎች በአንድ ቢሮ ማሰባሰብ
 B: የዜጎችን ተሳትፎ መቀነስ
 C: የመረጃ ልውውጥን ማቆም
-D: ሁሉንም ውሳኔዎች በአንድ ቢሮ ማሰባሰብ
-AEn: Making services faster, accessible, and accountable
+D: አገልግሎትን ፈጣን፣ ተደራሽና ተጠያቂ ማድረግ
+AEn: Centralizing every decision in one office
 BEn: Reducing citizen participation
 CEn: Stopping information exchange
-DEn: Centralizing every decision in one office
-AOm: Tajaajila saffisaa, dhaqqabamaa fi itti gaafatamummaa qabu gochuu
+DEn: Making services faster, accessible, and accountable
+AOm: Murtii hunda waajjira tokko keessatti kuusuu
 BOm: Hirmaannaa lammiilee hir'isuu
 COm: Waljijjiirraa odeeffannoo dhaabuu
-DOm: Murtii hunda waajjira tokko keessatti kuusuu
-Correct: A
+DOm: Tajaajila saffisaa, dhaqqabamaa fi itti gaafatamummaa qabu gochuu
+Correct: D
 
 Question: G2C የሚለው የኢ-ገቨርናንስ ሞዴል ምንን ይወክላል?
 QuestionEn: What does the G2C e-governance model represent?
 QuestionOm: G2C jechuun maal agarsiisa?
 A: መንግሥት ለንግድ
-B: መንግሥት ለሠራተኛ
+B: መንግሥት ለመንግሥት
 C: መንግሥት ለዜጋ
-D: መንግሥት ለመንግሥት
+D: መንግሥት ለሠራተኛ
 AEn: Government to Business
-BEn: Government to Employee
+BEn: Government to Government
 CEn: Government to Citizen
-DEn: Government to Government
+DEn: Government to Employee
 AOm: Mootummaa irraa gara daldalaatti
-BOm: Mootummaa irraa gara hojjetaa
+BOm: Mootummaa irraa gara mootummaa
 COm: Mootummaa irraa gara lammii
-DOm: Mootummaa irraa gara mootummaa
-Correct: C
+DOm: Mootummaa irraa gara hojjetaa
+Correct: D
 
 Question: በG2G አገልግሎት ውስጥ ዋናው ትኩረት ምንድን ነው?
 QuestionEn: What is the main focus of G2G services?
 QuestionOm: Tajaajila G2G keessatti xiyyeeffannoon guddaan maal irratti?
 A: ዜጎች መዝናኛ እንዲያገኙ ማድረግ
-B: በመንግሥት ተቋማት መካከል መረጃና አገልግሎት ማስተባበር
+B: የዜጎችን የግል መለያ በይፋ ማሳየት
 C: የግል ንግድ ማስተዳደር
-D: የዜጎችን የግል መለያ በይፋ ማሳየት
+D: በመንግሥት ተቋማት መካከል መረጃና አገልግሎት ማስተባበር
 AEn: Providing entertainment to citizens
-BEn: Coordinating information and services between government institutions
+BEn: Publicly displaying citizens' personal identifiers
 CEn: Managing private businesses
-DEn: Publicly displaying citizens' personal identifiers
+DEn: Coordinating information and services between government institutions
 AOm: Lammiileen bashannana akka argatan gochuu
-BOm: Dhaabbilee mootummaa gidduutti odeeffannoo fi tajaajila qindeessuu
+BOm: Eenyummaa dhuunfaa lammiilee ifatti agarsiisuu
 COm: Daldala dhuunfaa bulchuu
-DOm: Eenyummaa dhuunfaa lammiilee ifatti agarsiisuu
-Correct: B
+DOm: Dhaabbilee mootummaa gidduutti odeeffannoo fi tajaajila qindeessuu
+Correct: D
 
 Question: ዲጂታል አገልግሎት ሲነደፍ ቅድሚያ ሊሰጠው የሚገባው ምንድን ነው?
 QuestionEn: What should be prioritized when designing a digital public service?
 QuestionOm: Tajaajila uummataa dijitaalaa yeroo saxaxnu maal dursuu qabna?
 A: የተጠቃሚውን ፍላጎትና የአጠቃቀም ቀላልነት
 B: በጣም ብዙ የማይጠቅሙ ደረጃዎችን
-C: በአንድ የመሣሪያ ዓይነት ብቻ መሥራት
-D: የተጠቃሚውን ግብረመልስ መተው
+C: የተጠቃሚውን ግብረመልስ መተው
+D: በአንድ የመሣሪያ ዓይነት ብቻ መሥራት
 AEn: User needs and ease of use
 BEn: A large number of unnecessary steps
-CEn: Working on only one device type
-DEn: Ignoring user feedback
+CEn: Ignoring user feedback
+DEn: Working on only one device type
 AOm: Fedhii fayyadamaa fi salphina itti fayyadamaa
 BOm: Tarkaanfiiwwan hin barbaachifne baay'ee dabalu
-COm: Gosa meeshaa tokko qofa irratti hojjechuu
-DOm: Yaada fayyadamaa tuffachuu
-Correct: A
+COm: Yaada fayyadamaa tuffachuu
+DOm: Gosa meeshaa tokko qofa irratti hojjechuu
+Correct: D
 
 Question: በዲጂታል አገልግሎት ውስጥ የሥራ ሂደትን ካርታ ማድረግ ለምን ይጠቅማል?
 QuestionEn: Why is mapping a workflow useful in a digital service project?
