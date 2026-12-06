@@ -91,12 +91,12 @@ jobs:
                 throw new IllegalStateException("One or more signing secrets are empty.");
               }
 
-              KeyStore store = KeyStore.getInstance("JKS");
+              KeyStore store = KeyStore.getInstance("PKCS12");
               try (FileInputStream in = new FileInputStream("android/app/release-key.jks")) {
                 store.load(in, storePassword.toCharArray());
               } catch (Exception e) {
                 throw new IllegalStateException(
-                    "Keystore could not be opened: check STORE_PASSWORD and Base64 file.", e);
+                    "Keystore could not be opened as PKCS12: check Base64 file and STORE_PASSWORD.", e);
               }
 
               if (!store.containsAlias(alias)) {
