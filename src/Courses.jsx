@@ -255,6 +255,7 @@ const [courseDescriptionOm, setCourseDescriptionOm] = useState("");
 const [passingScore, setPassingScore] = useState("70");
 const [certificateEnabled, setCertificateEnabled] = useState(false);
 const [editingCourse, setEditingCourse] = useState(null);
+const [courseLanguageTab, setCourseLanguageTab] = useState("am");
 
 const [lessonTitle, setLessonTitle] = useState("");
 const [lessonTitleEn, setLessonTitleEn] = useState("");
@@ -293,6 +294,7 @@ function clearCourseForm() {
 setCourseTitle(""); setCourseDescription("");
 setCourseTitleEn(""); setCourseDescriptionEn("");
 setCourseTitleOm(""); setCourseDescriptionOm("");
+setCourseLanguageTab("am");
 setPassingScore("70"); setCertificateEnabled(false); setEditingCourse(null);
 }
 
@@ -368,6 +370,7 @@ setSaving(false);
 
 function startEditCourse(course) {
 setEditingCourse(course);
+setCourseLanguageTab("am");
 setCourseTitle(course.title || ""); setCourseDescription(course.description || "");
 setCourseTitleEn(course.titleEn || ""); setCourseDescriptionEn(course.descriptionEn || "");
 setCourseTitleOm(course.titleOm || ""); setCourseDescriptionOm(course.descriptionOm || "");
@@ -686,15 +689,45 @@ borderRadius: "6px", overflowWrap: "anywhere"
 {admin && (
 <form onSubmit={saveCourse} style={{ ...sectionStyle, marginBottom: "25px" }}>
 <h3>{editingCourse ? t.edit : t.addCourse}</h3>
-<h4>{t.title}</h4>
-<input style={fieldStyle} value={courseTitle} onChange={e => setCourseTitle(e.target.value)} placeholder={t.title} required />
-<textarea style={fieldStyle} value={courseDescription} onChange={e => setCourseDescription(e.target.value)} placeholder={t.description} rows={3} />
-<h4>{t.titleEn}</h4>
-<input style={fieldStyle} value={courseTitleEn} onChange={e => setCourseTitleEn(e.target.value)} placeholder={t.titleEn} required />
-<textarea style={fieldStyle} value={courseDescriptionEn} onChange={e => setCourseDescriptionEn(e.target.value)} placeholder={t.descriptionEn} rows={3} />
-<h4>{t.titleOm}</h4>
-<input style={fieldStyle} value={courseTitleOm} onChange={e => setCourseTitleOm(e.target.value)} placeholder={t.titleOm} required />
-<textarea style={fieldStyle} value={courseDescriptionOm} onChange={e => setCourseDescriptionOm(e.target.value)} placeholder={t.descriptionOm} rows={3} />
+<div style={{ margin: "12px 0 16px" }}>
+<p style={{ margin: "0 0 10px", color: "#475569" }}>
+{language === "en" ? "Enter the title and description in each language. Your entries stay saved while you switch tabs." : language === "om" ? "Mata duree fi ibsa afaan hunda keessatti galchi. Yeroo caancala jijjiirtu odeeffannoon kee ni tura." : "በእያንዳንዱ ቋንቋ ርዕስና መግለጫ ያስገቡ። ቋንቋ ሲቀይሩ ያስገቡት መረጃ አይጠፋም።"}
+</p>
+<div role="tablist" aria-label="Course language" style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "14px" }}>
+<button type="button" role="tab" aria-selected={courseLanguageTab === "am"} onClick={() => setCourseLanguageTab("am")} style={{ background: courseLanguageTab === "am" ? "#0f766e" : "#e2e8f0", color: courseLanguageTab === "am" ? "#fff" : "#0f172a" }}>
+አማርኛ {courseTitle.trim() ? "✓" : "•"}
+</button>
+<button type="button" role="tab" aria-selected={courseLanguageTab === "en"} onClick={() => setCourseLanguageTab("en")} style={{ background: courseLanguageTab === "en" ? "#0f766e" : "#e2e8f0", color: courseLanguageTab === "en" ? "#fff" : "#0f172a" }}>
+English {courseTitleEn.trim() ? "✓" : "•"}
+</button>
+<button type="button" role="tab" aria-selected={courseLanguageTab === "om"} onClick={() => setCourseLanguageTab("om")} style={{ background: courseLanguageTab === "om" ? "#0f766e" : "#e2e8f0", color: courseLanguageTab === "om" ? "#fff" : "#0f172a" }}>
+Afaan Oromoo {courseTitleOm.trim() ? "✓" : "•"}
+</button>
+</div>
+<div role="tabpanel" style={{ padding: "12px", border: "1px solid #cbd5e1", borderRadius: "9px", background: "#f8fafc" }}>
+{courseLanguageTab === "am" && <>
+<label htmlFor="course-title-am">{t.title}</label>
+<input id="course-title-am" style={fieldStyle} value={courseTitle} onChange={e => setCourseTitle(e.target.value)} placeholder={t.title} required />
+<label htmlFor="course-description-am">{t.description}</label>
+<textarea id="course-description-am" style={fieldStyle} value={courseDescription} onChange={e => setCourseDescription(e.target.value)} placeholder={t.description} rows={3} />
+</>}
+{courseLanguageTab === "en" && <>
+<label htmlFor="course-title-en">{t.titleEn}</label>
+<input id="course-title-en" style={fieldStyle} value={courseTitleEn} onChange={e => setCourseTitleEn(e.target.value)} placeholder={t.titleEn} required />
+<label htmlFor="course-description-en">{t.descriptionEn}</label>
+<textarea id="course-description-en" style={fieldStyle} value={courseDescriptionEn} onChange={e => setCourseDescriptionEn(e.target.value)} placeholder={t.descriptionEn} rows={3} />
+</>}
+{courseLanguageTab === "om" && <>
+<label htmlFor="course-title-om">{t.titleOm}</label>
+<input id="course-title-om" style={fieldStyle} value={courseTitleOm} onChange={e => setCourseTitleOm(e.target.value)} placeholder={t.titleOm} required />
+<label htmlFor="course-description-om">{t.descriptionOm}</label>
+<textarea id="course-description-om" style={fieldStyle} value={courseDescriptionOm} onChange={e => setCourseDescriptionOm(e.target.value)} placeholder={t.descriptionOm} rows={3} />
+</>}
+</div>
+<p style={{ fontSize: "13px", color: "#64748b", marginTop: "8px" }}>
+{language === "en" ? "✓ means the title is filled in. All three titles are required; descriptions are optional." : language === "om" ? "✓ jechuun mata dureen guutameera. Mata dureewwan sadan dirqama; ibsi dirqama miti." : "✓ ማለት ርዕሱ ተሞልቷል ማለት ነው። ሦስቱም ርዕሶች ግዴታ ናቸው፤ መግለጫዎች ግን አማራጭ ናቸው።"}
+</p>
+</div>
 <label>{t.passing}</label>
 <input style={fieldStyle} type="number" min="1" max="100" value={passingScore} onChange={e => setPassingScore(e.target.value)} required />
 <label style={{ display: "flex", alignItems: "center", gap: "8px", margin: "10px 0" }}>
