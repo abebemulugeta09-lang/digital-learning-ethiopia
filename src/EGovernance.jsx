@@ -287,6 +287,7 @@ export default function EGovernance({ user, language = "am", isAdmin = false, on
 
       <section className="egov-quiz">
         <h3>{t.quiz}</h3>
+        {!isAdmin && completed.length < lessons.length && <p role="status">{lang === "en" ? `Complete all ${lessons.length} modules to unlock the final exam.` : lang === "om" ? `Qormaata xumuraa banuuf moojuloota ${lessons.length} hunda xumuri.` : `የመጨረሻ ፈተናውን ለመክፈት ሁሉንም ${lessons.length} ሞጁሎች ማጠናቀቅ አለብህ።`}</p>}
         <p>{t.note}</p>
         {isAdmin && (
           <div className="egov-admin-tools">
