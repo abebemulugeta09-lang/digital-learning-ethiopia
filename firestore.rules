@@ -45,8 +45,10 @@ service cloud.firestore {
       }
 
       // Questions
+      // Students must retrieve exam questions only through the trusted Exam API.
+      // This prevents direct Firestore reads from exposing correctAnswer fields.
       match /questions/{questionId} {
-        allow read: if signedIn();
+        allow read: if isAdmin();
         allow create, update, delete: if isAdmin();
       }
     }
@@ -69,12 +71,59 @@ service cloud.firestore {
         || (signedIn() && progressId.matches('^' + request.auth.uid + '_.*'));
       allow list: if isAdmin()
         || (signedIn() && resource.data.userId == request.auth.uid);
+      function isCompletionGatedCourse(courseId) {
+        return courseId in [
+          'strategic-planning-cascading-v1',
+          'e-governance-foundations-v1'
+        ];
+      }
+
+      function requiredLessonIds(courseId) {
+        return courseId == 'strategic-planning-cascading-v1'
+          ? ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8']
+          : ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10'];
+      }
+
+      function validFirstLessonCompletion(courseId) {
+        return request.resource.data.completedLessonIds is list
+          && request.resource.data.completedLessonIds.size() == 1
+          && request.resource.data.completedLessonIds.hasOnly(requiredLessonIds(courseId))
+          && request.resource.data.totalLessons == requiredLessonIds(courseId).size()
+          && request.resource.data.lastLessonCompletedAt == request.time;
+      }
+
+      function validNextLessonCompletion() {
+        return request.resource.data.completedLessonIds is list
+          && resource.data.completedLessonIds is list
+          && resource.data.completedLessonIds.size() < requiredLessonIds(resource.data.courseId).size()
+          && request.resource.data.completedLessonIds.size()
+            == resource.data.completedLessonIds.size() + 1
+          && request.resource.data.completedLessonIds.hasAll(resource.data.completedLessonIds)
+          && request.resource.data.completedLessonIds.hasOnly(requiredLessonIds(resource.data.courseId))
+          && request.resource.data.totalLessons == requiredLessonIds(resource.data.courseId).size()
+          && request.resource.data.lastLessonCompletedAt == request.time;
+      }
+
       allow create: if signedIn()
-        && request.resource.data.userId == request.auth.uid;
+        && request.resource.data.userId == request.auth.uid
+        && (
+          !isCompletionGatedCourse(request.resource.data.courseId)
+          || validFirstLessonCompletion(request.resource.data.courseId)
+        );
+
       allow update: if isAdmin()
-        || (signedIn()
+        || (
+          signedIn()
           && resource.data.userId == request.auth.uid
-          && request.resource.data.userId == resource.data.userId);
+          && request.resource.data.userId == resource.data.userId
+          && (
+            !isCompletionGatedCourse(resource.data.courseId)
+            || (
+              request.resource.data.courseId == resource.data.courseId
+              && validNextLessonCompletion()
+            )
+          )
+        );
       allow delete: if isAdmin();
     }
 

@@ -1,6 +1,7 @@
 import { auth } from "./firebase";
 
 const API_BASE =
+  import.meta.env.VITE_EXAM_API_BASE_URL ||
   "https://digital-learning-ethiopia-exam-api.abebemulugeta09.workers.dev";
 
 async function getAuthHeaders() {

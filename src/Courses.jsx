@@ -18,6 +18,8 @@ writeBatch
 } from "firebase/firestore";
 
 import { db } from "./firebase";
+import EGovernance from "./EGovernance";
+import StrategicPlanning from "./StrategicPlanning";
 import { getExamQuestions, submitExam, getLockedCourseIds } from "./examApi";
 
 const words = {
@@ -41,14 +43,14 @@ question: "የፈተና ጥያቄ", questionEn: "የእንግሊዝኛ ጥያቄ
 questionOm: "የአፋን ኦሮሞ ጥያቄ",
 optionA: "ምርጫ A", optionB: "ምርጫ B", optionC: "ምርጫ C", optionD: "ምርጫ D",
 optionsEn: "የእንግሊዝኛ ምርጫዎች", optionsOm: "የአፋን ኦሮሞ ምርጫዎች",
-correct: "ትክክለኛ መልስ", passing: "የማለፊያ ነጥብ (%)",
+correct: "ትክክለኛ መልስ", passing: "የማለፊያ ነጥብ (%)", certificateEnabled: "ማለፍ ሲቻል ሰርተፊኬት ይስጥ",
 myResults: "የእኔ ውጤቶች", noResults: "የፈተና ውጤት አልተገኘም።",
 result: "የፈተና ውጤት", score: "ያገኘኸው ነጥብ",
 passed: "አልፈሃል", failed: "አላለፍክም", certificate: "ሰርተፊኬት",
 student: "ተማሪ", date: "ቀን", correctCount: "ትክክለኛ መልሶች",
 totalQuestions: "ጠቅላላ ጥያቄዎች",
 confirmDelete: "ይህን ነገር ማስወገድ ትፈልጋለህ?",
-confirmArchive: "ይህን ኮርስ ወደ ማህደር ማስገባት ትፈልጋለህ?",
+confirmArchive: "ይህን ትምህርት ከንቁ ዝርዝር ማስወገድ ትፈልጋለህ? በማህደር ውስጥ ይቀመጣል።",
 added: "ተጨምሯል።", updated: "ተስተካክሏል።",
 deleted: "ተወግዷል።", archived: "ወደ ማህደር ገብቷል።",
 error: "ስህተት ተፈጥሯል።", required: "እባክህ አስፈላጊውን መረጃ ሙላ።",
@@ -77,13 +79,13 @@ questionEn: "English Question", questionOm: "Afaan Oromo Question",
 optionA: "Option A (Amharic)", optionB: "Option B (Amharic)",
 optionC: "Option C (Amharic)", optionD: "Option D (Amharic)",
 optionsEn: "English Options", optionsOm: "Afaan Oromo Options",
-correct: "Correct Answer", passing: "Passing Score (%)",
+correct: "Correct Answer", passing: "Passing Score (%)", certificateEnabled: "Issue a certificate when passed",
 myResults: "My Results", noResults: "No exam results found.",
 result: "Exam Result", score: "Your Score", passed: "Passed",
 failed: "Failed", certificate: "Certificate", student: "Student",
 date: "Date", correctCount: "Correct Answers", totalQuestions: "Total Questions",
 confirmDelete: "Are you sure you want to remove this item?",
-confirmArchive: "Are you sure you want to archive this course?",
+confirmArchive: "Remove this course from the active list? It will be kept in the archive.",
 added: "Added successfully.", updated: "Updated successfully.",
 deleted: "Removed successfully.", archived: "Course archived successfully.",
 error: "An error occurred.", required: "Please complete all required fields.",
@@ -114,7 +116,7 @@ questionEn: "Gaaffii Afaan Ingilizii", questionOm: "Gaaffii Afaan Oromoo",
 optionA: "Filannoo A (Amaaraa)", optionB: "Filannoo B (Amaaraa)",
 optionC: "Filannoo C (Amaaraa)", optionD: "Filannoo D (Amaaraa)",
 optionsEn: "Filannoowwan Afaan Ingilizii", optionsOm: "Filannoowwan Afaan Oromoo",
-correct: "Deebii sirrii", passing: "Qabxii darbuuf (%)",
+correct: "Deebii sirrii", passing: "Qabxii darbuuf (%)", certificateEnabled: "Yeroo darbu ragaa kenni",
 myResults: "Bu'aawwan koo", noResults: "Bu'aan qormaataa hin argamne.",
 result: "Bu'aa qormaataa", score: "Qabxii kee", passed: "Darbiteetta",
 failed: "Hin darbine", certificate: "Ragaa", student: "Barataa",
@@ -251,7 +253,9 @@ const [courseDescriptionEn, setCourseDescriptionEn] = useState("");
 const [courseTitleOm, setCourseTitleOm] = useState("");
 const [courseDescriptionOm, setCourseDescriptionOm] = useState("");
 const [passingScore, setPassingScore] = useState("70");
+const [certificateEnabled, setCertificateEnabled] = useState(false);
 const [editingCourse, setEditingCourse] = useState(null);
+const [courseLanguageTab, setCourseLanguageTab] = useState("am");
 
 const [lessonTitle, setLessonTitle] = useState("");
 const [lessonTitleEn, setLessonTitleEn] = useState("");
@@ -290,7 +294,8 @@ function clearCourseForm() {
 setCourseTitle(""); setCourseDescription("");
 setCourseTitleEn(""); setCourseDescriptionEn("");
 setCourseTitleOm(""); setCourseDescriptionOm("");
-setPassingScore("70"); setEditingCourse(null);
+setCourseLanguageTab("am");
+setPassingScore("70"); setCertificateEnabled(false); setEditingCourse(null);
 }
 
 function clearQuestionForm() {
@@ -339,15 +344,15 @@ const data = {
 title: courseTitle.trim(), description: courseDescription.trim(),
 titleEn: courseTitleEn.trim(), descriptionEn: courseDescriptionEn.trim(),
 titleOm: courseTitleOm.trim(), descriptionOm: courseDescriptionOm.trim(),
-passingScore: score, isArchived: false, updatedAt: serverTimestamp()
+passingScore: score, certificateEnabled, isArchived: false, updatedAt: serverTimestamp()
 };
 
 try {
 if (editingCourse) {
-await updateDoc(doc(db, "courses", editingCourse.id), data);
-setCourses(previous => previous.map(course =>
-course.id === editingCourse.id ? { ...course, ...data } : course
-));
+await setDoc(doc(db, "courses", editingCourse.id), data, { merge: true });
+setCourses(previous => previous.some(course => course.id === editingCourse.id)
+? previous.map(course => course.id === editingCourse.id ? { ...course, ...data } : course)
+: [...previous, { ...editingCourse, ...data }]);
 setMessage(t.updated);
 } else {
 const newData = { ...data, createdBy: user.uid, createdAt: serverTimestamp() };
@@ -365,10 +370,12 @@ setSaving(false);
 
 function startEditCourse(course) {
 setEditingCourse(course);
+setCourseLanguageTab("am");
 setCourseTitle(course.title || ""); setCourseDescription(course.description || "");
 setCourseTitleEn(course.titleEn || ""); setCourseDescriptionEn(course.descriptionEn || "");
 setCourseTitleOm(course.titleOm || ""); setCourseDescriptionOm(course.descriptionOm || "");
 setPassingScore(String(course.passingScore ?? 70));
+setCertificateEnabled(course.certificateEnabled !== false);
 setMessage(""); setView("courses");
 }
 
@@ -389,11 +396,9 @@ const progressSnapshot = await getDoc(doc(db, "courseProgress", progressId));
 const savedProgress = progressSnapshot.exists() ? progressSnapshot.data() : {};
 const savedCompleted = Array.isArray(savedProgress.completedLessonIds) ? savedProgress.completedLessonIds : [];
 setCompletedLessonIds(savedCompleted);
-await setDoc(doc(db, "courseProgress", progressId), {
-userId: user.uid, courseId: course.id, courseTitle: getCourseTitle(course, "am"),
-totalLessons: loadedLessons.length, completedLessonIds: savedCompleted,
-lastAccessedAt: serverTimestamp(), updatedAt: serverTimestamp()
-}, { merge: true });
+// Do not create an empty progress document on course open.
+ // The first progress document is created only when the student completes a lesson.
+ // This keeps the Firestore completion rules consistent with actual lesson actions.
 } else {
 setCompletedLessonIds([]);
 }
@@ -575,10 +580,10 @@ async function archiveCourse(courseId) {
 if (!admin || !window.confirm(t.confirmArchive)) return;
 setSaving(true); setMessage("");
 try {
-await updateDoc(doc(db, "courses", courseId), { isArchived: true, updatedAt: serverTimestamp() });
-setCourses(previous => previous.map(course =>
-course.id === courseId ? { ...course, isArchived: true } : course
-));
+await setDoc(doc(db, "courses", courseId), { isArchived: true, updatedAt: serverTimestamp() }, { merge: true });
+setCourses(previous => previous.some(course => course.id === courseId)
+? previous.map(course => course.id === courseId ? { ...course, isArchived: true } : course)
+: [...previous, { id: courseId, isArchived: true }]);
 if (selected?.id === courseId) { setSelected(null); setView("courses"); }
 setMessage(t.archived);
 } catch (error) {
@@ -592,10 +597,10 @@ async function restoreCourse(courseId) {
 if (!admin) return;
 setSaving(true); setMessage("");
 try {
-await updateDoc(doc(db, "courses", courseId), { isArchived: false, updatedAt: serverTimestamp() });
-setCourses(previous => previous.map(course =>
-course.id === courseId ? { ...course, isArchived: false } : course
-));
+await setDoc(doc(db, "courses", courseId), { isArchived: false, updatedAt: serverTimestamp() }, { merge: true });
+setCourses(previous => previous.some(course => course.id === courseId)
+? previous.map(course => course.id === courseId ? { ...course, isArchived: false } : course)
+: [...previous, { id: courseId, isArchived: false }]);
 setMessage(t.updated);
 } catch (error) {
 setMessage(error.message || t.error);
@@ -629,8 +634,23 @@ clearCourseForm(); clearQuestionForm();
 }
 
 const visibleCourses = courses.filter(course =>
-showArchived ? course.isArchived === true : course.isArchived !== true
+course.id !== "e-governance-foundations-v1" && course.id !== "strategic-planning-cascading-v1" &&
+(showArchived ? course.isArchived === true : course.isArchived !== true)
 );
+const planningCourse = {
+id: "strategic-planning-cascading-v1",
+title: "የእቅድ፣ የስትራቴጂክ እቅድና የካስኬዲንግ ሥልጠና",
+titleEn: "Planning, Strategic Planning and Cascading",
+titleOm: "Karoora, Karoora Tarsiimoo fi Cascading",
+description: "የእቅድና የካስኬዲንግ ሙሉ ሥልጠና",
+descriptionEn: "Comprehensive planning and cascading course",
+descriptionOm: "Koorsii guutuu karooraa fi cascading",
+passingScore: 70, certificateEnabled: false,
+...(courses.find(course => course.id === "strategic-planning-cascading-v1") || {})
+};
+const showPlanningCourse = showArchived
+? planningCourse.isArchived === true
+: planningCourse.isArchived !== true;
 
 const fieldStyle = {
 width: "100%", boxSizing: "border-box", padding: "11px",
@@ -667,17 +687,51 @@ borderRadius: "6px", overflowWrap: "anywhere"
 {admin && (
 <form onSubmit={saveCourse} style={{ ...sectionStyle, marginBottom: "25px" }}>
 <h3>{editingCourse ? t.edit : t.addCourse}</h3>
-<h4>{t.title}</h4>
-<input style={fieldStyle} value={courseTitle} onChange={e => setCourseTitle(e.target.value)} placeholder={t.title} required />
-<textarea style={fieldStyle} value={courseDescription} onChange={e => setCourseDescription(e.target.value)} placeholder={t.description} rows={3} />
-<h4>{t.titleEn}</h4>
-<input style={fieldStyle} value={courseTitleEn} onChange={e => setCourseTitleEn(e.target.value)} placeholder={t.titleEn} required />
-<textarea style={fieldStyle} value={courseDescriptionEn} onChange={e => setCourseDescriptionEn(e.target.value)} placeholder={t.descriptionEn} rows={3} />
-<h4>{t.titleOm}</h4>
-<input style={fieldStyle} value={courseTitleOm} onChange={e => setCourseTitleOm(e.target.value)} placeholder={t.titleOm} required />
-<textarea style={fieldStyle} value={courseDescriptionOm} onChange={e => setCourseDescriptionOm(e.target.value)} placeholder={t.descriptionOm} rows={3} />
+<div style={{ margin: "12px 0 16px" }}>
+<p style={{ margin: "0 0 10px", color: "#475569" }}>
+{language === "en" ? "Enter the title and description in each language. Your entries stay saved while you switch tabs." : language === "om" ? "Mata duree fi ibsa afaan hunda keessatti galchi. Yeroo caancala jijjiirtu odeeffannoon kee ni tura." : "በእያንዳንዱ ቋንቋ ርዕስና መግለጫ ያስገቡ። ቋንቋ ሲቀይሩ ያስገቡት መረጃ አይጠፋም።"}
+</p>
+<div role="tablist" aria-label="Course language" style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "14px" }}>
+<button type="button" role="tab" aria-selected={courseLanguageTab === "am"} onClick={() => setCourseLanguageTab("am")} style={{ background: courseLanguageTab === "am" ? "#0f766e" : "#e2e8f0", color: courseLanguageTab === "am" ? "#fff" : "#0f172a" }}>
+አማርኛ {courseTitle.trim() ? "✓" : "•"}
+</button>
+<button type="button" role="tab" aria-selected={courseLanguageTab === "en"} onClick={() => setCourseLanguageTab("en")} style={{ background: courseLanguageTab === "en" ? "#0f766e" : "#e2e8f0", color: courseLanguageTab === "en" ? "#fff" : "#0f172a" }}>
+English {courseTitleEn.trim() ? "✓" : "•"}
+</button>
+<button type="button" role="tab" aria-selected={courseLanguageTab === "om"} onClick={() => setCourseLanguageTab("om")} style={{ background: courseLanguageTab === "om" ? "#0f766e" : "#e2e8f0", color: courseLanguageTab === "om" ? "#fff" : "#0f172a" }}>
+Afaan Oromoo {courseTitleOm.trim() ? "✓" : "•"}
+</button>
+</div>
+<div role="tabpanel" style={{ padding: "12px", border: "1px solid #cbd5e1", borderRadius: "9px", background: "#f8fafc" }}>
+{courseLanguageTab === "am" && <>
+<label htmlFor="course-title-am">{t.title}</label>
+<input id="course-title-am" style={fieldStyle} value={courseTitle} onChange={e => setCourseTitle(e.target.value)} placeholder={t.title} required />
+<label htmlFor="course-description-am">{t.description}</label>
+<textarea id="course-description-am" style={fieldStyle} value={courseDescription} onChange={e => setCourseDescription(e.target.value)} placeholder={t.description} rows={3} />
+</>}
+{courseLanguageTab === "en" && <>
+<label htmlFor="course-title-en">{t.titleEn}</label>
+<input id="course-title-en" style={fieldStyle} value={courseTitleEn} onChange={e => setCourseTitleEn(e.target.value)} placeholder={t.titleEn} required />
+<label htmlFor="course-description-en">{t.descriptionEn}</label>
+<textarea id="course-description-en" style={fieldStyle} value={courseDescriptionEn} onChange={e => setCourseDescriptionEn(e.target.value)} placeholder={t.descriptionEn} rows={3} />
+</>}
+{courseLanguageTab === "om" && <>
+<label htmlFor="course-title-om">{t.titleOm}</label>
+<input id="course-title-om" style={fieldStyle} value={courseTitleOm} onChange={e => setCourseTitleOm(e.target.value)} placeholder={t.titleOm} required />
+<label htmlFor="course-description-om">{t.descriptionOm}</label>
+<textarea id="course-description-om" style={fieldStyle} value={courseDescriptionOm} onChange={e => setCourseDescriptionOm(e.target.value)} placeholder={t.descriptionOm} rows={3} />
+</>}
+</div>
+<p style={{ fontSize: "13px", color: "#64748b", marginTop: "8px" }}>
+{language === "en" ? "✓ means the title is filled in. All three titles are required; descriptions are optional." : language === "om" ? "✓ jechuun mata dureen guutameera. Mata dureewwan sadan dirqama; ibsi dirqama miti." : "✓ ማለት ርዕሱ ተሞልቷል ማለት ነው። ሦስቱም ርዕሶች ግዴታ ናቸው፤ መግለጫዎች ግን አማራጭ ናቸው።"}
+</p>
+</div>
 <label>{t.passing}</label>
 <input style={fieldStyle} type="number" min="1" max="100" value={passingScore} onChange={e => setPassingScore(e.target.value)} required />
+<label style={{ display: "flex", alignItems: "center", gap: "8px", margin: "10px 0" }}>
+<input type="checkbox" checked={certificateEnabled} onChange={e => setCertificateEnabled(e.target.checked)} />
+{t.certificateEnabled}
+</label>
 <button type="submit" disabled={saving}>{saving ? t.loading : editingCourse ? t.update : t.save}</button>
 {editingCourse && <button type="button" onClick={clearCourseForm}>{t.cancel}</button>}
 </form>
@@ -691,7 +745,25 @@ borderRadius: "6px", overflowWrap: "anywhere"
 </div>
 )}
 
-{visibleCourses.length === 0 && <p>{t.empty}</p>}
+{showPlanningCourse && <article style={{ ...sectionStyle, border: "2px solid #0f766e" }}>
+<h3>{getCourseTitle(planningCourse, language)}</h3>
+<p>{getCourseDescription(planningCourse, language)}</p>
+<p>{t.passing}: {planningCourse.passingScore ?? 70}%</p>
+<button type="button" onClick={() => { setMessage(""); setView("planning-course"); }}>{t.open}</button>
+{admin && !showArchived && <>
+<button type="button" onClick={() => startEditCourse(planningCourse)}>{t.edit}</button>
+<button type="button" onClick={() => archiveCourse(planningCourse.id)} disabled={saving}>{t.delete}</button>
+</>}
+{admin && showArchived && <button type="button" onClick={() => restoreCourse(planningCourse.id)} disabled={saving}>{t.update}</button>}
+</article>}
+
+<article style={{ ...sectionStyle, border: "2px solid #2563eb" }}>
+<h3>{language === "en" ? "E-Governance Foundations" : language === "om" ? "Bu’uura E-Governance" : "የኢ-ገቨርናንስ መሠረታዊ ሥልጠና"}</h3>
+<p>{language === "en" ? "A complete 10-module course on digital public services, data governance, cybersecurity, transparency, and implementation in Ethiopia." : language === "om" ? "Koorsii moojuloota 10 qabu waa’ee tajaajila mootummaa dijitaalaa, bulchiinsa odeeffannoo, nageenya saayibarii, iftoomina fi hojiirra oolmaa Itoophiyaa." : "በዲጂታል የመንግሥት አገልግሎት፣ በመረጃ አስተዳደር፣ በሳይበር ደህንነት፣ በግልጽነትና በኢትዮጵያ አተገባበር ላይ የተዘጋጀ 10 ሞጁል ያለው ሙሉ ኮርስ።"}</p>
+<p>{language === "en" ? "10 lessons · 3 languages · Final knowledge check · 70% pass mark" : language === "om" ? "Moojuloota 10 · Afaanota 3 · Qormaata xumuraa · Qabxii darbuuf 70%" : "10 የትምህርት ክፍሎች · 3 ቋንቋዎች · የመጨረሻ ራስ-ምዘና · የማለፊያ ነጥብ 70%"}</p>
+<button type="button" onClick={() => { setMessage(""); setView("egov-course"); }}>{t.open}</button>
+</article>
+{visibleCourses.length === 0 && !showPlanningCourse && <p>{t.empty}</p>}
 {visibleCourses.map(course => (
 <article key={course.id} style={sectionStyle}>
 <h3>{getCourseTitle(course, language)}</h3>
@@ -714,6 +786,37 @@ borderRadius: "6px", overflowWrap: "anywhere"
 </>
 )}
 
+{view === "planning-course" && (
+<>
+<button type="button" onClick={goBack}>{t.back}</button>
+<StrategicPlanning user={user} language={language} isAdmin={admin}
+onManageExam={() => openCourse(planningCourse)}
+/>
+</>
+)}
+
+{view === "egov-course" && (
+<>
+<button type="button" onClick={goBack}>{t.back}</button>
+<EGovernance
+  user={user}
+  language={language}
+  isAdmin={admin}
+  onManageExam={() => openCourse({
+    id: "e-governance-foundations-v1",
+    title: "የኢ-ገቨርናንስ መሠረታዊ ሥልጠና",
+    titleEn: "E-Governance Foundations",
+    titleOm: "Bu’uura E-Governance",
+    description: "የኢ-ገቨርናንስ መሠረታዊ ሥልጠና",
+    descriptionEn: "E-Governance Foundations",
+    descriptionOm: "Bu’uura E-Governance",
+    passingScore: 70,
+    certificateEnabled: false
+  })}
+/>
+</>
+)}
+
 {view === "course" && selected && (
 <>
 <button onClick={goBack}>{t.back}</button>
@@ -729,15 +832,18 @@ borderRadius: "6px", overflowWrap: "anywhere"
 {!admin && (
 <label style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "12px" }}>
 <input type="checkbox" checked={completedLessonIds.includes(lesson.id)}
+disabled={completedLessonIds.includes(lesson.id)}
 onChange={async event => {
 const checked = event.target.checked;
-const nextIds = checked ? [...new Set([...completedLessonIds, lesson.id])]
-  : completedLessonIds.filter(id => id !== lesson.id);
+// Completed lessons are immutable for students; do not allow progress rollback.
+if (!checked || completedLessonIds.includes(lesson.id)) return;
+const nextIds = [...completedLessonIds, lesson.id];
 setCompletedLessonIds(nextIds);
 try {
 await setDoc(doc(db, "courseProgress", user.uid + "_" + selected.id), {
 userId: user.uid, courseId: selected.id, courseTitle: getCourseTitle(selected, "am"),
 totalLessons: lessons.length, completedLessonIds: nextIds,
+lastLessonCompletedAt: serverTimestamp(),
 lastAccessedAt: serverTimestamp(), updatedAt: serverTimestamp()
 }, { merge: true });
 } catch (progressError) {

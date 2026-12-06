@@ -2,7 +2,19 @@ import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
-const firebaseConfig = {
+// Vercel Preview builds must set VITE_APP_ENV=preview and use isolated Firebase credentials.
+const isPreview = import.meta.env.VITE_APP_ENV === "preview";
+
+const previewConfig = {
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+};
+
+const productionConfig = {
   apiKey: "AIzaSyDvv0Yu7pq7iNeh1tzoLKU_VAvoFJQMdbc",
   authDomain: "digital-learning-ethiopia.firebaseapp.com",
   projectId: "digital-learning-ethiopia",
@@ -11,9 +23,14 @@ const firebaseConfig = {
   appId: "1:612599786614:web:619588070d10e5ef334357"
 };
 
-const app = initializeApp(firebaseConfig);
+// Never let a Preview build silently connect to Production Firebase.
+export const firebaseConfigReady =
+  !isPreview || Object.values(previewConfig).every(Boolean);
 
-export const auth = getAuth(app);
-export const db = getFirestore(app);
+const firebaseConfig = isPreview ? previewConfig : productionConfig;
+const app = firebaseConfigReady ? initializeApp(firebaseConfig) : null;
+
+export const auth = app ? getAuth(app) : null;
+export const db = app ? getFirestore(app) : null;
 
 export default app;

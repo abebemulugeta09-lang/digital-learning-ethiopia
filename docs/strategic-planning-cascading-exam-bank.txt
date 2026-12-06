@@ -1,0 +1,543 @@
+Question: እቅድ ምንን ይወስናል?
+QuestionEn: What does a plan determine?
+QuestionOm: Karooraan maal murteessa?
+A: የሚፈለገውን ውጤት፣ ተግባር፣ ኃላፊና ጊዜ
+B: የቢሮ ቀለም
+C: የሠራተኛ ዕድሜ
+D: የወር ቀን ብቻ
+AEn: The desired result, actions, owner, and timing
+BEn: Office colour
+CEn: Employee age
+DEn: Only the calendar date
+AOm: Bu’aa barbaadamu, hojii, itti gaafatamaa fi yeroo
+BOm: Halluu waajjiraa
+COm: Umurii hojjetaa
+DOm: Guyyaa qofa
+Correct: A
+
+Question: ስትራቴጂክ እቅድ በዋናነት ምንን ይመለከታል?
+QuestionEn: What does strategic planning primarily address?
+QuestionOm: Karoora tarsiimoo irra caalaa maal ilaala?
+A: የዕለት ተግባር ብቻ
+B: የወደፊት አቅጣጫና ዋና የለውጥ ግቦች
+C: የቢሮ ዕቃ ዝርዝር
+D: የስብሰባ ቦታ
+AEn: Only daily tasks
+BEn: Future direction and major change goals
+CEn: Office inventory
+DEn: Meeting venue
+AOm: Hojii guyyaa guyyaa qofa
+BOm: Kallattii fuulduraa fi galmoota jijjiirama guddaa
+COm: Tarree meeshaalee waajjiraa
+DOm: Bakka walga'ii
+Correct: B
+
+Question: ራዕይ ምንን ይገልጻል?
+QuestionEn: What does a vision describe?
+QuestionOm: Mul’anni maal ibsa?
+A: የወርሃዊ ወጪ
+B: የተቋሙን የሚፈለግ የወደፊት ሁኔታ
+C: የሠራተኛ ቁጥር
+D: የቀን ስብሰባ
+AEn: Monthly expenditure
+BEn: The desired future state of the organization
+CEn: Number of employees
+DEn: Daily meeting
+AOm: Baasii ji'aa
+BOm: Haala fuulduraa dhaabbatichi barbaadu
+COm: Baay'ina hojjettootaa
+DOm: Walga'ii guyyaa
+Correct: B
+
+Question: SWOT ውስጥ የትኞቹ ውስጣዊ ሁኔታዎች ናቸው?
+QuestionEn: Which SWOT factors are internal?
+QuestionOm: SWOT keessatti wantoonni keessaa kam fa’i?
+A: ዕድልና ስጋት
+B: ፖለቲካና ሕጋዊ ሁኔታ
+C: የደንበኛ ቁጥርና ዋጋ
+D: ጠንካራ ጎንና ድክመት
+AEn: Opportunities and threats
+BEn: Political and legal factors
+CEn: Customer count and price
+DEn: Strengths and weaknesses
+AOm: Carraa fi soda
+BOm: Haala siyaasaa fi seeraa
+COm: Baay'ina maamilaa fi gatii
+DOm: Cimina fi dadhabina
+Correct: D
+
+Question: SMART ውስጥ M ምንን ይወክላል?
+QuestionEn: What does M stand for in SMART?
+QuestionOm: SMART keessatti M maal bakka bu'a?
+A: ሊለካ የሚችል
+B: ዘመናዊ
+C: የተሻለ
+D: የግዴታ
+AEn: Measurable
+BEn: Modern
+CEn: Improved
+DEn: Mandatory
+AOm: Safaramuu danda'u
+BOm: Ammaawaa
+COm: Fooyya'aa
+DOm: Dirqama
+Correct: A
+
+Question: Cascading ማለት ምንድን ነው?
+QuestionEn: What does cascading mean?
+QuestionOm: Cascading jechuun maal?
+A: የሥራ ክፍሎችን መዝጋት
+B: እቅድን ለአንድ ሰው ብቻ መስጠት
+C: የተቋም ግቦችን ወደ ክፍሎች፣ ቡድኖችና ግለሰቦች ማውረድ
+D: የበጀት ማጥፋት
+AEn: Closing work units
+BEn: Giving the plan to one person only
+CEn: Translating organizational goals into unit, team, and individual contributions
+DEn: Cancelling the budget
+AOm: Kutaa hojii cufuu
+BOm: Karoora nama tokkoof qofa kennuu
+COm: Galma dhaabbataa gara kutaa, garee fi nama dhuunfaatti gadi buusuu
+DOm: Baajata haquu
+Correct: C
+
+Question: የሩብ ዓመት እቅድ በተለምዶ ምን ያህል ጊዜን ይሸፍናል?
+QuestionEn: How long does a quarterly plan normally cover?
+QuestionOm: Karoora kurmaanaa yeroo hammamii hammata?
+A: አንድ ሳምንት
+B: ሁለት ዓመት
+C: ሦስት ወር
+D: አምስት ዓመት
+AEn: One week
+BEn: Two years
+CEn: Three months
+DEn: Five years
+AOm: Torbee tokko
+BOm: Waggaa lama
+COm: Ji'a sadii
+DOm: Waggaa shan
+Correct: C
+
+Question: የአፈጻጸም ክፍተት ሲታይ ትክክለኛው እርምጃ የትኛው ነው?
+QuestionEn: What is the appropriate response when a performance gap appears?
+QuestionOm: Yeroo garaagarummaan raawwii mul'atu tarkaanfiin sirrii kami?
+A: የመለኪያውን መሰረዝ
+B: ሪፖርት ማቆም
+C: ሠራተኞችን ሁሉ መቀጣት
+D: መንስኤውን በመተንተን የማስተካከያ እርምጃ መወሰን
+AEn: Delete the indicator
+BEn: Stop reporting
+CEn: Punish all staff
+DEn: Analyze causes and define corrective action
+AOm: Safartuu haquu
+BOm: Gabaasa dhaabuu
+COm: Hojjettoota hunda adabuu
+DOm: Sababa xiinxaluun tarkaanfii sirreeffamaa murteessuu
+Correct: D
+
+Question: የጥሩ እቅድ ዋና መለያ የትኛው ነው?
+QuestionEn: Which is a key characteristic of a sound plan?
+QuestionOm: Mallattoo karoora gaarii keessaa inni ijoo kami?
+A: በግምት ብቻ መዘጋጀት
+B: ያለ ኃላፊ መተው
+C: በመረጃ የተመሠረተ፣ ተጨባጭና ሊለካ የሚችል መሆን
+D: በጀትን ከተግባር መለየት
+AEn: Being based on evidence, realistic, and measurable
+BEn: Leaving responsibilities undefined
+CEn: Being based only on assumptions
+DEn: Separating the budget from activities
+AOm: Ragaa irratti kan hundaa’e, qabatamaa fi safaramuu kan danda’u
+BOm: Itti gaafatamummaa ifa hin taane dhiisuu
+COm: Tilmaama qofa irratti hundaa’uu
+DOm: Baajata hojii irraa adda baasuu
+Correct: C
+
+Question: የስትራቴጂክ እቅድ ራዕይና ተልዕኮ ልዩነት ምንድን ነው?
+QuestionEn: What is the difference between vision and mission in a strategic plan?
+QuestionOm: Garaagarummaan mul’ataa fi ergamaa karoora tarsiimoo keessatti maal?
+A: ራዕይ የወደፊት ሁኔታን፣ ተልዕኮ የተቋሙን የህልውና ምክንያት ይገልጻል
+B: ሁለቱም የበጀት ሰነዶች ናቸው
+C: ራዕይ የዕለት ተግባርን፣ ተልዕኮ የሰራተኛ ቁጥርን ይገልጻል
+D: ምንም ልዩነት የላቸውም
+AEn: Vision describes the desired future; mission explains the organization's purpose
+BEn: Both are budget documents
+CEn: Vision lists daily tasks; mission lists staff numbers
+DEn: They have no difference
+AOm: Mul’anni haala fuulduraa ibsa; ergamni sababaa jiraachuu dhaabbatichaa ibsa
+BOm: Lamaan isaanii sanada baajataa ti
+COm: Mul’anni hojii guyyaa ibsa; ergamni lakkoofsa hojjettootaa ibsa
+DOm: Garaagarummaa hin qaban
+Correct: A
+
+Question: SWOT ትንተና በተግባር ለምን ይጠቅማል?
+QuestionEn: What is the practical purpose of SWOT analysis?
+QuestionOm: Kaayyoon hojii SWOT maal?
+A: የሠራተኞችን የዕድሜ ዝርዝር ለማዘጋጀት
+B: ውስጣዊና ውጫዊ ሁኔታዎችን በመለየት የስትራቴጂ ምርጫ ለማገዝ
+C: የስብሰባ ቀን ለመወሰን ብቻ
+D: የበጀት መዝገብ ለመተካት
+AEn: To identify internal and external conditions and inform strategic choices
+BEn: To prepare employees' age lists
+CEn: Only to set meeting dates
+DEn: To replace budget records
+AOm: Haala keessaa fi alaa adda baasuun filannoo tarsiimoo deeggaruuf
+BOm: Tarree umurii hojjettootaa qopheessuuf
+COm: Guyyaa walga’ii murteessuuf qofa
+DOm: Galmee baajataa bakka buusuuf
+Correct: B
+
+Question: PESTEL ትንተና የትኛውን ይመረምራል?
+QuestionEn: What does PESTEL analysis examine?
+QuestionOm: Xiinxalli PESTEL maal qorata?
+A: የግለሰብ የዕረፍት ቀናትን
+B: የቢሮ ዕቃዎችን ብቻ
+C: የሠራተኛ የግል ምርጫን
+D: ፖለቲካዊ፣ ኢኮኖሚያዊ፣ ማህበራዊ፣ ቴክኖሎጂያዊ፣ አካባቢያዊና ሕጋዊ ሁኔታዎችን
+AEn: Political, economic, social, technological, environmental, and legal factors
+BEn: Only office equipment
+CEn: Employees' personal preferences
+DEn: Individual leave days
+AOm: Haala siyaasaa, dinagdee, hawaasummaa, teeknooloojii, naannoo fi seeraa
+BOm: Meeshaalee waajjiraa qofa
+COm: Filannoo dhuunfaa hojjettootaa
+DOm: Guyyaa boqonnaa nama dhuunfaa
+Correct: D
+
+Question: SMART ዓላማ ውስጥ T ምንን ያመለክታል?
+QuestionEn: What does T represent in a SMART objective?
+QuestionOm: SMART keessatti T maal bakka bu’a?
+A: ቴክኖሎጂ
+B: ተግባር
+C: ጊዜ የተወሰነለት
+D: ቡድን
+AEn: Technology
+BEn: Task
+CEn: Time-bound
+DEn: Team
+AOm: Teeknooloojii
+BOm: Hojii
+COm: Yeroo murtaa’e qabu
+DOm: Garee
+Correct: C
+
+Question: KPI ለእያንዳንዱ ምን መረጃ ሊኖረው ይገባል?
+QuestionEn: What information should accompany each KPI?
+QuestionOm: KPI tokkoon tokkoon isaa odeeffannoo akkamii qabaachuu qaba?
+A: የመነሻ ደረጃ፣ ዒላማ፣ የመረጃ ምንጭና ኃላፊ
+B: የቢሮ ቀለም
+C: የስብሰባ ቦታ ብቻ
+D: የሠራተኛ የግል አድራሻ
+AEn: Baseline, target, data source, and responsible owner
+BEn: Office colour
+CEn: Meeting venue only
+DEn: Employee's private address
+AOm: Sadarkaa jalqabaa, galma, madda ragaa fi itti gaafatamaa
+BOm: Halluu waajjiraa
+COm: Bakka walga’ii qofa
+DOm: Teessoo dhuunfaa hojjetaa
+Correct: A
+
+Question: Output እና Outcome የሚለያዩት እንዴት ነው?
+QuestionEn: How do output and outcome differ?
+QuestionOm: Output fi outcome akkamitti adda ba’u?
+A: ሁለቱም ተመሳሳይ ናቸው
+B: Output የበጀት ሰነድ ነው፣ Outcome የስብሰባ ሰነድ ነው
+C: Output የግለሰብ ግብ ነው፣ Outcome የግል አስተያየት ነው
+D: Output በቀጥታ የተሰጠ ምርት/አገልግሎት፣ Outcome በሰዎች ወይም ሥርዓት ላይ የታየ ለውጥ ነው
+AEn: Both mean exactly the same thing
+BEn: Output is a budget document; outcome is a meeting document
+CEn: Output is an individual goal; outcome is a personal opinion
+DEn: Output is a direct product/service; outcome is a change in people or systems
+AOm: Lamaan isaanii tokko
+BOm: Output sanada baajataa; outcome sanada walga’ii
+COm: Output galma dhuunfaa; outcome yaada dhuunfaa
+DOm: Output oomisha/tajaajila kallatti; outcome jijjiirama namoota ykn sirna keessatti mul’atu
+Correct: D
+
+Question: የባለድርሻ አካላት ትንተና ዋና ጥቅሙ ምንድን ነው?
+QuestionEn: What is the main value of stakeholder analysis?
+QuestionOm: Faayidaan ijoo xiinxala qaamolee dhimmi ilaallatu maal?
+A: የቢሮ ሰዓት ለመቀየር
+B: የተሳታፊዎችን ፍላጎት፣ ተጽዕኖና የተሳትፎ መንገድ ለመለየት
+C: የተቋሙን ራዕይ ለመሰረዝ
+D: የግል መረጃ ለማሰባሰብ
+AEn: To identify stakeholders' interests, influence, and ways to engage them
+BEn: To change office hours
+CEn: To delete the organization's vision
+DEn: To collect private personal data
+AOm: Fedhii, dhiibbaa fi karaa hirmaannaa qaamolee adda baasuuf
+BOm: Sa’aatii waajjiraa jijjiiruuf
+COm: Mul’ata dhaabbatichaa haquuf
+DOm: Odeeffannoo dhuunfaa walitti qabuuf
+Correct: B
+
+Question: የችግር ዛፍ ትንተና ምንን ይለያል?
+QuestionEn: What does problem-tree analysis distinguish?
+QuestionOm: Xiinxalli muka rakkoo maal adda baasa?
+A: የበጀት እና የደመወዝ ልዩነትን
+B: የስብሰባ እና የሥራ ሰዓትን
+C: ዋና ችግርን፣ መንስኤዎችንና ውጤቶችን
+D: የሠራተኞችን የትምህርት ደረጃ ብቻ
+AEn: The core problem, its causes, and its effects
+BEn: Budget and salary differences
+CEn: Meeting times and working hours
+DEn: Only employees' education levels
+AOm: Rakkoo ijoo, sababoota isaa fi miidhaa isaa
+BOm: Garaagarummaa baajataa fi mindaa
+COm: Yeroo walga’ii fi sa’aatii hojii
+DOm: Sadarkaa barnoota hojjettootaa qofa
+Correct: C
+
+Question: የግብና የዓላማ ልዩነት ምንድን ነው?
+QuestionEn: What is the difference between a goal and an objective?
+QuestionOm: Garaagarummaan galmaa fi kaayyoo maal?
+A: ግብ ሰፊ የሚፈለግ ውጤት ነው፤ ዓላማ ደግሞ የተወሰነና ሊለካ የሚችል ክፍሉ ነው
+B: ግብ የቀን ስብሰባ ነው፤ ዓላማ የበጀት መዝገብ ነው
+C: ምንም ልዩነት የላቸውም
+D: ዓላማ ሁልጊዜ የረጅም ጊዜ ነው
+AEn: A goal is a broad desired result; an objective is a specific, measurable part of it
+BEn: A goal is a daily meeting; an objective is a budget record
+CEn: They have no difference
+DEn: An objective is always long-term
+AOm: Galmi bu’aa bal’aa barbaadamu; kaayyoon kutaa isaa ifaa fi safaramuu danda’uudha
+BOm: Galmi walga’ii guyyaa; kaayyoon galmee baajataa
+COm: Garaagarummaa hin qaban
+DOm: Kaayyoon yeroo hunda yeroo dheeraa ti
+Correct: A
+
+Question: የካስኬዲንግ ቅደም ተከተል ትክክለኛው የትኛው ነው?
+QuestionEn: Which is the correct cascading sequence?
+QuestionOm: Tartiibni cascading sirrii kami?
+A: ግለሰብ → ቡድን → ተቋም → ዳይሬክቶሬት
+B: የበጀት ሰነድ → ስብሰባ → የግል ግብ
+C: ቡድን → ግለሰብ → የተቋም ግብ
+D: የተቋም ስትራቴጂክ ግብ → የዘርፍ ውጤት → የዳይሬክቶሬት ዓላማ → የቡድን ተግባር → የግለሰብ ውጤት
+AEn: Individual → team → organization → directorate
+BEn: Budget document → meeting → personal goal
+CEn: Team → individual → organizational goal
+DEn: Organizational strategic goal → sector outcome → directorate objective → team activity → individual result
+AOm: Nama dhuunfaa → garee → dhaabbata → daayirektoreetii
+BOm: Sanada baajataa → walga’ii → galma dhuunfaa
+COm: Garee → nama dhuunfaa → galma dhaabbataa
+DOm: Galma tarsiimoo dhaabbataa → bu’aa damee → kaayyoo daayirektoreetii → hojii garee → bu’aa dhuunfaa
+Correct: D
+
+Question: ካስኬዲንግ ሲደረግ ሁሉም ክፍሎች ተመሳሳይ ዒላማ መውሰድ አለባቸው?
+QuestionEn: Must all units receive exactly the same target during cascading?
+QuestionOm: Yeroo cascading kutaan hundi galma wal fakkaataa fudhachuu qabaa?
+A: አዎ፣ ሁሉም ተመሳሳይ ሥራ ይሠራሉ
+B: አይ፣ እያንዳንዱ ክፍል በሥልጣኑ፣ በሙያውና በሀብቱ መሠረት ድርሻውን ይወስናል
+C: አዎ፣ በጀት ሳይኖርም
+D: አይ፣ ክፍሎች ከተቋሙ ግብ ጋር መገናኘት የለባቸውም
+AEn: Yes, every unit performs the same work
+BEn: No, each unit defines its contribution based on its mandate, skills, and resources
+CEn: Yes, even without a budget
+DEn: No, units should not connect to organizational goals
+AOm: Eeyyee, kutaan hundi hojii tokko hojjetu
+BOm: Lakki, kutaan tokkoon tokkoon aangoo, ogummaa fi qabeenya isaatiin gumaacha murteessa
+COm: Eeyyee, baajata malee
+DOm: Lakki, kutaaleen galma dhaabbataa wajjin walqabachuu hin qaban
+Correct: B
+
+Question: የግለሰብ የሥራ እቅድ ምንን ማካተት አለበት?
+QuestionEn: What should an individual work plan include?
+QuestionOm: Karoora hojii dhuunfaa maal of keessatti qabachuu qaba?
+A: የግል ፍላጎት ብቻ
+B: የቢሮ አድራሻ
+C: የሥራ ድርሻ፣ የሚጠበቅ ውጤት፣ መለኪያ፣ ጊዜና ማስረጃ
+D: የተቋሙን ራዕይ ብቻ
+AEn: Personal preferences only
+BEn: Office address
+CEn: Work contribution, expected result, indicator, deadline, and evidence
+DEn: Only the organization's vision
+AOm: Fedhii dhuunfaa qofa
+BOm: Teessoo waajjiraa
+COm: Gumaacha hojii, bu’aa eegamu, safartuu, yeroo fi ragaa
+DOm: Mul’ata dhaabbatichaa qofa
+Correct: C
+
+Question: ዓመታዊ እቅድን ወደ ቅርብ ጊዜ ተግባር ለመቀየር የትኞቹ እቅዶች ይረዳሉ?
+QuestionEn: Which plans help translate an annual plan into near-term action?
+QuestionOm: Karoora waggaa hojii yeroo dhihoo ta’etti jijjiiruuf karoora kamiitu gargaara?
+A: ወርሃዊና ሳምንታዊ እቅዶች
+B: የአምስት ዓመት ራዕይ ብቻ
+C: የግል የዕረፍት ዝርዝር
+D: የቢሮ ንብረት ዝርዝር
+AEn: Monthly and weekly plans
+BEn: Only a five-year vision
+CEn: Personal leave list
+DEn: Office asset register
+AOm: Karoora ji’aa fi torbee
+BOm: Mul’ata waggaa shanii qofa
+COm: Tarree boqonnaa dhuunfaa
+DOm: Galmee qabeenya waajjiraa
+Correct: A
+
+Question: የሩብ ዓመት እቅድ ዋና ዓላማ ምንድን ነው?
+QuestionEn: What is the main purpose of a quarterly plan?
+QuestionOm: Kaayyoon ijoo karoora kurmaanaa maal?
+A: የዓመቱን ግቦች መሰረዝ
+B: የዓመቱን ዒላማዎች ወደ ሦስት ወር ውጤቶችና ተግባራት መክፈል
+C: የተቋሙን ተልዕኮ መተካት
+D: የሠራተኞችን ቁጥር መቀየር
+AEn: To cancel annual goals
+BEn: To break annual targets into three-month results and activities
+CEn: To replace the organization's mission
+DEn: To change staff numbers
+AOm: Galmoota waggaa haquu
+BOm: Galmoota waggaa gara bu’aa fi hojii ji’a sadiitti qooduu
+COm: Ergama dhaabbatichaa bakka buusuu
+DOm: Baay’ina hojjettootaa jijjiiruu
+Correct: B
+
+Question: በጀትን ከእቅድ ጋር ማያያዝ ለምን ያስፈልጋል?
+QuestionEn: Why must the budget be linked to the plan?
+QuestionOm: Baajata karoora waliin walqabsiisuun maaliif barbaachisa?
+A: የሰነዱን ገጽ ለመጨመር
+B: የስብሰባ ብዛት ለማሳደግ
+C: የሠራተኛ ስም ለመቀየር
+D: ተግባራትን ለማስፈጸም የሚያስፈልጉ ሀብቶችንና ወጪዎችን ለማረጋገጥ
+AEn: To verify the resources and costs needed to carry out activities
+BEn: To increase the number of document pages
+CEn: To increase meeting frequency
+DEn: To change employee names
+AOm: Qabeenya fi baasii hojii raawwachuuf barbaachisu mirkaneessuuf
+BOm: Fuula sanadaa dabaluuf
+COm: Baay’ina walga’ii dabaluuf
+DOm: Maqaa hojjetaa jijjiiruuf
+Correct: A
+
+Question: ክትትልና ግምገማ የሚለያዩት እንዴት ነው?
+QuestionEn: How do monitoring and evaluation differ?
+QuestionOm: Hordoffii fi madaalliin akkamitti adda ba’u?
+A: ሁለቱም የበጀት ዝግጅት ብቻ ናቸው
+B: ክትትል የሰራተኛ ቅጥር ነው፣ ግምገማ የግዥ ሂደት ነው
+C: ክትትል በተደጋጋሚ አፈጻጸምን ይከታተላል፤ ግምገማ ውጤታማነትንና ተጽዕኖን በጥልቀት ይመረምራል
+D: ግምገማ የሚደረገው እቅድ ከመጀመሩ በፊት ብቻ ነው
+AEn: Both are only budget preparation
+BEn: Monitoring is recruitment; evaluation is procurement
+CEn: Monitoring routinely tracks implementation; evaluation examines effectiveness and impact more deeply
+DEn: Evaluation is done only before a plan begins
+AOm: Lamaan isaanii qophii baajataa qofa
+BOm: Hordoffiin qacarrii; madaalliin bittaa
+COm: Hordoffiin raawwii yeroo yerootti hordofa; madaalliin bu’a qabeessummaa fi dhiibbaa gadi fageenyaan qorata
+DOm: Madaalliin karoora dura qofa raawwatama
+Correct: C
+
+Question: ከ100 የታቀዱ ተግባራት 60 ብቻ ከተፈጸሙ ቀጣዩ ትክክለኛ እርምጃ ምንድን ነው?
+QuestionEn: If only 60 of 100 planned activities are completed, what is the appropriate next step?
+QuestionOm: Hojii 100 karoorfame keessaa 60 qofa yoo xumurame, tarkaanfiin itti aanu sirrii kami?
+A: የቀሩትን መደበቅ
+B: መለኪያውን መሰረዝ
+C: ሪፖርት ማቆም
+D: መንስኤዎችን መተንተንና ኃላፊ፣ ጊዜና መለኪያ ያለው ማስተካከያ መወሰን
+AEn: Hide the remaining activities
+BEn: Delete the indicator
+CEn: Stop reporting
+DEn: Analyze causes and define corrective action with an owner, deadline, and measure
+AOm: Hojii hafan dhoksuu
+BOm: Safartuu haquu
+COm: Gabaasa dhaabuu
+DOm: Sababoota xiinxaluun tarkaanfii sirreeffamaa itti gaafatamaa, yeroo fi safartuu qabu murteessuu
+Correct: D
+
+Question: ጥሩ የአፈጻጸም ሪፖርት ምንን ማቅረብ አለበት?
+QuestionEn: What should a good performance report present?
+QuestionOm: Gabaasni raawwii gaariin maal dhiyeessuu qaba?
+A: የተፈጸመ ሥራ፣ ውጤት፣ ማስረጃ፣ ችግርና ቀጣይ እርምጃ
+B: ቁጥር ብቻ
+C: የስብሰባ ቦታ ብቻ
+D: የግል አስተያየት ብቻ
+AEn: Activities completed, results, evidence, barriers, and next actions
+BEn: Numbers only
+CEn: Meeting venue only
+DEn: Personal opinions only
+AOm: Hojii xumurame, bu’aa, ragaa, gufuu fi tarkaanfii itti aanu
+BOm: Lakkoofsa qofa
+COm: Bakka walga’ii qofa
+DOm: Yaada dhuunfaa qofa
+Correct: A
+
+Question: ተጠያቂነት በእቅድ አፈጻጸም ውስጥ ምንን ያረጋግጣል?
+QuestionEn: What does accountability ensure in plan implementation?
+QuestionOm: Itti gaafatamummaan raawwii karooraa keessatti maal mirkaneessa?
+A: ሁሉም ሰው ሥራውን እንዲተው
+B: ማን እንደሚፈጽም፣ ለማን እንደሚያቀርብና ውጤት እንዴት እንደሚመዘን ግልጽ መሆን
+C: የመለኪያ ሥርዓት እንዳይኖር
+D: ሥልጣንን ከኃላፊነት መለየት
+AEn: Clarity about who delivers, who receives reports, and how results are assessed
+BEn: Everyone leaving their work undone
+CEn: Having no measurement system
+DEn: Separating authority from responsibility
+AOm: Ifa ta’uu eenyu akka raawwatu, eenyuuf akka gabaasu fi bu’aan akkamitti akka madaalamu
+BOm: Namni hundi hojii dhiisuu
+COm: Sirna safartuu dhabuu
+DOm: Aangoo itti gaafatamummaa irraa adda baasuu
+Correct: B
+
+Question: ኃላፊነት ከምን ጋር መመጣጠን አለበት?
+QuestionEn: What should responsibility be matched with?
+QuestionOm: Itti gaafatamummaan maal waliin madaaluu qaba?
+A: የግል ፍላጎት
+B: የቢሮ ቀለም
+C: ሥልጣንና ሀብት
+D: የስብሰባ ብዛት
+AEn: Personal preferences
+BEn: Office colour
+CEn: Authority and resources
+DEn: Number of meetings
+AOm: Fedhii dhuunfaa
+BOm: Halluu waajjiraa
+COm: Aangoo fi qabeenya
+DOm: Baay’ina walga’ii
+Correct: C
+
+Question: የእቅድ ባህልን ለማጠናከር የትኛው ተግባር ይረዳል?
+QuestionEn: Which practice helps strengthen a planning culture?
+QuestionOm: Gocha kamtu aadaa karooraa cimsuuf gargaara?
+A: ውጤትን በማስረጃ መወያየትና ከስህተት መማር
+B: ችግሮችን መደበቅ
+C: የተመደቡ ተግባራትን አለመከታተል
+D: የመረጃ ልውውጥን ማቆም
+AEn: Discussing results using evidence and learning from mistakes
+BEn: Hiding problems
+CEn: Not following up assigned actions
+DEn: Stopping information exchange
+AOm: Bu’aa ragaan irratti mari’achuu fi dogoggora irraa barachuu
+BOm: Rakkoolee dhoksuu
+COm: Hojii ramadame hordofuu dhiisuu
+DOm: Odeeffannoo wal jijjiiruu dhaabuu
+Correct: A
+
+Question: የክፍሎች ቅንጅት ለእቅድ አፈጻጸም ለምን ወሳኝ ነው?
+QuestionEn: Why is coordination across units important for plan implementation?
+QuestionOm: Qindoominni kutaalee raawwii karooraaf maaliif murteessaadha?
+A: ክፍሎች እርስ በርስ እንዳይነጋገሩ
+B: የተደጋጋሚ ሥራንና የግብ መቃረንን ለመቀነስ የጋራ መረጃና ውሳኔ ለማጠናከር
+C: ሁሉንም ውሳኔ ለአንድ ሰው ለመተው
+D: የእቅድ ግቦችን ለመሰረዝ
+AEn: To strengthen shared information and decisions and reduce duplication or conflicting goals
+BEn: To prevent units from communicating
+CEn: To leave every decision to one person
+DEn: To cancel planning goals
+AOm: Odeeffannoo fi murtii waliinii cimsuun hojii irra deddeebi’amu fi galma wal faallessu hir’isuuf
+BOm: Kutaaleen akka wal hin haasofne gochuuf
+COm: Murtii hunda nama tokkoof dhiisuuf
+DOm: Galmoota karooraa haquuf
+Correct: B
+
+Question: የአመራር ሚና እቅድን ከማጽደቅ በላይ ምንን ያካትታል?
+QuestionEn: Beyond approving a plan, what does leadership involve?
+QuestionOm: Karoora raggaasisuu caalaa gaheen hoggansaa maal of keessatti qaba?
+A: ሥራውን ሙሉ በሙሉ ለሌሎች መተው
+B: ሪፖርት አለመከታተል
+C: ቅድሚያዎችን ማስታረቅ፣ ሀብት ማቅረብ፣ እንቅፋት ማስወገድና ውሳኔ መስጠት
+D: የተቋሙን ግቦች መተው
+AEn: Aligning priorities, providing resources, removing barriers, and making decisions
+BEn: Not following up reports
+CEn: Leaving all work to others
+DEn: Abandoning organizational goals
+AOm: Dursa wal-simsiisuu, qabeenya kennuu, gufuu balleessuu fi murtii kennuu
+BOm: Gabaasa hordofuu dhiisuu
+COm: Hojii hunda namoota biroof dhiisuu
+DOm: Galmoota dhaabbatichaa dhiisuu
+Correct: C

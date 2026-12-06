@@ -1,0 +1,543 @@
+Question: ኢ-ገቨርናንስ በዋናነት ምንን ያመለክታል?
+QuestionEn: What does e-governance primarily mean?
+QuestionOm: E-Governance irra caalaa maal jechuu dha?
+A: የመንግሥትን ሥራ ለግል ድርጅቶች ማስረከብ
+B: ቴክኖሎጂን በመጠቀም የመንግሥት አገልግሎትና አሠራርን ማሻሻል
+C: የወረቀት ሰነዶችን በሙሉ ማጥፋት
+D: መንግሥት ድረ-ገጽ መክፈት ብቻ
+AEn: Transferring all government work to private companies
+BEn: Improving public services and government operations through technology
+CEn: Eliminating all paper documents
+DEn: Opening a government website only
+AOm: Hojii mootummaa hunda dhaabbilee dhuunfaaf kennuu
+BOm: Teeknooloojii fayyadamuun tajaajila uummataa fi hojii mootummaa fooyyessuu
+COm: Sanadoota waraqaa hunda balleessuu
+DOm: Marsariitii mootummaa qofa banuu
+Correct: B
+
+Question: የኢ-ገቨርናንስ ዋና ዓላማ የትኛው ነው?
+QuestionEn: Which is a central objective of e-governance?
+QuestionOm: Kaayyoon ijoo E-Governance isa kami?
+A: ሁሉንም ውሳኔዎች በአንድ ቢሮ ማሰባሰብ
+B: የዜጎችን ተሳትፎ መቀነስ
+C: የመረጃ ልውውጥን ማቆም
+D: አገልግሎትን ፈጣን፣ ተደራሽና ተጠያቂ ማድረግ
+AEn: Centralizing every decision in one office
+BEn: Reducing citizen participation
+CEn: Stopping information exchange
+DEn: Making services faster, accessible, and accountable
+AOm: Murtii hunda waajjira tokko keessatti kuusuu
+BOm: Hirmaannaa lammiilee hir'isuu
+COm: Waljijjiirraa odeeffannoo dhaabuu
+DOm: Tajaajila saffisaa, dhaqqabamaa fi itti gaafatamummaa qabu gochuu
+Correct: D
+
+Question: G2C የሚለው የኢ-ገቨርናንስ ሞዴል ምንን ይወክላል?
+QuestionEn: What does the G2C e-governance model represent?
+QuestionOm: G2C jechuun maal agarsiisa?
+A: መንግሥት ለንግድ
+B: መንግሥት ለመንግሥት
+C: መንግሥት ለዜጋ
+D: መንግሥት ለሠራተኛ
+AEn: Government to Business
+BEn: Government to Government
+CEn: Government to Citizen
+DEn: Government to Employee
+AOm: Mootummaa irraa gara daldalaatti
+BOm: Mootummaa irraa gara mootummaa
+COm: Mootummaa irraa gara lammii
+DOm: Mootummaa irraa gara hojjetaa
+Correct: C
+
+Question: በG2G አገልግሎት ውስጥ ዋናው ትኩረት ምንድን ነው?
+QuestionEn: What is the main focus of G2G services?
+QuestionOm: Tajaajila G2G keessatti xiyyeeffannoon guddaan maal irratti?
+A: ዜጎች መዝናኛ እንዲያገኙ ማድረግ
+B: የዜጎችን የግል መለያ በይፋ ማሳየት
+C: የግል ንግድ ማስተዳደር
+D: በመንግሥት ተቋማት መካከል መረጃና አገልግሎት ማስተባበር
+AEn: Providing entertainment to citizens
+BEn: Publicly displaying citizens' personal identifiers
+CEn: Managing private businesses
+DEn: Coordinating information and services between government institutions
+AOm: Lammiileen bashannana akka argatan gochuu
+BOm: Eenyummaa dhuunfaa lammiilee ifatti agarsiisuu
+COm: Daldala dhuunfaa bulchuu
+DOm: Dhaabbilee mootummaa gidduutti odeeffannoo fi tajaajila qindeessuu
+Correct: D
+
+Question: ዲጂታል አገልግሎት ሲነደፍ ቅድሚያ ሊሰጠው የሚገባው ምንድን ነው?
+QuestionEn: What should be prioritized when designing a digital public service?
+QuestionOm: Tajaajila uummataa dijitaalaa yeroo saxaxnu maal dursuu qabna?
+A: የተጠቃሚውን ፍላጎትና የአጠቃቀም ቀላልነት
+B: በጣም ብዙ የማይጠቅሙ ደረጃዎችን
+C: የተጠቃሚውን ግብረመልስ መተው
+D: በአንድ የመሣሪያ ዓይነት ብቻ መሥራት
+AEn: User needs and ease of use
+BEn: A large number of unnecessary steps
+CEn: Ignoring user feedback
+DEn: Working on only one device type
+AOm: Fedhii fayyadamaa fi salphina itti fayyadamaa
+BOm: Tarkaanfiiwwan hin barbaachifne baay'ee dabalu
+COm: Yaada fayyadamaa tuffachuu
+DOm: Gosa meeshaa tokko qofa irratti hojjechuu
+Correct: A
+
+Question: በዲጂታል አገልግሎት ውስጥ የሥራ ሂደትን ካርታ ማድረግ ለምን ይጠቅማል?
+QuestionEn: Why is mapping a workflow useful in a digital service project?
+QuestionOm: Pirojektii tajaajila dijitaalaa keessatti adeemsa hojii kaartaa gochuun maaliif fayyada?
+A: የሥራ ሂደቱን የበለጠ ውስብስብ ለማድረግ
+B: የሠራተኞችን ስም ለመቀየር
+C: የዜጎችን መብት ለመቀነስ
+D: አላስፈላጊ ደረጃዎችንና መዘግየቶችን ለመለየት
+AEn: To make the workflow more complicated
+BEn: To rename employees
+CEn: To reduce citizens' rights
+DEn: To identify unnecessary steps and delays
+AOm: Adeemsa hojii caalaatti walxaxaa gochuuf
+BOm: Maqaa hojjettootaa jijjiiruuf
+COm: Mirga lammiilee hir'isuuf
+DOm: Tarkaanfiiwwan hin barbaachifnee fi harkifannaa adda baasuuf
+Correct: D
+
+Question: የመረጃ አስተዳደር በዋናነት ምንን ይወስናል?
+QuestionEn: What does data governance primarily define?
+QuestionOm: Bulchiinsi odeeffannoo irra caalaa maal murteessa?
+A: የቢሮ የቀለም ምርጫ
+B: መረጃን ማን እንደሚሰበስብ፣ እንደሚጠቀምና እንደሚጠብቅ
+C: የሠራተኞችን የዕረፍት ቀን ብቻ
+D: የኮምፒውተር የሽያጭ ዋጋ
+AEn: The office colour scheme
+BEn: Who collects, uses, and protects information
+CEn: Employees' leave days only
+DEn: The selling price of computers
+AOm: Filannoo halluu waajjiraa
+BOm: Eenyu odeeffannoo akka walitti qabu, fayyadamu fi eegu
+COm: Guyyaa boqonnaa hojjettootaa qofa
+DOm: Gatii gurgurtaa kompiitaraa
+Correct: B
+
+Question: ከሚከተሉት ውስጥ ጥራት ያለው መረጃ ባህሪ የትኛው ነው?
+QuestionEn: Which is a characteristic of high-quality data?
+QuestionOm: Amaloota odeeffannoo qulqullina qabu keessaa tokko kami?
+A: ያልተረጋገጠ መሆን
+B: ያለ ቀን መቆየት
+C: ትክክለኛ፣ ሙሉና ወቅታዊ መሆን
+D: ተመሳሳይ መረጃ በተለያየ መልኩ መመዝገብ
+AEn: Being unverified
+BEn: Remaining undated
+CEn: Being accurate, complete, and up to date
+DEn: Recording the same information inconsistently
+AOm: Kan hin mirkanoofne ta'uu
+BOm: Guyyaa malee turuu
+COm: Sirrii, guutuu fi yeroo isaa eeggate ta'uu
+DOm: Odeeffannoo wal fakkaatu karaa adda addaatiin galmeessuu
+Correct: C
+
+Question: Interoperability በመንግሥት ሥርዓቶች መካከል ምንን ያስችላል?
+QuestionEn: What does interoperability enable between government systems?
+QuestionOm: Interoperability sirnoota mootummaa gidduutti maal dandeessisa?
+A: በተስማሙ መስፈርቶች መረጃን መለዋወጥና መረዳት
+B: ሁሉንም ሥርዓቶች ከኢንተርኔት ማለየት
+C: የተቋማትን መረጃ ማጥፋት
+D: የተለያዩ ተቋማት እርስ በርስ እንዳይገናኙ ማድረግ
+AEn: Exchanging and understanding data using agreed standards
+BEn: Disconnecting all systems from the internet
+CEn: Deleting institutional data
+DEn: Preventing institutions from communicating
+AOm: Istaandaardii waliigalameen odeeffannoo wal jijjiiruu fi hubachuu
+BOm: Sirnoota hunda interneetii irraa kutuu
+COm: Odeeffannoo dhaabbilee balleessuu
+DOm: Dhaabbileen akka wal hin qunnamne gochuu
+Correct: A
+
+Question: የመረጃ ደህንነት CIA መርህ የሚያካትተው የትኞቹን ነው?
+QuestionEn: Which elements are included in the CIA triad of information security?
+QuestionOm: Seerri CIA kan nageenya odeeffannoo maal of keessatti qabata?
+A: ወጪ፣ ገቢና ትርፍ
+B: ፍጥነት፣ ዋጋና መጠን
+C: ሚስጥራዊነት፣ ትክክለኛነትና ተገኝነት
+D: ምዝገባ፣ ማስታወቂያና ሽያጭ
+AEn: Cost, revenue, and profit
+BEn: Speed, price, and size
+CEn: Confidentiality, integrity, and availability
+DEn: Registration, advertising, and sales
+AOm: Baasii, galii fi bu'aa
+BOm: Saffisa, gatii fi hamma
+COm: Iccitii eeguu, guutummaa fi argamuu
+DOm: Galmee, beeksisa fi gurgurtaa
+Correct: C
+
+Question: በመንግሥት ዲጂታል ሥርዓት ውስጥ የሠራተኛ መዳረሻ መብት እንዴት መወሰን አለበት?
+QuestionEn: How should staff access rights in a government digital system be assigned?
+QuestionOm: Sirna dijitaalaa mootummaa keessatti mirgi seensaa hojjettootaa akkamitti murtaa'uu qaba?
+A: ሁሉም ሠራተኞች ሙሉ ፈቃድ እንዲኖራቸው
+B: በሥራ ሚናና በሚያስፈልጋቸው ደረጃ ብቻ
+C: የይለፍ ቃል ሳይጠቀሙ
+D: በየቀኑ በዘፈቀደ እንዲቀየር
+AEn: Give every employee full access
+BEn: According to job role and least necessary access
+CEn: Without using passwords
+DEn: Change access randomly every day
+AOm: Hojjettoota hundaaf hayyama guutuu kennuu
+BOm: Gahee hojii fi hamma barbaachisaa ta'een qofa kennuu
+COm: Jecha darbii malee fayyadamuu
+DOm: Hayyama guyyaa guyyaan tasaan jijjiiruu
+Correct: B
+
+Question: የማስገር (phishing) ጥቃትን ለመከላከል ትክክለኛው ተግባር የትኛው ነው?
+QuestionEn: Which action helps protect against phishing attacks?
+QuestionOm: Haleellaa phishing irraa of eeguuf gochi sirrii kami?
+A: ከማይታወቅ ላኪ የመጣ ማገናኛን ወዲያውኑ መክፈት
+B: የይለፍ ቃልን በኢሜይል ለማንም መላክ
+C: የላኪውን አድራሻና የመልዕክቱን ትክክለኛነት ማረጋገጥ
+D: ሁሉንም የደህንነት ማስጠንቀቂያዎች መተው
+AEn: Open links from unknown senders immediately
+BEn: Email your password to anyone who asks
+CEn: Verify the sender and the legitimacy of the message
+DEn: Ignore all security warnings
+AOm: Hidhaa ergaa nama hin beekamne irraa dhufe battalumatti banuu
+BOm: Jecha darbii nama gaafate kamiyyuu imeeliidhaan erguu
+COm: Teessoo ergaa fi dhugummaa ergaa mirkaneessuu
+DOm: Akeekkachiisa nageenyaa hunda tuffachuu
+Correct: C
+
+Question: ዲጂታል ማንነት ምንን ያግዛል?
+QuestionEn: What does digital identity help to do?
+QuestionOm: Eenyummaan dijitaalaa maal gochuuf gargaara?
+A: ተጠቃሚን በኤሌክትሮኒክ መንገድ መለየትና ማረጋገጥ
+B: ሁሉንም የግል መረጃ በይፋ ማሳየት
+C: የይለፍ ቃልን ማስወገድ
+D: የተጠቃሚውን የሥራ ቦታ መቀየር
+AEn: Identifying and verifying a user electronically
+BEn: Publishing all personal information
+CEn: Eliminating passwords
+DEn: Changing the user's workplace
+AOm: Fayyadamaa karaa elektirooniksiitiin adda baasuu fi mirkaneessuu
+BOm: Odeeffannoo dhuunfaa hunda ifatti agarsiisuu
+COm: Jecha darbii balleessuu
+DOm: Bakka hojii fayyadamaa jijjiiruu
+Correct: A
+
+Question: Authentication እና Authorization መካከል ያለው ልዩነት ምንድን ነው?
+QuestionEn: What is the difference between authentication and authorization?
+QuestionOm: Garaagarummaan authentication fi authorization maali?
+A: ሁለቱም የክፍያ ዘዴዎች ናቸው
+B: Authentication ማንነትን ያረጋግጣል፤ authorization የተፈቀደውን ተግባር ይወስናል
+C: Authentication ፋይል ያጠፋል፤ authorization ፋይል ይፈጥራል
+D: ምንም ልዩነት የላቸውም
+AEn: Both are payment methods
+BEn: Authentication verifies identity; authorization determines permitted actions
+CEn: Authentication deletes files; authorization creates files
+DEn: They have no difference
+AOm: Lamaan isaanii mala kaffaltii ti
+BOm: Authentication eenyummaa mirkaneessa; authorization hojii hayyamame murteessa
+COm: Authentication faayila balleessa; authorization faayila uuma
+DOm: Garaagarummaa hin qaban
+Correct: B
+
+Question: ዲጂታል ፊርማ በዋናነት ምንን ለማረጋገጥ ይረዳል?
+QuestionEn: What does a digital signature primarily help verify?
+QuestionOm: Mallattoon dijitaalaa irra caalaa maal mirkaneessuuf gargaara?
+A: የሰነዱን የወረቀት መጠን
+B: የሰነዱን የሽያጭ ዋጋ
+C: የሰነዱን የታተመበት ቦታ ብቻ
+D: የሰነዱን ምንጭና ትክክለኛነት
+AEn: The paper size of a document
+BEn: The selling price of a document
+CEn: Only the place where it was printed
+DEn: The document's origin and integrity
+AOm: Hamma waraqaa sanadaa
+BOm: Gatii gurgurtaa sanadaa
+COm: Bakka itti maxxanfame qofa
+DOm: Madda fi guutummaa sanadaa
+Correct: D
+
+Question: ዲጂታል ክፍያ ሥርዓት ምን ዓይነት ተጨማሪ ቁጥጥር ይፈልጋል?
+QuestionEn: What additional control does a digital payment system require?
+QuestionOm: Sirni kaffaltii dijitaalaa to'annoo dabalataa akkamii barbaada?
+A: የግብይት ማረጋገጫና የቅሬታ መፍቻ ሂደት
+B: የክፍያ መዝገብን ማጥፋት
+C: የተጠቃሚዎችን መለያ ለሁሉም ማሳየት
+D: ያለ ማረጋገጫ ግብይት መፈጸም
+AEn: Transaction confirmation and a dispute-resolution process
+BEn: Deleting payment records
+CEn: Showing every user's account to everyone
+DEn: Processing transactions without verification
+AOm: Mirkaneessa daldalaa fi adeemsa komii furuu
+BOm: Galmee kaffaltii balleessuu
+COm: Herrega fayyadamtootaa hunda namoota hundaaf agarsiisuu
+DOm: Mirkaneessa malee daldala raawwachuu
+Correct: A
+
+Question: “ግልጽ፣ ተሳታፊና ተጠያቂ አስተዳደር” ምንን ያካትታል?
+QuestionEn: What does transparent, participatory, and accountable governance include?
+QuestionOm: Bulchiinsi iftoomina qabu, hirmaachisaa fi itti gaafatamummaa qabu maal of keessatti qabata?
+A: ውሳኔዎችን ሁሉ ከሕዝብ መደበቅ
+B: የቅሬታ ሂደቶችን መዝጋት
+C: ተገቢ መረጃን ማቅረብ፣ ዜጎችን ማሳተፍና ለውጤት ተጠያቂ መሆን
+D: የሕዝብን ጥያቄ ሳይመልሱ መተው
+AEn: Hiding all decisions from the public
+BEn: Closing complaint processes
+CEn: Providing appropriate information, involving citizens, and being answerable for results
+DEn: Ignoring public questions
+AOm: Murtii hunda uummata irraa dhoksuu
+BOm: Adeemsa komii cufuu
+COm: Odeeffannoo barbaachisaa dhiyeessuu, lammiilee hirmaachisuu fi bu'aaf itti gaafatamuu
+DOm: Gaaffii uummataa deebii malee dhiisuu
+Correct: C
+
+Question: የሕዝብ ተሳትፎን በዲጂታል መንገድ ለማጠናከር የሚረዳው የትኛው ነው?
+QuestionEn: Which tool can strengthen public participation digitally?
+QuestionOm: Meeshaan kam hirmaannaa uummataa karaa dijitaalaa cimsuu danda'a?
+A: የሕዝብ ምክክርና የቅሬታ ማቅረቢያ መድረክ
+B: የሕዝብን አስተያየት መከልከል
+C: የመረጃ ጥያቄዎችን ማጥፋት
+D: የማይገናኙ የውሳኔ ሂደቶች
+AEn: Online public consultations and complaint platforms
+BEn: Blocking public feedback
+CEn: Deleting information requests
+DEn: Disconnected decision-making processes
+AOm: Waltajjii marii uummataa fi dhiyeessa komii
+BOm: Yaada uummataa dhorkuu
+COm: Gaaffii odeeffannoo balleessuu
+DOm: Adeemsa murtii wal hin qunnamin
+Correct: A
+
+Question: መንግሥት መረጃን በይፋ ሲያቀርብ ምን ማረጋገጥ አለበት?
+QuestionEn: What should a government ensure when publishing public information?
+QuestionOm: Mootummaan odeeffannoo uummataa yeroo maxxansu maal mirkaneessuu qaba?
+A: መረጃው ያልተረጋገጠ እንዲሆን
+B: መረጃው ትክክለኛ፣ ወቅታዊ፣ ተደራሽና ግልጽ እንዲሆን
+C: መረጃው ለጥቂት ሰዎች ብቻ እንዲታይ
+D: የግል መረጃ ያለ ሕጋዊ ምክንያት እንዲገለጥ
+AEn: That the information is unverified
+BEn: That it is accurate, current, accessible, and clear
+CEn: That it is visible only to a few people
+DEn: That personal data is disclosed without lawful reason
+AOm: Odeeffannoon hin mirkanoofne akka ta'u
+BOm: Sirrii, yeroo isaa eeggate, dhaqqabamaa fi ifa akka ta'u
+COm: Namoota muraasaaf qofa akka mul'atu
+DOm: Odeeffannoon dhuunfaa sababaa seeraa malee akka saaxilamu
+Correct: B
+
+Question: የዲጂታል ፕሮጀክት ከመጀመሩ በፊት መጀመሪያ ሊገለጽ የሚገባው ምንድን ነው?
+QuestionEn: What should be defined first before starting a digital project?
+QuestionOm: Pirojektii dijitaalaa jalqabuu dura jalqaba maal ibsamuu qaba?
+A: የሚገዛው ኮምፒውተር ብራንድ
+B: የቢሮ ግድግዳ ቀለም
+C: የሚፈታው ችግርና የሚለኩ ዓላማዎች
+D: የፕሮጀክቱ ማስታወቂያ ሙዚቃ
+AEn: The brand of computer to purchase
+BEn: The office wall colour
+CEn: The problem to solve and measurable objectives
+DEn: The project's advertising music
+AOm: Gosa kompiitaraa bitamu
+BOm: Halluu dallaa waajjiraa
+COm: Rakkoo furamuu qabu fi kaayyoo safaramuu danda'u
+DOm: Muuziqaa beeksisa pirojektii
+Correct: C
+
+Question: የኢ-ገቨርናንስ ፕሮጀክትን በደህና ለማስፋፋት የሚመከረው ዘዴ የትኛው ነው?
+QuestionEn: Which approach is recommended for safely scaling an e-governance project?
+QuestionOm: Pirojektii E-Governance karaa nageenya qabuun babal'isuuf mala kamtu gorfama?
+A: ያለ ሙከራ በአንድ ጊዜ በሁሉም ቦታ መጀመር
+B: ትንሽ ሙከራ ማድረግ፣ ግብረመልስ መሰብሰብና በደረጃ ማስፋፋት
+C: የተጠቃሚዎችን ስልጠና መተው
+D: የሥራ ውጤትን አለመለካት
+AEn: Launch everywhere at once without testing
+BEn: Pilot on a small scale, gather feedback, and expand gradually
+CEn: Skip user training
+DEn: Avoid measuring performance
+AOm: Yaalii malee bakka hunda yeroo tokko jalqabuu
+BOm: Yaalii xiqqaa gochuu, yaada walitti qabuu fi suuta babal'isuu
+COm: Leenjii fayyadamtootaa dhiisuu
+DOm: Bu'aa hojii safaruu dhiisuu
+Correct: B
+
+Question: በዲጂታል ለውጥ ወቅት ሠራተኞችን ማሰልጠን ለምን አስፈላጊ ነው?
+QuestionEn: Why is staff training important during digital transformation?
+QuestionOm: Yeroo jijjiirama dijitaalaa leenjii hojjettootaa kennuun maaliif barbaachisaa dha?
+A: አዲሱን ሥርዓት በትክክል እንዲጠቀሙና ለለውጡ እንዲላመዱ
+B: የሥራ ሂደቱን እንዲያቆሙ
+C: የይለፍ ቃላቸውን ለሌሎች እንዲሰጡ
+D: የተጠቃሚዎችን ጥያቄ እንዳይመልሱ
+AEn: To use the new system correctly and adapt to change
+BEn: To stop the workflow
+CEn: To share their passwords with others
+DEn: To avoid responding to users
+AOm: Sirna haaraa sirriitti fayyadamuu fi jijjiiramaaf madaquuf
+BOm: Adeemsa hojii dhaabuuf
+COm: Jecha darbii isaanii namootaaf kennuuf
+DOm: Gaaffii fayyadamtootaa deebisuu dhiisuuf
+Correct: A
+
+Question: በወረዳ ደረጃ የዲጂታል አገልግሎት ሲተገበር የትኛው አካባቢያዊ ሁኔታ መታሰብ አለበት?
+QuestionEn: Which local condition should be considered when implementing digital services at woreda level?
+QuestionOm: Sadarkaa aanaatti tajaajila dijitaalaa hojiirra yeroo oolchan haalli naannoo kam ilaalamuu qaba?
+A: የቋንቋ፣ የኔትወርክና የኤሌክትሪክ አቅም
+B: የዓለም አቀፍ የፋሽን ለውጥ
+C: የሌላ አገር የሕግ ሥርዓት ብቻ
+D: የቢሮ የጌጥ ዕቃዎች
+AEn: Local language, network, and electricity capacity
+BEn: Global fashion trends
+CEn: Only another country's legal system
+DEn: Office decorations
+AOm: Afaan naannoo, humna neetworkii fi ibsaa
+BOm: Jijjiirama faashinii addunyaa
+COm: Sirna seeraa biyya biraa qofa
+DOm: Mi'a miidhaginaa waajjiraa
+Correct: A
+
+Question: በዲጂታል አገልግሎት ስኬትን ለመለካት የትኛው መለኪያ ተገቢ ነው?
+QuestionEn: Which measure is appropriate for evaluating digital service success?
+QuestionOm: Milkaa'ina tajaajila dijitaalaa madaaluuf safartuun kam mijataa dha?
+A: የድረ-ገጹ የጀርባ ቀለም
+B: የአገልግሎት ጊዜ፣ ወጪ፣ እርካታና የስህተት መጠን
+C: የሠራተኞች የጫማ ብዛት
+D: የማስታወቂያ ርዝመት
+AEn: Website background colour
+BEn: Service time, cost, satisfaction, and error rate
+CEn: Number of employees' shoes
+DEn: Advertisement length
+AOm: Halluu duubbee marsariitii
+BOm: Yeroo tajaajilaa, baasii, quufinsa fi hamma dogoggoraa
+COm: Baay'ina kophee hojjettootaa
+DOm: Dheerina beeksisaa
+Correct: B
+
+Question: ዲጂታል ክፍተትን ለመቀነስ የትኛው እርምጃ ይረዳል?
+QuestionEn: Which action helps reduce the digital divide?
+QuestionOm: Garaagarummaa dijitaalaa hir'isuuf tarkaanfiin kam gargaara?
+A: አገልግሎትን በአንድ ቋንቋ ብቻ ማቅረብ
+B: ኢንተርኔት የሌላቸውን ዜጎች ማግለል
+C: በብዙ ቋንቋ ማቅረብ፣ ተደራሽነትን ማሻሻልና አማራጭ የአገልግሎት መንገዶችን መጠበቅ
+D: ለአካል ጉዳተኞች የሚሆኑ አማራጮችን ማስወገድ
+AEn: Offer services in only one language
+BEn: Exclude citizens without internet access
+CEn: Provide multiple languages, improve accessibility, and retain alternative service channels
+DEn: Remove options for people with disabilities
+AOm: Tajaajila afaan tokko qofaan dhiyeessuu
+BOm: Lammiilee interneetii hin qabne keessaa baasuu
+COm: Afaanota hedduun dhiyeessuu, dhaqqabummaa fooyyessuu fi karaa tajaajilaa filannoo eeguu
+DOm: Filannoowwan namoota qaama miidhamtootaaf ta'an balleessuu
+Correct: C
+
+Question: የዜጎችን የግል መረጃ ለመጠበቅ ተገቢው መርህ የትኛው ነው?
+QuestionEn: Which principle is appropriate for protecting citizens' personal data?
+QuestionOm: Odeeffannoo dhuunfaa lammiilee eeguuf bu'uura sirrii ta'e kami?
+A: መረጃን ያለ ዓላማ መሰብሰብ
+B: የግል መረጃን ለማንም መሸጥ
+C: የመረጃ ጥበቃን ችላ ማለት
+D: መረጃን ለተፈቀደና ግልጽ ዓላማ ብቻ መሰብሰብና መጠቀም
+AEn: Collect data without a purpose
+BEn: Sell personal data to anyone
+CEn: Ignore data protection
+DEn: Collect and use data only for an authorized, disclosed purpose
+AOm: Kaayyoo malee odeeffannoo walitti qabuu
+BOm: Odeeffannoo dhuunfaa nama kamiyyuu gurguruu
+COm: Eegumsa odeeffannoo tuffachuu
+DOm: Odeeffannoo kaayyoo hayyamamee ifa ta'eef qofa walitti qabuu fi fayyadamuu
+Correct: D
+
+Question: በወረዳ የኢ-ገቨርናንስ ፕሮጀክት ውስጥ የጥገናና የድጋፍ ወጪን ማቀድ ለምን ያስፈልጋል?
+QuestionEn: Why should maintenance and support costs be planned in a woreda e-governance project?
+QuestionOm: Pirojektii E-Governance aanaa keessatti baasii suphaa fi deeggarsaa karoorsuun maaliif barbaachisa?
+A: ሥርዓቱ ከተጀመረ በኋላም እንዲሰራና እንዲዘመን
+B: ሥርዓቱ በፍጥነት እንዲተው
+C: የተጠቃሚዎችን ብዛት ለመደበቅ
+D: የመረጃ ቅጂ እንዳይኖር
+AEn: To keep the system operating and updated after launch
+BEn: To abandon the system quickly
+CEn: To hide the number of users
+DEn: To prevent data backups
+AOm: Sirni erga jalqabee booda akka hojjetu fi haaromu gochuuf
+BOm: Sirna saffisaan dhiisuuf
+COm: Baay'ina fayyadamtootaa dhoksuuf
+DOm: Kuusaan deeggarsaa akka hin jiraanne gochuuf
+Correct: A
+
+Question: የኢ-ገቨርናንስ አገልግሎት ሲቋረጥ ተቋሙ ምን ማድረግ አለበት?
+QuestionEn: What should an institution do when an e-governance service is interrupted?
+QuestionOm: Tajaajilli E-Governance yeroo addaan citu dhaabbanni maal gochuu qaba?
+A: ችግሩን ከሕዝብ መደበቅ
+B: ተጠቃሚዎችን ሳያሳውቅ መተው
+C: ተጠቃሚዎችን ማሳወቅ፣ የአማራጭ አገልግሎት መንገድ ማቅረብና ሥርዓቱን ማስመለስ
+D: ሁሉንም መረጃ ማጥፋት
+AEn: Hide the problem from the public
+BEn: Leave users uninformed
+CEn: Inform users, provide an alternative channel, and restore the system
+DEn: Delete all information
+AOm: Rakkoo uummata irraa dhoksuu
+BOm: Fayyadamtoota osoo hin beeksisin dhiisuu
+COm: Fayyadamtoota beeksisuu, karaa filannoo dhiyeessuu fi sirna deebisanii hojii jalqabsiisuu
+DOm: Odeeffannoo hunda balleessuu
+Correct: C
+
+Question: የኢ-ገቨርናንስ ሥርዓት የሚያሳየውን የሥራ ውጤት ለማሻሻል የትኛው የአስተዳደር ተግባር ይጠቅማል?
+QuestionEn: Which management practice helps improve the performance of an e-governance system?
+QuestionOm: Raawwii sirna E-Governance fooyyessuuf hojii bulchiinsaa kamtu fayyada?
+A: ግብረመልስን አለመቀበል
+B: መለኪያዎችን መከታተል፣ ግብረመልስ መተንተንና በውጤት መሠረት ማሻሻል
+C: ስህተቶችን መደበቅ
+D: ሥርዓቱን ሳይፈትሹ መተው
+AEn: Reject feedback
+BEn: Monitor indicators, analyze feedback, and improve based on evidence
+CEn: Hide errors
+DEn: Leave the system untested
+AOm: Yaada fudhachuu diduu
+BOm: Safartuu hordofuu, yaada xiinxaluu fi ragaa irratti hundaa'uun fooyyessuu
+COm: Dogoggora dhoksuu
+DOm: Sirna osoo hin qoratin dhiisuu
+Correct: B
+
+Question: የኢ-ገቨርናንስ ሥርዓት ሲገዛ ወይም ሲዘጋጅ የረጅም ጊዜ ተጠቃሚነትን ለማረጋገጥ ምን መታየት አለበት?
+QuestionEn: What should be considered to ensure long-term sustainability when procuring or developing an e-governance system?
+QuestionOm: Sirna E-Governance yeroo bitan ykn qopheessan itti fufiinsa yeroo dheeraa mirkaneessuuf maal ilaalamuu qaba?
+A: የጥገና፣ የድጋፍ፣ የሥልጠናና የዝማኔ አቅም
+B: የመጀመሪያ የግዢ ዋጋ ብቻ
+C: የማስታወቂያ ቀለም
+D: የሥርዓቱ ስም ርዝመት
+AEn: Maintenance, support, training, and upgrade capacity
+BEn: Initial purchase price only
+CEn: Advertisement colour
+DEn: Length of the system's name
+AOm: Dandeettii suphaa, deeggarsaa, leenjii fi haaromsa
+BOm: Gatii bittaa jalqabaa qofa
+COm: Halluu beeksisaa
+DOm: Dheerina maqaa sirnichaa
+Correct: A
+
+Question: የዜጋ ጥያቄ በዲጂታል ሥርዓት ሲመዘገብ የትኛው ባህሪ አገልግሎቱን የበለጠ ተጠያቂ ያደርገዋል?
+QuestionEn: Which feature makes a digitally registered citizen request more accountable?
+QuestionOm: Gaaffiin lammii sirna dijitaalaa keessatti yeroo galmaa'u amala kamtu itti gaafatamummaa tajaajilaa cimsaa?
+A: የጥያቄውን መዝገብ ማጥፋት
+B: የተጠያቂ አካልና የሂደት ሁኔታ ክትትል መኖር
+C: ለጥያቄው ቁጥር አለመስጠት
+D: ማን እንደተቀበለው አለመመዝገብ
+AEn: Deleting the request record
+BEn: Tracking the responsible office and request status
+CEn: Not assigning a reference number
+DEn: Not recording who received it
+AOm: Galmee gaaffii balleessuu
+BOm: Waajjira itti gaafatamaa fi haala gaaffii hordofuu
+COm: Lakkoofsa wabii kennuu dhiisuu
+DOm: Eenyu akka fudhate galmeessuu dhiisuu
+Correct: B
+
+Question: በኢትዮጵያ ወረዳ የዲጂታል ለውጥ ሲተገበር የትኛው አቀራረብ ዘላቂ ውጤት ያመጣል?
+QuestionEn: Which approach is most likely to produce sustainable digital transformation in an Ethiopian woreda?
+QuestionOm: Aanaa Itoophiyaa keessatti jijjiirama dijitaalaa yeroo hojiirra oolchan mala kamtu bu'aa itti fufiinsa qabu fida?
+A: ቴክኖሎጂን ብቻ ግዢ ማድረግ
+B: የአካባቢን ፍላጎት ሳያጠኑ ሥርዓት መጫን
+C: ቴክኖሎጂን፣ ሰው ኃይልን፣ ሂደትን፣ ቋንቋንና ጥገናን በአንድነት ማቀናጀት
+D: የሠራተኞችን ሚና ሳያብራሩ ለውጥ ማድረግ
+AEn: Purchasing technology alone
+BEn: Installing a system without studying local needs
+CEn: Integrating technology, staff capacity, processes, language, and maintenance
+DEn: Changing systems without explaining staff roles
+AOm: Teeknooloojii qofa bituu
+BOm: Fedhii naannoo osoo hin qoratin sirna dhaabuu
+COm: Teeknooloojii, dandeettii hojjettootaa, adeemsa, afaanii fi suphaa walitti qindeessuu
+DOm: Gahee hojjettootaa osoo hin ibsin jijjiirama fiduu
+Correct: C
