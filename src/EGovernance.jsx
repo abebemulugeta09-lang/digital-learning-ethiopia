@@ -335,29 +335,47 @@ export default function EGovernance({ user, language = "am" }) {
       <section className="egov-quiz">
         <h3>{t.quiz}</h3>
         <p>{t.note}</p>
-        {result ? (
+        {isAdmin && onManageExam && (
+          <button type="button" onClick={onManageExam}>{t.manageQuestions}</button>
+        )}
+        {examLoading ? (
+          <p role="status">{t.examLoading}</p>
+        ) : examError ? (
+          <p role="alert" className="egov-message">{examError}</p>
+        ) : result ? (
           <div className="egov-result" role="status">
-            <strong>{t.score}: {result.score}% ({result.correct}/{result.total})</strong>
-            <p className={result.score >= PASS_MARK ? "egov-pass" : "egov-fail"}>{result.score >= PASS_MARK ? t.pass : t.fail}</p>
-            <p>{t.certificate}</p>
+            <strong>{t.score}: {result.score}% ({result.correctAnswers}/{result.totalQuestions})</strong>
+            <p className={result.passed ? "egov-pass" : "egov-fail"}>{result.passed ? t.pass : t.fail}</p>
+            {result.certificateIssued && result.certificateCode ? (
+              <p>{t.certificateCode}: <strong>{result.certificateCode}</strong></p>
+            ) : (
+              <p>{t.certificate}</p>
+            )}
             <button type="button" onClick={() => { setAnswers({}); setResult(null); }}>{t.retry}</button>
           </div>
+        ) : examQuestions.length === 0 ? (
+          <p>{t.examUnavailable}</p>
         ) : (
           <form onSubmit={submitQuiz}>
-            {quiz.map((item, index) => (
-              <fieldset className="egov-question" key={index}>
-                <legend>{index + 1}. {item.q[lang]}</legend>
-                {item.o.map((option, optionIndex) => (
-                  <label key={optionIndex}>
-                    <input type="radio" name={"egov-q-" + index} value={optionIndex} checked={Number(answers[index]) === optionIndex} onChange={() => setAnswers(previous => ({ ...previous, [index]: String(optionIndex) }))} required />
-                    {option[lang]}
-                  </label>
-                ))}
-              </fieldset>
-            ))}
-            <button type="submit" disabled={Object.keys(answers).length !== quiz.length}>{t.submit}</button>
+            {examQuestions.map((item, index) => {
+              const questionText = lang === "en" ? (item.questionEn || item.question) : lang === "om" ? (item.questionOm || item.question) : item.question;
+              const optionSet = lang === "en" ? (item.optionsEn || item.options) : lang === "om" ? (item.optionsOm || item.options) : item.options;
+              return (
+                <fieldset className="egov-question" key={item.id}>
+                  <legend>{index + 1}. {questionText}</legend>
+                  {["A", "B", "C", "D"].map(key => (
+                    <label key={key}>
+                      <input type="radio" name={"egov-q-" + item.id} value={key} checked={answers[item.id] === key} onChange={() => setAnswers(previous => ({ ...previous, [item.id]: key }))} required />
+                      {key}. {optionSet?.[key] || ""}
+                    </label>
+                  ))}
+                </fieldset>
+              );
+            })}
+            <button type="submit" disabled={examSaving || examQuestions.some(item => !answers[item.id])}>{examSaving ? t.loading : t.submit}</button>
           </form>
         )}
+        {examError && result && <p role="alert" className="egov-message">{examError}</p>}
       </section>
       {message && <p role="status" className="egov-message">{message}</p>}
     </section>
