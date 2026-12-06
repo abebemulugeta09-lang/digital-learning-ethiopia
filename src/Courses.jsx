@@ -19,6 +19,7 @@ writeBatch
 
 import { db } from "./firebase";
 import EGovernance from "./EGovernance";
+import StrategicPlanning from "./StrategicPlanning";
 import { getExamQuestions, submitExam, getLockedCourseIds } from "./examApi";
 
 const words = {
@@ -632,7 +633,7 @@ clearCourseForm(); clearQuestionForm();
 }
 
 const visibleCourses = courses.filter(course =>
-course.id !== "e-governance-foundations-v1" &&
+course.id !== "e-governance-foundations-v1" && course.id !== "strategic-planning-cascading-v1" &&
 (showArchived ? course.isArchived === true : course.isArchived !== true)
 );
 
@@ -699,6 +700,13 @@ borderRadius: "6px", overflowWrap: "anywhere"
 </div>
 )}
 
+<article style={{ ...sectionStyle, border: "2px solid #0f766e" }}>
+<h3>{language === "en" ? "Planning, Strategic Planning and Cascading" : language === "om" ? "Karoora, Karoora Tarsiimoo fi Cascading" : "የእቅድ፣ የስትራቴጂክ እቅድና የካስኬዲንግ ሥልጠና"}</h3>
+<p>{language === "en" ? "An 8-module practical course covering planning fundamentals, strategic analysis, SMART goals, cascading from institution to individual, annual work plans, monitoring and evaluation." : language === "om" ? "Koorsii moojula 8 qabu waa’ee bu’uura karooraa, xiinxala tarsiimoo, galma SMART, cascading hanga nama dhuunfaatti, karoora waggaa fi hordoffii." : "የእቅድ መሠረት፣ ስትራቴጂክ ትንተና፣ SMART ግቦች፣ ከተቋም እስከ ግለሰብ Cascading፣ ዓመታዊ እቅድና ክትትል የሚያካትት 8 ሞጁል ያለው ተግባራዊ ኮርስ።"}</p>
+<p>{language === "en" ? "8 modules · 3 languages · Practical exercises · Secure final exam · 70% pass mark" : language === "om" ? "Moojula 8 · Afaanota 3 · Shaakala hojii · Qormaata nageenya qabu · 70%" : "8 ሞጁሎች · 3 ቋንቋዎች · ተግባራዊ ልምምድ · ደህንነቱ የተጠበቀ ፈተና · 70% ማለፊያ"}</p>
+<button type="button" onClick={() => { setMessage(""); setView("planning-course"); }}>{t.open}</button>
+</article>
+
 <article style={{ ...sectionStyle, border: "2px solid #2563eb" }}>
 <h3>{language === "en" ? "E-Governance Foundations" : language === "om" ? "Bu’uura E-Governance" : "የኢ-ገቨርናንስ መሠረታዊ ሥልጠና"}</h3>
 <p>{language === "en" ? "A complete 10-module course on digital public services, data governance, cybersecurity, transparency, and implementation in Ethiopia." : language === "om" ? "Koorsii moojuloota 10 qabu waa’ee tajaajila mootummaa dijitaalaa, bulchiinsa odeeffannoo, nageenya saayibarii, iftoomina fi hojiirra oolmaa Itoophiyaa." : "በዲጂታል የመንግሥት አገልግሎት፣ በመረጃ አስተዳደር፣ በሳይበር ደህንነት፣ በግልጽነትና በኢትዮጵያ አተገባበር ላይ የተዘጋጀ 10 ሞጁል ያለው ሙሉ ኮርስ።"}</p>
@@ -725,6 +733,24 @@ borderRadius: "6px", overflowWrap: "anywhere"
 )}
 </article>
 ))}
+</>
+)}
+
+{view === "planning-course" && (
+<>
+<button type="button" onClick={goBack}>{t.back}</button>
+<StrategicPlanning user={user} language={language} isAdmin={admin}
+onManageExam={() => openCourse({
+id: "strategic-planning-cascading-v1",
+title: "የእቅድ፣ የስትራቴጂክ እቅድና የካስኬዲንግ ሥልጠና",
+titleEn: "Planning, Strategic Planning and Cascading",
+titleOm: "Karoora, Karoora Tarsiimoo fi Cascading",
+description: "የእቅድና የካስኬዲንግ ሙሉ ሥልጠና",
+descriptionEn: "Comprehensive planning and cascading course",
+descriptionOm: "Koorsii guutuu karooraa fi cascading",
+passingScore: 70, certificateEnabled: false
+})}
+/>
 </>
 )}
 
