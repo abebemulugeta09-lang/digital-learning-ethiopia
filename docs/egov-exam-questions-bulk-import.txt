@@ -13,7 +13,7 @@ AOm: Hojii mootummaa hunda dhaabbilee dhuunfaaf kennuu
 BOm: Teeknooloojii fayyadamuun tajaajila uummataa fi hojii mootummaa fooyyessuu
 COm: Sanadoota waraqaa hunda balleessuu
 DOm: Marsariitii mootummaa qofa banuu
-Correct: D
+Correct: B
 
 Question: የኢ-ገቨርናንስ ዋና ዓላማ የትኛው ነው?
 QuestionEn: Which is a central objective of e-governance?
@@ -47,7 +47,7 @@ AOm: Mootummaa irraa gara daldalaatti
 BOm: Mootummaa irraa gara mootummaa
 COm: Mootummaa irraa gara lammii
 DOm: Mootummaa irraa gara hojjetaa
-Correct: D
+Correct: C
 
 Question: በG2G አገልግሎት ውስጥ ዋናው ትኩረት ምንድን ነው?
 QuestionEn: What is the main focus of G2G services?
@@ -81,7 +81,7 @@ AOm: Fedhii fayyadamaa fi salphina itti fayyadamaa
 BOm: Tarkaanfiiwwan hin barbaachifne baay'ee dabalu
 COm: Yaada fayyadamaa tuffachuu
 DOm: Gosa meeshaa tokko qofa irratti hojjechuu
-Correct: D
+Correct: A
 
 Question: በዲጂታል አገልግሎት ውስጥ የሥራ ሂደትን ካርታ ማድረግ ለምን ይጠቅማል?
 QuestionEn: Why is mapping a workflow useful in a digital service project?
