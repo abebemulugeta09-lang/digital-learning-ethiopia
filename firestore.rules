@@ -78,18 +78,30 @@ service cloud.firestore {
         ];
       }
 
-      function validFirstLessonCompletion() {
+      function requiredLessonIds(courseId) {
+        return courseId == 'strategic-planning-cascading-v1'
+          ? ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8']
+          : ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10'];
+      }
+
+      function validFirstLessonCompletion(courseId) {
         return request.resource.data.completedLessonIds is list
           && request.resource.data.completedLessonIds.size() == 1
+          && request.resource.data.completedLessonIds[0] == requiredLessonIds(courseId)[0]
+          && request.resource.data.totalLessons == requiredLessonIds(courseId).size()
           && request.resource.data.lastLessonCompletedAt == request.time;
       }
 
       function validNextLessonCompletion() {
         return request.resource.data.completedLessonIds is list
           && resource.data.completedLessonIds is list
+          && resource.data.completedLessonIds.size() < requiredLessonIds(resource.data.courseId).size()
           && request.resource.data.completedLessonIds.size()
             == resource.data.completedLessonIds.size() + 1
           && request.resource.data.completedLessonIds.hasAll(resource.data.completedLessonIds)
+          && request.resource.data.completedLessonIds[resource.data.completedLessonIds.size()]
+            == requiredLessonIds(resource.data.courseId)[resource.data.completedLessonIds.size()]
+          && request.resource.data.totalLessons == requiredLessonIds(resource.data.courseId).size()
           && request.resource.data.lastLessonCompletedAt == request.time
           && (
             !('lastLessonCompletedAt' in resource.data)
@@ -101,7 +113,7 @@ service cloud.firestore {
         && request.resource.data.userId == request.auth.uid
         && (
           !isCompletionGatedCourse(request.resource.data.courseId)
-          || validFirstLessonCompletion()
+          || validFirstLessonCompletion(request.resource.data.courseId)
         );
 
       allow update: if isAdmin()
