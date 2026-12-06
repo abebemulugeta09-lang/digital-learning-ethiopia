@@ -730,7 +730,22 @@ borderRadius: "6px", overflowWrap: "anywhere"
 {view === "egov-course" && (
 <>
 <button type="button" onClick={goBack}>{t.back}</button>
-<EGovernance user={user} language={language} />
+<EGovernance
+  user={user}
+  language={language}
+  isAdmin={admin}
+  onManageExam={() => openCourse({
+    id: "e-governance-foundations-v1",
+    title: "የኢ-ገቨርናንስ መሠረታዊ ሥልጠና",
+    titleEn: "E-Governance Foundations",
+    titleOm: "Bu’uura E-Governance",
+    description: "የኢ-ገቨርናንስ መሠረታዊ ሥልጠና",
+    descriptionEn: "E-Governance Foundations",
+    descriptionOm: "Bu’uura E-Governance",
+    passingScore: 70,
+    certificateEnabled: false
+  })}
+/>
 </>
 )}
 
