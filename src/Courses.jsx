@@ -396,11 +396,9 @@ const progressSnapshot = await getDoc(doc(db, "courseProgress", progressId));
 const savedProgress = progressSnapshot.exists() ? progressSnapshot.data() : {};
 const savedCompleted = Array.isArray(savedProgress.completedLessonIds) ? savedProgress.completedLessonIds : [];
 setCompletedLessonIds(savedCompleted);
-await setDoc(doc(db, "courseProgress", progressId), {
-userId: user.uid, courseId: course.id, courseTitle: getCourseTitle(course, "am"),
-totalLessons: loadedLessons.length, completedLessonIds: savedCompleted,
-lastAccessedAt: serverTimestamp(), updatedAt: serverTimestamp()
-}, { merge: true });
+// Do not create an empty progress document on course open.
+ // The first progress document is created only when the student completes a lesson.
+ // This keeps the Firestore completion rules consistent with actual lesson actions.
 } else {
 setCompletedLessonIds([]);
 }
@@ -834,15 +832,18 @@ onManageExam={() => openCourse(planningCourse)}
 {!admin && (
 <label style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "12px" }}>
 <input type="checkbox" checked={completedLessonIds.includes(lesson.id)}
+disabled={completedLessonIds.includes(lesson.id)}
 onChange={async event => {
 const checked = event.target.checked;
-const nextIds = checked ? [...new Set([...completedLessonIds, lesson.id])]
-  : completedLessonIds.filter(id => id !== lesson.id);
+// Completed lessons are immutable for students; do not allow progress rollback.
+if (!checked || completedLessonIds.includes(lesson.id)) return;
+const nextIds = [...completedLessonIds, lesson.id];
 setCompletedLessonIds(nextIds);
 try {
 await setDoc(doc(db, "courseProgress", user.uid + "_" + selected.id), {
 userId: user.uid, courseId: selected.id, courseTitle: getCourseTitle(selected, "am"),
 totalLessons: lessons.length, completedLessonIds: nextIds,
+lastLessonCompletedAt: serverTimestamp(),
 lastAccessedAt: serverTimestamp(), updatedAt: serverTimestamp()
 }, { merge: true });
 } catch (progressError) {
