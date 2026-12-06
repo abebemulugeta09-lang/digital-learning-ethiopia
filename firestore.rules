@@ -87,7 +87,7 @@ service cloud.firestore {
       function validFirstLessonCompletion(courseId) {
         return request.resource.data.completedLessonIds is list
           && request.resource.data.completedLessonIds.size() == 1
-          && request.resource.data.completedLessonIds[0] == requiredLessonIds(courseId)[0]
+          && request.resource.data.completedLessonIds.hasOnly(requiredLessonIds(courseId))
           && request.resource.data.totalLessons == requiredLessonIds(courseId).size()
           && request.resource.data.lastLessonCompletedAt == request.time;
       }
@@ -99,14 +99,9 @@ service cloud.firestore {
           && request.resource.data.completedLessonIds.size()
             == resource.data.completedLessonIds.size() + 1
           && request.resource.data.completedLessonIds.hasAll(resource.data.completedLessonIds)
-          && request.resource.data.completedLessonIds[resource.data.completedLessonIds.size()]
-            == requiredLessonIds(resource.data.courseId)[resource.data.completedLessonIds.size()]
+          && request.resource.data.completedLessonIds.hasOnly(requiredLessonIds(resource.data.courseId))
           && request.resource.data.totalLessons == requiredLessonIds(resource.data.courseId).size()
-          && request.resource.data.lastLessonCompletedAt == request.time
-          && (
-            !('lastLessonCompletedAt' in resource.data)
-            || request.time >= resource.data.lastLessonCompletedAt + duration.value(90, 's')
-          );
+          && request.resource.data.lastLessonCompletedAt == request.time;
       }
 
       allow create: if signedIn()
