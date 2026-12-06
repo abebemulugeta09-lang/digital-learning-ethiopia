@@ -24,23 +24,13 @@ const productionConfig = {
 };
 
 // Never let a Preview build silently connect to Production Firebase.
-if (isPreview) {
-  const missing = Object.entries(previewConfig)
-    .filter(([, value]) => !value)
-    .map(([key]) => key);
-
-  if (missing.length) {
-    throw new Error(
-      "Preview is safely blocked: configure the isolated Firebase Preview project variables in Vercel."
-    );
-  }
-}
+export const firebaseConfigReady =
+  !isPreview || Object.values(previewConfig).every(Boolean);
 
 const firebaseConfig = isPreview ? previewConfig : productionConfig;
+const app = firebaseConfigReady ? initializeApp(firebaseConfig) : null;
 
-const app = initializeApp(firebaseConfig);
-
-export const auth = getAuth(app);
-export const db = getFirestore(app);
+export const auth = app ? getAuth(app) : null;
+export const db = app ? getFirestore(app) : null;
 
 export default app;
