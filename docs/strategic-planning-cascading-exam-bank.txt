@@ -1,28 +1,19 @@
-# Strategic Planning and Cascading — Secure Exam Question Bank
-
-Course ID: strategic-planning-cascading-v1
-Questions: 19
-Languages: Amharic, English, Afaan Oromo
-Pass mark: 70%
-
-Admin instructions: Open Courses → Planning, Strategic Planning and Cascading → Manage exam questions → Bulk Import Questions. Paste the question blocks below and import all. This file is a source bank; it does not write to Firestore automatically.
-
 Question: እቅድ ምንን ይወስናል?
 QuestionEn: What does a plan determine?
 QuestionOm: Karooraan maal murteessa?
-A: የሚፈለገውን ውጤት፣ ተግባር፣ ኃላፊና ጊዜ
+A: የሠራተኛ ዕድሜ
 B: የቢሮ ቀለም
-C: የሠራተኛ ዕድሜ
+C: የሚፈለገውን ውጤት፣ ተግባር፣ ኃላፊና ጊዜ
 D: የወር ቀን ብቻ
-AEn: The desired result, actions, owner, and timing
+AEn: Employee age
 BEn: Office colour
-CEn: Employee age
+CEn: The desired result, actions, owner, and timing
 DEn: Only the calendar date
-AOm: Bu’aa barbaadamu, hojii, itti gaafatamaa fi yeroo
+AOm: Umurii hojjetaa
 BOm: Halluu waajjiraa
-COm: Umurii hojjetaa
+COm: Bu’aa barbaadamu, hojii, itti gaafatamaa fi yeroo
 DOm: Guyyaa qofa
-Correct: A
+Correct: C
 
 Question: ስትራቴጂክ እቅድ በዋናነት ምንን ይመለከታል?
 QuestionEn: What does strategic planning primarily address?
@@ -112,18 +103,18 @@ Correct: undefined
 Question: SMART ውስጥ M ምንን ይወክላል?
 QuestionEn: What does M stand for in SMART?
 QuestionOm: SMART keessatti M maal bakka bu'a?
-A: ሊለካ የሚችል
+A: A
 B: ዘመናዊ
 C: Improved
-D: A
-AEn: Measurable
+D: ሊለካ የሚችል
+AEn: undefined
 BEn: Modern
 CEn: የግዴታ
-DEn: undefined
-AOm: Safaramuu danda'u
+DEn: Measurable
+AOm: undefined
 BOm: የተሻለ
 COm: Mandatory
-DOm: undefined
+DOm: Safaramuu danda'u
 Correct: undefined
 
 Question: KPI ምንድን ነው?
