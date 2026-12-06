@@ -114,7 +114,7 @@ jobs:
         run: |
           cat > /tmp/VerifySigningKey.java <<'JAVA'
           import java.io.FileInputStream;
-          import java.security.Key;
+          import java.security.PrivateKey;
           import java.security.KeyStore;
           import java.security.UnrecoverableKeyException;
 
@@ -142,8 +142,8 @@ jobs:
               }
 
               try {
-                Key key = store.getKey(alias, keyPassword.toCharArray());
-                if (key == null || !"PRIVATE".equalsIgnoreCase(key.getFormat())) {
+                java.security.Key key = store.getKey(alias, keyPassword.toCharArray());
+                if (!(key instanceof PrivateKey)) {
                   throw new IllegalStateException("Alias does not contain a readable private key.");
                 }
               } catch (UnrecoverableKeyException e) {
