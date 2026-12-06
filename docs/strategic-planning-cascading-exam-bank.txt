@@ -36,18 +36,18 @@ Question: ራዕይ ምንን ይገልጻል?
 QuestionEn: What does a vision describe?
 QuestionOm: Mul’anni maal ibsa?
 A: የወርሃዊ ወጪ
-B: የሠራተኛ ቁጥር
-C: የተቋሙን የሚፈለግ የወደፊት ሁኔታ
+B: የተቋሙን የሚፈለግ የወደፊት ሁኔታ
+C: የሠራተኛ ቁጥር
 D: የቀን ስብሰባ
 AEn: Monthly expenditure
-BEn: Number of employees
-CEn: The desired future state of the organization
+BEn: The desired future state of the organization
+CEn: Number of employees
 DEn: Daily meeting
 AOm: Baasii ji'aa
-BOm: Baay'ina hojjettootaa
-COm: Haala fuulduraa dhaabbatichi barbaadu
+BOm: Haala fuulduraa dhaabbatichi barbaadu
+COm: Baay'ina hojjettootaa
 DOm: Walga'ii guyyaa
-Correct: C
+Correct: B
 
 Question: SWOT ውስጥ የትኞቹ ውስጣዊ ሁኔታዎች ናቸው?
 QuestionEn: Which SWOT factors are internal?
