@@ -1,0 +1,331 @@
+# Strategic Planning and Cascading — Secure Exam Question Bank
+
+Course ID: strategic-planning-cascading-v1
+Questions: 19
+Languages: Amharic, English, Afaan Oromo
+Pass mark: 70%
+
+Admin instructions: Open Courses → Planning, Strategic Planning and Cascading → Manage exam questions → Bulk Import Questions. Paste the question blocks below and import all. This file is a source bank; it does not write to Firestore automatically.
+
+Question: እቅድ ምንን ይወስናል?
+QuestionEn: What does a plan determine?
+QuestionOm: Karooraan maal murteessa?
+A: የሚፈለገውን ውጤት፣ ተግባር፣ ኃላፊና ጊዜ
+B: የቢሮ ቀለም
+C: የሠራተኛ ዕድሜ
+D: የወር ቀን ብቻ
+AEn: The desired result, actions, owner, and timing
+BEn: Office colour
+CEn: Employee age
+DEn: Only the calendar date
+AOm: Bu’aa barbaadamu, hojii, itti gaafatamaa fi yeroo
+BOm: Halluu waajjiraa
+COm: Umurii hojjetaa
+DOm: Guyyaa qofa
+Correct: A
+
+Question: ስትራቴጂክ እቅድ በዋናነት ምንን ይመለከታል?
+QuestionEn: What does strategic planning primarily address?
+QuestionOm: Karoora tarsiimoo irra caalaa maal ilaala?
+A: የወደፊት አቅጣጫና ዋና የለውጥ ግቦች
+B: የዕለት የግል ተግባር ብቻ
+C: የቢሮ ዕቃ ዝርዝር
+D: የስብሰባ ቦታ
+AEn: Future direction and major change goals
+BEn: Only daily individual tasks
+CEn: Office inventory
+DEn: Meeting venue
+AOm: Kallattii fuulduraa fi galmoota jijjiirama guddaa
+BOm: Hojii dhuunfaa guyyaa guyyaa qofa
+COm: Tarree meeshaalee waajjiraa
+DOm: Bakka walga'ii
+Correct: A
+
+Question: ራዕይ ምንን ይገልጻል?
+QuestionEn: What does a vision describe?
+QuestionOm: Mul’anni maal ibsa?
+A: የተቋሙን የህልውና ምክንያት
+B: የሚፈለገውን የወደፊት ሁኔታ
+C: የወርሃዊ ወጪ
+D: የሠራተኛ ቁጥር
+AEn: The organization's reason for existence
+BEn: The desired future state
+CEn: Monthly expenditure
+DEn: Number of employees
+AOm: Sababa jiraachuu dhaabbatichaa
+BOm: Haala fuulduraa barbaadamu
+COm: Baasii ji'aa
+DOm: Baay'ina hojjettootaa
+Correct: B
+
+Question: ተልዕኮ በዋናነት ምንን ይመልሳል?
+QuestionEn: What does a mission primarily answer?
+QuestionOm: Ergamni irra caalaa gaaffii kamiif deebii kenna?
+A: ወደፊት ምን እንደሚሆን ብቻ
+B: ማን እንደሚያሸንፍ
+C: ተቋሙ ለምን እንዳለና ምን እንደሚያበረክት
+D: የሠራተኛ የዕረፍት ጊዜ
+AEn: Only what the future will look like
+BEn: Who will win
+CEn: Why the organization exists and what it contributes
+DEn: Employee leave period
+AOm: Fuulduratti maal akka ta'u qofa
+BOm: Eenyu akka injifatu
+COm: Dhaabbatichi maaliif akka jiru fi maal akka gumaachu
+DOm: Yeroo boqonnaa hojjetaa
+Correct: D
+
+Question: SWOT ውስጥ የትኞቹ ውስጣዊ ሁኔታዎች ናቸው?
+QuestionEn: Which SWOT factors are internal?
+QuestionOm: SWOT keessatti wantoonni keessaa kam fa’i?
+A: ዕድልና ስጋት
+B: ጠንካራ ጎንና ድክመት
+C: ፖለቲካና ሕጋዊ ሁኔታ
+D: የደንበኛ ቁጥርና ዋጋ
+AEn: Opportunities and threats
+BEn: Strengths and weaknesses
+CEn: Political and legal factors
+DEn: Customer count and price
+AOm: Carraa fi soda
+BOm: Cimina fi dadhabina
+COm: Haala siyaasaa fi seeraa
+DOm: Baay'ina maamilaa fi gatii
+Correct: B
+
+Question: PESTEL የሚመረምረው ምንድን ነው?
+QuestionEn: What does PESTEL analyze?
+QuestionOm: PESTEL maal xiinxala?
+A: የግለሰብ የሥራ ውጤት ብቻ
+B: የተቋሙ የቀን ስብሰባ
+C: External environmental factors
+D: Employee age differences
+AEn: Only individual performance
+BEn: Daily institutional meetings
+CEn: Haala naannoo alaa
+DEn: C
+AOm: Raawwii nama dhuunfaa qofa
+BOm: የውጭ አካባቢ ሁኔታዎች
+COm: የሠራተኛ የዕድሜ ልዩነት
+DOm: undefined
+Correct: undefined
+
+Question: SMART ውስጥ M ምንን ይወክላል?
+QuestionEn: What does M stand for in SMART?
+QuestionOm: SMART keessatti M maal bakka bu'a?
+A: ሊለካ የሚችል
+B: ዘመናዊ
+C: Improved
+D: A
+AEn: Measurable
+BEn: Modern
+CEn: የግዴታ
+DEn: undefined
+AOm: Safaramuu danda'u
+BOm: የተሻለ
+COm: Mandatory
+DOm: undefined
+Correct: undefined
+
+Question: KPI ምንድን ነው?
+QuestionEn: What is a KPI?
+QuestionOm: KPI jechuun maal?
+A: የስብሰባ ዝርዝር
+B: የተቋም ሕንፃ ንድፍ
+C: Dress code
+D: Safartuu raawwii hojii ijoo
+AEn: Meeting agenda
+BEn: Building design
+CEn: የአፈጻጸም ቁልፍ መለኪያ
+DEn: D
+AOm: Ajandaa walga'ii
+BOm: የሥራ ልብስ መመሪያ
+COm: Key performance indicator
+DOm: undefined
+Correct: undefined
+
+Question: Baseline በእቅድ ውስጥ ምንን ያመለክታል?
+QuestionEn: What does a baseline represent in planning?
+QuestionOm: Baseline karoora keessatti maal agarsiisa?
+A: የመጨረሻ ውጤት ብቻ
+B: ከእቅድ በፊት ያለው የመነሻ ሁኔታ
+C: የተቋሙ ራዕይ
+D: የዓመት በጀት
+AEn: Only the final result
+BEn: The starting situation before intervention
+CEn: The institution's vision
+DEn: Annual budget
+AOm: Bu'aa xumuraa qofa
+BOm: Haala jalqabaa hojii dura jiru
+COm: Mul'ata dhaabbatichaa
+DOm: Baajata waggaa
+Correct: B
+
+Question: Cascading ማለት ምንድን ነው?
+QuestionEn: What does cascading mean?
+QuestionOm: Cascading jechuun maal?
+A: የሥራ ክፍሎችን መዝጋት
+B: እቅድን ለአንድ ሰው ብቻ መስጠት
+C: Translating organizational goals into unit, team, and individual contributions
+D: Cancelling the budget
+AEn: Closing work units
+BEn: Giving the plan to one person only
+CEn: Galma dhaabbataa gara kutaa, garee fi nama dhuunfaatti gadi buusuu
+DEn: Baajata haquu
+AOm: Kutaa hojii cufuu
+BOm: የተቋም ግቦችን ወደ ክፍሎች፣ ቡድኖችና ግለሰቦች ማውረድ
+COm: የበጀት ማጥፋት
+DOm: C
+Correct: undefined
+
+Question: Cascading ሲደረግ የግለሰብ እቅድ ከምን ጋር መያያዝ አለበት?
+QuestionEn: What should an individual plan align with during cascading?
+QuestionOm: Yeroo cascading karooraan dhuunfaa maal waliin wal-simachuu qaba?
+A: ከተቋሙ ስትራቴጂካዊ ግቦችና የቡድን ድርሻ
+B: ከግለሰቡ የግል ፍላጎት ብቻ
+C: ከሌላ ተቋም እቅድ
+D: ከዕረፍት ቀን
+AEn: Organizational strategic goals and team contribution
+BEn: Only personal preference
+CEn: Another institution's plan
+DEn: Leave days
+AOm: Galma tarsiimoo dhaabbataa fi gumaacha garee
+BOm: Fedhii dhuunfaa qofa
+COm: Karoora dhaabbata biraa
+DOm: Guyyaa boqonnaa
+Correct: A
+
+Question: Cascading ማለት እያንዳንዱ ክፍል ተመሳሳይ ተግባር እንዲያደርግ ማስገደድ ነው?
+QuestionEn: Does cascading mean forcing every unit to perform identical tasks?
+QuestionOm: Cascading jechuun kutaan hundi hojii wal fakkaataa akka hojjetu dirqisiisuu dhaa?
+A: አዎ፣ ሁሉም ተመሳሳይ ነው
+B: አዎ፣ የተቋም ግብ አይለወጥም
+C: አይደለም፤ እያንዳንዱ ክፍል በሚናውና በአቅሙ መሠረት ድርሻውን ይወስናል
+D: አይደለም፤ እቅድ አያስፈልግም
+AEn: Yes, all units are identical
+BEn: Yes, the institutional goal never changes
+CEn: No; each unit defines its contribution based on its role and capacity
+DEn: No; plans are unnecessary
+AOm: Eeyyee, hundi wal fakkaata
+BOm: Eeyyee, galmi dhaabbataa hin jijjiiramu
+COm: Lakki; kutaan hundi gahee fi dandeettii isaatiin gumaacha murteessa
+DOm: Lakki; karoora hin barbaachisu
+Correct: C
+
+Question: የዓመታዊ የሥራ እቅድ ዋና ተግባር ምንድን ነው?
+QuestionEn: What is the main function of an annual operational plan?
+QuestionOm: Hojii ijoo karoora hojii waggaa maal?
+A: ራዕይን መተካት
+B: ስትራቴጂክ ግቦችን ወደ ዓመታዊ ውጤትና ተግባር መቀየር
+C: የተቋሙን ሕግ መቀየር
+D: የሠራተኛ ቁጥር መቀነስ
+AEn: Replacing the vision
+BEn: Translating strategic goals into annual results and activities
+CEn: Changing institutional law
+DEn: Reducing staff numbers
+AOm: Mul'ata bakka buusuu
+BOm: Galma tarsiimoo gara bu'aa fi hojii waggaatti jijjiiruu
+COm: Seera dhaabbataa jijjiiruu
+DOm: Baay'ina hojjettootaa hir'isuu
+Correct: B
+
+Question: የሩብ ዓመት እቅድ በተለምዶ ምን ያህል ጊዜን ይሸፍናል?
+QuestionEn: How long does a quarterly plan normally cover?
+QuestionOm: Karoora kurmaanaa yeroo hammamii hammata?
+A: አንድ ሳምንት
+B: ሁለት ዓመት
+C: ሦስት ወር
+D: አምስት ዓመት
+AEn: One week
+BEn: Two years
+CEn: Three months
+DEn: Five years
+AOm: Torbee tokko
+BOm: Waggaa lama
+COm: Ji'a sadii
+DOm: Waggaa shan
+Correct: C
+
+Question: የአፈጻጸም ክትትል ምንን ያካትታል?
+QuestionEn: What does performance monitoring involve?
+QuestionOm: Hordoffiin raawwii maal of keessatti qaba?
+A: መረጃን በየጊዜው መሰብሰብና ከዒላማ ጋር ማነጻጸር
+B: በዓመት አንድ ጊዜ ብቻ መገናኘት
+C: የሥራ መዝገብ ማጥፋት
+D: የተጠቃሚ አስተያየት መከልከል
+AEn: Regularly collecting data and comparing it with targets
+BEn: Meeting only once a year
+CEn: Deleting work records
+DEn: Rejecting user feedback
+AOm: Odeeffannoo yeroo yerootti walitti qabuu fi galma waliin wal bira qabuu
+BOm: Waggaatti yeroo tokko qofa wal arguu
+COm: Galmee hojii haquu
+DOm: Yaada fayyadamaa diduu
+Correct: A
+
+Question: የአፈጻጸም ክፍተት ሲታይ ትክክለኛው እርምጃ የትኛው ነው?
+QuestionEn: What is the appropriate response when a performance gap appears?
+QuestionOm: Yeroo garaagarummaan raawwii mul'atu tarkaanfiin sirrii kami?
+A: የመለኪያውን መሰረዝ
+B: ሪፖርት ማቆም
+C: Punish all staff
+D: Sababa xiinxaluun tarkaanfii sirreeffamaa itti gaafatamaa fi yeroo qabu murteessuu
+AEn: Delete the indicator
+BEn: Stop reporting
+CEn: መንስኤውን በመተንተን ኃላፊና ጊዜ ያለው የማስተካከያ እርምጃ መወሰን
+DEn: D
+AOm: Safartuu haquu
+BOm: ሠራተኞችን ሁሉ መቀጣት
+COm: Analyze causes and define corrective action with an owner and deadline
+DOm: undefined
+Correct: undefined
+
+Question: የእቅድ ተጠያቂነት ምንን ይጠይቃል?
+QuestionEn: What does accountability in planning require?
+QuestionOm: Itti gaafatamummaan karooraa maal gaafata?
+A: ሥራው ያለ ኃላፊ መቆየት
+B: የሥራ ኃላፊ፣ ሪፖርት ተቀባይና መለኪያ ግልጽ መሆን
+C: ውጤትን አለመመዝገብ
+D: ሁሉንም ውሳኔ ማዘግየት
+AEn: Leaving work without an owner
+BEn: Clear task owner, reporting recipient, and performance measure
+CEn: Not recording results
+DEn: Delaying every decision
+AOm: Hojii itti gaafatamaa malee dhiisuu
+BOm: Itti gaafatamaa hojii, nama gabaasa fudhatu fi safartuu ifa ta'uu
+COm: Bu'aa galmeessuu dhiisuu
+DOm: Murtii hunda harkisuu
+Correct: B
+
+Question: የእቅድ ስኬት ለማረጋገጥ በጀት ከምን ጋር መያያዝ አለበት?
+QuestionEn: What should a budget be linked to for successful planning?
+QuestionOm: Milkaa'ina karooraaf baajanni maal waliin walqabachuu qaba?
+A: ከተግባራትና ከሚፈለጉ ውጤቶች
+B: ከተቋሙ ስም ብቻ
+C: Only number of meetings
+D: A
+AEn: Activities and expected results
+BEn: Only the institution's name
+CEn: ከሠራተኛ ዕድሜ
+DEn: undefined
+AOm: Hojiiwwanii fi bu'aawwan eegaman
+BOm: ከስብሰባ ብዛት ብቻ
+COm: Employee age
+DOm: undefined
+Correct: undefined
+
+Question: የእቅድ ግምገማ ሪፖርት ምንን ማካተት አለበት?
+QuestionEn: What should a plan review report include?
+QuestionOm: Gabaasni gamaaggama karooraa maal qabaachuu qaba?
+A: የተቋሙን አድራሻ ብቻ
+B: የስብሰባ ተሳታፊዎች ስም ብቻ
+C: Completed work, results, evidence, barriers, and actions
+D: Only working hours
+AEn: Only the institution's address
+BEn: Only meeting participants' names
+CEn: Hojii xumurame, bu'aa, ragaa, gufuu fi tarkaanfii
+DEn: C
+AOm: Teessoo dhaabbatichaa qofa
+BOm: የተፈጸመ ሥራ፣ ውጤት፣ ማስረጃ፣ ችግርና እርምጃ
+COm: የሥራ ሰዓት ብቻ
+DOm: undefined
+Correct: undefined
