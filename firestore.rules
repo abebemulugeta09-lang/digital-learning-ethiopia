@@ -46,8 +46,9 @@ service cloud.firestore {
 
       // Questions
       match /questions/{questionId} {
-        allow read: if signedIn();
-        allow create, update, delete: if isAdmin();
+        // Correct answers are private; students receive sanitized exam questions
+        // from the authenticated exam API, which uses the service account.
+        allow read, create, update, delete: if isAdmin();
       }
     }
 
