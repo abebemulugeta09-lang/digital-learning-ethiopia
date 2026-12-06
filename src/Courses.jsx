@@ -42,7 +42,7 @@ question: "የፈተና ጥያቄ", questionEn: "የእንግሊዝኛ ጥያቄ
 questionOm: "የአፋን ኦሮሞ ጥያቄ",
 optionA: "ምርጫ A", optionB: "ምርጫ B", optionC: "ምርጫ C", optionD: "ምርጫ D",
 optionsEn: "የእንግሊዝኛ ምርጫዎች", optionsOm: "የአፋን ኦሮሞ ምርጫዎች",
-correct: "ትክክለኛ መልስ", passing: "የማለፊያ ነጥብ (%)",
+correct: "ትክክለኛ መልስ", passing: "የማለፊያ ነጥብ (%)", certificateEnabled: "ማለፍ ሲቻል ሰርተፊኬት ይስጥ",
 myResults: "የእኔ ውጤቶች", noResults: "የፈተና ውጤት አልተገኘም።",
 result: "የፈተና ውጤት", score: "ያገኘኸው ነጥብ",
 passed: "አልፈሃል", failed: "አላለፍክም", certificate: "ሰርተፊኬት",
@@ -78,7 +78,7 @@ questionEn: "English Question", questionOm: "Afaan Oromo Question",
 optionA: "Option A (Amharic)", optionB: "Option B (Amharic)",
 optionC: "Option C (Amharic)", optionD: "Option D (Amharic)",
 optionsEn: "English Options", optionsOm: "Afaan Oromo Options",
-correct: "Correct Answer", passing: "Passing Score (%)",
+correct: "Correct Answer", passing: "Passing Score (%)", certificateEnabled: "Issue a certificate when passed",
 myResults: "My Results", noResults: "No exam results found.",
 result: "Exam Result", score: "Your Score", passed: "Passed",
 failed: "Failed", certificate: "Certificate", student: "Student",
@@ -115,7 +115,7 @@ questionEn: "Gaaffii Afaan Ingilizii", questionOm: "Gaaffii Afaan Oromoo",
 optionA: "Filannoo A (Amaaraa)", optionB: "Filannoo B (Amaaraa)",
 optionC: "Filannoo C (Amaaraa)", optionD: "Filannoo D (Amaaraa)",
 optionsEn: "Filannoowwan Afaan Ingilizii", optionsOm: "Filannoowwan Afaan Oromoo",
-correct: "Deebii sirrii", passing: "Qabxii darbuuf (%)",
+correct: "Deebii sirrii", passing: "Qabxii darbuuf (%)", certificateEnabled: "Yeroo darbu ragaa kenni",
 myResults: "Bu'aawwan koo", noResults: "Bu'aan qormaataa hin argamne.",
 result: "Bu'aa qormaataa", score: "Qabxii kee", passed: "Darbiteetta",
 failed: "Hin darbine", certificate: "Ragaa", student: "Barataa",
@@ -252,6 +252,7 @@ const [courseDescriptionEn, setCourseDescriptionEn] = useState("");
 const [courseTitleOm, setCourseTitleOm] = useState("");
 const [courseDescriptionOm, setCourseDescriptionOm] = useState("");
 const [passingScore, setPassingScore] = useState("70");
+const [certificateEnabled, setCertificateEnabled] = useState(false);
 const [editingCourse, setEditingCourse] = useState(null);
 
 const [lessonTitle, setLessonTitle] = useState("");
@@ -291,7 +292,7 @@ function clearCourseForm() {
 setCourseTitle(""); setCourseDescription("");
 setCourseTitleEn(""); setCourseDescriptionEn("");
 setCourseTitleOm(""); setCourseDescriptionOm("");
-setPassingScore("70"); setEditingCourse(null);
+setPassingScore("70"); setCertificateEnabled(false); setEditingCourse(null);
 }
 
 function clearQuestionForm() {
@@ -340,7 +341,7 @@ const data = {
 title: courseTitle.trim(), description: courseDescription.trim(),
 titleEn: courseTitleEn.trim(), descriptionEn: courseDescriptionEn.trim(),
 titleOm: courseTitleOm.trim(), descriptionOm: courseDescriptionOm.trim(),
-passingScore: score, isArchived: false, updatedAt: serverTimestamp()
+passingScore: score, certificateEnabled, isArchived: false, updatedAt: serverTimestamp()
 };
 
 try {
@@ -370,6 +371,7 @@ setCourseTitle(course.title || ""); setCourseDescription(course.description || "
 setCourseTitleEn(course.titleEn || ""); setCourseDescriptionEn(course.descriptionEn || "");
 setCourseTitleOm(course.titleOm || ""); setCourseDescriptionOm(course.descriptionOm || "");
 setPassingScore(String(course.passingScore ?? 70));
+setCertificateEnabled(course.certificateEnabled !== false);
 setMessage(""); setView("courses");
 }
 
@@ -679,6 +681,10 @@ borderRadius: "6px", overflowWrap: "anywhere"
 <textarea style={fieldStyle} value={courseDescriptionOm} onChange={e => setCourseDescriptionOm(e.target.value)} placeholder={t.descriptionOm} rows={3} />
 <label>{t.passing}</label>
 <input style={fieldStyle} type="number" min="1" max="100" value={passingScore} onChange={e => setPassingScore(e.target.value)} required />
+<label style={{ display: "flex", alignItems: "center", gap: "8px", margin: "10px 0" }}>
+<input type="checkbox" checked={certificateEnabled} onChange={e => setCertificateEnabled(e.target.checked)} />
+{t.certificateEnabled}
+</label>
 <button type="submit" disabled={saving}>{saving ? t.loading : editingCourse ? t.update : t.save}</button>
 {editingCourse && <button type="button" onClick={clearCourseForm}>{t.cancel}</button>}
 </form>
