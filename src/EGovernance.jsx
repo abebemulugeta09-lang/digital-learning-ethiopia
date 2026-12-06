@@ -64,11 +64,11 @@ const lessons = [
     }
   },
   {
-    id: "m8", title: { am: "ክፍት መንግሥት፣ ግልጽነትና የዜጎች ተሳትፎ", en: "Open Government, Transparency and Participation", om: "Mootummaa Banaamaa fi Hirmaannaa Lammiilee" },
+    id: "m8", title: { am: "ግልጽ፣ ተሳታፊና ተጠያቂ አስተዳደር", en: "Transparent, Participatory and Accountable Governance", om: "Bulchiinsa Iftoomina Qabu, Hirmaachisaa fi Itti Gaafatamummaa" },
     body: {
-      am: ["ክፍት መንግሥት መረጃን በሕግና በግላዊነት ጥበቃ ወሰን ውስጥ በግልጽ ማቅረብን፣ ዜጎችን በውሳኔ ሂደት ማሳተፍንና ለውጤት ተጠያቂ መሆንን ያካትታል።", "የዲጂታል ቅሬታ ማቅረቢያ፣ የሕዝብ ምክክር፣ የበጀት መረጃ ማቅረብና የአገልግሎት ክትትል የተሳትፎ መንገዶች ናቸው። የሚታተም መረጃ ትክክለኛ፣ ወቅታዊ፣ ሊገኝ የሚችልና ለመረዳት ቀላል መሆን አለበት።"],
-      en: ["Open government makes appropriate public information available, involves citizens in decisions, and holds institutions accountable, while respecting legal limits and privacy.", "Digital complaints, public consultations, budget information, and service tracking can support participation. Published information should be accurate, current, accessible, and understandable."],
-      om: ["Mootummaan banaamaan odeeffannoo uummataa seeraa fi iccitii eeguu kabajuun ifatti dhiyeessa, lammiilee murtii keessatti hirmaachisa, bu’aa irrattis itti gaafatama.", "Komii dijitaalaa, marii uummataa, odeeffannoo baajataa fi hordoffiin tajaajilaa hirmaannaa ni cimsu. Odeeffannoon maxxanfamu sirrii, yeroo isaa eeggate, dhaqqabamaa fi hubachuuf salphaa ta’uu qaba."]
+      am: ["ግልጽና ተጠያቂ አስተዳደር መረጃን በሕግና በግላዊነት ጥበቃ ወሰን ውስጥ በግልጽ ማቅረብን፣ ዜጎችን በውሳኔ ሂደት ማሳተፍንና ለውጤት ተጠያቂ መሆንን ያካትታል።", "የዲጂታል ቅሬታ ማቅረቢያ፣ የሕዝብ ምክክር፣ የበጀት መረጃ ማቅረብና የአገልግሎት ክትትል የተሳትፎ መንገዶች ናቸው። የሚታተም መረጃ ትክክለኛ፣ ወቅታዊ፣ ሊገኝ የሚችልና ለመረዳት ቀላል መሆን አለበት።"],
+      en: ["Transparent and accountable governance makes appropriate public information available, involves citizens in decisions, and holds institutions accountable, while respecting legal limits and privacy.", "Digital complaints, public consultations, budget information, and service tracking can support participation. Published information should be accurate, current, accessible, and understandable."],
+      om: ["Bulchiinsi iftoomina qabu fi itti gaafatamummaa qabu odeeffannoo uummataa seeraa fi iccitii eeguu kabajuun ifatti dhiyeessa, lammiilee murtii keessatti hirmaachisa, bu’aa irrattis itti gaafatama.", "Komii dijitaalaa, marii uummataa, odeeffannoo baajataa fi hordoffiin tajaajilaa hirmaannaa ni cimsu. Odeeffannoon maxxanfamu sirrii, yeroo isaa eeggate, dhaqqabamaa fi hubachuuf salphaa ta’uu qaba."]
     }
   },
   {
