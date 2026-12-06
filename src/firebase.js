@@ -2,6 +2,7 @@ import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
+// Vercel Preview builds must set VITE_APP_ENV=preview and use isolated Firebase credentials.
 const isPreview = import.meta.env.VITE_APP_ENV === "preview";
 
 const previewConfig = {
