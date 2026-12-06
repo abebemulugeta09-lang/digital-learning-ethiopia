@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
 import { db } from "./firebase";
+import { getExamQuestions, submitExam } from "./examApi";
 
 const COURSE_ID = "e-governance-foundations-v1";
 const PASS_MARK = 70;
@@ -102,142 +103,23 @@ const activities = [
  { am: "ተግባር፦ በአካባቢዎ ሊዲጂታል የሚደረግ አንድ አገልግሎት ይምረጡ፤ ቋንቋ፣ ኔትወርክ፣ ኤሌክትሪክ፣ ስልጠናና የጥገና ፍላጎት ያካተተ አጭር የትግበራ ዕቅድ ያቅርቡ።", en: "Activity: Select a local service to digitize and prepare a short implementation plan covering language, connectivity, power, training, and maintenance.", om: "Shaakala: Tajaajila naannoo kee keessaa dijitaala gochuuf filadhu; karoora gabaabaa afaan, interneetii, ibsaa, leenjii fi suphaa hammate qopheessi." }
 ];
 
-const quiz = [
-  { q: { am: "ኢ-ገቨርናንስ በዋናነት ምንን ይጠቀማል?", en: "What does e-governance primarily use?", om: "E-Governance irra caalaa maal fayyadama?" }, o: [
-    { am: "የመረጃና የመገናኛ ቴክኖሎጂ", en: "Information and communication technology", om: "Teeknooloojii odeeffannoo fi qunnamtii" },
-    { am: "ወረቀት ብቻ", en: "Paper only", om: "Waraqaa qofa" },
-    { am: "የአካል ስብሰባ ብቻ", en: "Physical meetings only", om: "Walga’ii qaamaa qofa" },
-    { am: "ማህደር ብቻ", en: "Archives only", om: "Kuusaa qofa" }
-  ], a: 0 },
-  { q: { am: "የኢ-ገቨርናንስ ዋና መርህ የትኛው ነው?", en: "Which is a core e-governance principle?", om: "Bu’uura E-Governance keessaa kami?" }, o: [
-    { am: "መረጃን መደበቅ", en: "Hiding information", om: "Odeeffannoo dhoksuu" },
-    { am: "ግልጽነትና ተጠያቂነት", en: "Transparency and accountability", om: "Iftoomina fi itti gaafatamummaa" },
-    { am: "አገልግሎትን ማዘግየት", en: "Delaying services", om: "Tajaajila harkisuu" },
-    { am: "የዜጎችን ተሳትፎ መከልከል", en: "Preventing citizen participation", om: "Hirmaannaa lammiilee dhorkuu" }
-  ], a: 1 },
-  { q: { am: "G2C ምን ማለት ነው?", en: "What does G2C mean?", om: "G2C jechuun maal jechuudha?" }, o: [
-    { am: "መንግሥት ለዜጋ", en: "Government to Citizen", om: "Mootummaa irraa gara lammii" },
-    { am: "መንግሥት ለንግድ", en: "Government to Business", om: "Mootummaa irraa gara daldalaa" },
-    { am: "መንግሥት ለሠራተኛ", en: "Government to Employee", om: "Mootummaa irraa gara hojjetaa" },
-    { am: "መንግሥት ለመንግሥት", en: "Government to Government", om: "Mootummaa irraa gara mootummaa" }
-  ], a: 0 },
-  { q: { am: "G2G የሚያመለክተው ምንድን ነው?", en: "What does G2G describe?", om: "G2G maal ibsa?" }, o: [
-    { am: "ከዜጋ ጋር ግንኙነት", en: "Engagement with citizens", om: "Hariiroo lammiilee waliin" },
-    { am: "በመንግሥት ተቋማት መካከል ልውውጥ", en: "Exchange between government institutions", om: "Dhaabbilee mootummaa gidduutti wal-jijjiirraa" },
-    { am: "የንግድ ፈቃድ", en: "Business licensing", om: "Hayyama daldalaa" },
-    { am: "የግል ግዢ", en: "Private shopping", om: "Bittaa dhuunfaa" }
-  ], a: 1 },
-  { q: { am: "የመረጃ ደህንነት ሶስቱ መሠረታዊ ግቦች የትኞቹ ናቸው?", en: "What are the three core goals of information security?", om: "Kaayyoon nageenya odeeffannoo sadii maal fa’i?" }, o: [
-    { am: "ፍጥነት፣ ወጪ፣ ቀለም", en: "Speed, cost, colour", om: "Saffisa, baasii, halluu" },
-    { am: "ሚስጥራዊነት፣ ትክክለኛነት፣ ተገኝነት", en: "Confidentiality, integrity, availability", om: "Iccitii, guutummaa, argamuu" },
-    { am: "ምዝገባ፣ ማተም፣ መሰረዝ", en: "Register, print, delete", om: "Galmeessuu, maxxansuu, haquu" },
-    { am: "ስም፣ አድራሻ፣ ስልክ", en: "Name, address, phone", om: "Maqaa, teessoo, bilbila" }
-  ], a: 1 },
-  { q: { am: "Interoperability ምንን ያመለክታል?", en: "What does interoperability mean?", om: "Interoperability jechuun maal?" }, o: [
-    { am: "ሥርዓቶች መረጃ መለዋወጥና መረዳት መቻላቸው", en: "Systems can exchange and understand data", om: "Sirnoonni odeeffannoo wal jijjiiruu fi hubachuu danda’uu" },
-    { am: "ኮምፒውተርን ማጥፋት", en: "Turning off computers", om: "Kompiitara dhaamsuu" },
-    { am: "ፋይል መደበቅ", en: "Hiding files", om: "Faayila dhoksuu" },
-    { am: "ወረቀት ማተም", en: "Printing paper", om: "Waraqaa maxxansuu" }
-  ], a: 0 },
-  { q: { am: "Authentication ምንን ያረጋግጣል?", en: "What does authentication verify?", om: "Authentication maal mirkaneessa?" }, o: [
-    { am: "የተጠቃሚውን ማንነት", en: "The user's identity", om: "Eenummaa fayyadamaa" },
-    { am: "የኢንተርኔት ፍጥነት", en: "Internet speed", om: "Saffisa interneetii" },
-    { am: "የሰነድ ቀለም", en: "Document colour", om: "Halluu sanadaa" },
-    { am: "የማያ መጠን", en: "Screen size", om: "Hammamtaa iskiriinii" }
-  ], a: 0 },
-  { q: { am: "የዲጂታል አገልግሎት ፕሮጀክት በምን መጀመር አለበት?", en: "What should a digital service project start with?", om: "Pirojektiin tajaajila dijitaalaa maal irraa jalqabuu qaba?" }, o: [
-    { am: "ያለ ዕቅድ ሶፍትዌር መግዛት", en: "Buying software without a plan", om: "Karoora malee sooftiweerii bituu" },
-    { am: "ግልጽ ችግርና የሚለካ ዓላማ", en: "A clear problem and measurable objective", om: "Rakkoo ifaa fi kaayyoo safaramuu danda’u" },
-    { am: "ሁሉንም ሂደት በአንድ ጊዜ መቀየር", en: "Changing every process at once", om: "Adeemsa hunda yeroo tokko jijjiiruu" },
-    { am: "የተጠቃሚ ፍላጎትን መተው", en: "Ignoring user needs", om: "Fedhii fayyadamtootaa dhiisuu" }
-  ], a: 1 },
-  { q: { am: "በወረዳ ደረጃ የዲጂታል ፕሮጀክት ስኬት እንዴት ይለካል?", en: "How can a woreda measure digital project success?", om: "Aanaan milkaa’ina pirojektii dijitaalaa akkamitti madaala?" }, o: [
-    { am: "በተገዛው ኮምፒውተር ብዛት ብቻ", en: "Only by the number of computers purchased", om: "Baay’ina kompiitaraa bitame qofaan" },
-    { am: "በአገልግሎት ጊዜ፣ ወጪ፣ እርካታና የስህተት መጠን", en: "By service time, cost, satisfaction, and error rate", om: "Yeroo tajaajilaa, baasii, quufinsa fi dogoggoraan" },
-    { am: "በሎጎ ቀለም", en: "By logo colour", om: "Halluu asxaa dhaabbataatiin" },
-    { am: "በሰነድ ብዛት ብቻ", en: "Only by the number of documents", om: "Baay’ina sanadaa qofaan" }
-  ], a: 1 },
-  { q: { am: "የዲጂታል ክፍተትን ለመቀነስ ተገቢው እርምጃ የትኛው ነው?", en: "Which action helps reduce the digital divide?", om: "Tarkaanfiin kam addaan fageenya dijitaalaa hir’isa?" }, o: [
-    { am: "አገልግሎትን በአንድ ቋንቋ ብቻ ማቅረብ", en: "Offering services in only one language", om: "Tajaajila afaan tokko qofaan kennuu" },
-    { am: "ቀላል አጠቃቀም፣ ብዙ ቋንቋና ተደራሽነት ማረጋገጥ", en: "Ensuring usability, multiple languages, and accessibility", om: "Salphina, afaanota hedduu fi dhaqqabummaa mirkaneessuu" },
-    { am: "የአካል ጉዳተኞችን መተው", en: "Excluding people with disabilities", om: "Namoota qaama miidhamtoota hambisuu" },
-    { am: "የኢንተርኔት አገልግሎትን መገደብ", en: "Restricting internet access", om: "Interneetii daangessuu" }
-  ], a: 1 },
-  { q: { am: "የዳታ ጥራት የትኛውን ያካትታል?", en: "Which is an element of data quality?", om: "Qulqullina odeeffannoo keessaa kami?" }, o: [
-    { am: "ትክክለኛነትና ወቅታዊነት", en: "Accuracy and timeliness", om: "Sirrummaa fi yeroo isaa eeguu" },
-    { am: "የፋይል ቀለም", en: "File colour", om: "Halluu faayilaa" },
-    { am: "የማያ ብርሃን", en: "Screen brightness", om: "Ifa iskiriinii" },
-    { am: "የኮምፒውተር መጠን", en: "Computer size", om: "Hammamtaa kompiitaraa" }
-  ], a: 0 },
-  { q: { am: "የሥራ ሚና መሠረት የመዳረሻ ቁጥጥር ምን ያደርጋል?", en: "What does role-based access control do?", om: "To’annoon hayyama gahee hojii irratti hundaa’e maal godha?" }, o: [
-    { am: "ሁሉም ሰው ሁሉንም መረጃ እንዲያይ ያደርጋል", en: "Allows everyone to see all data", om: "Namni hundi odeeffannoo hunda akka argu godha" },
-    { am: "መዳረሻን በሥራ ሀላፊነት መሠረት ይገድባል", en: "Limits access according to job responsibilities", om: "Hayyama hojii irratti hundaa’uun daangessa" },
-    { am: "የይለፍ ቃልን ያስወግዳል", en: "Removes passwords", om: "Jecha darbii balleessa" },
-    { am: "ምትኬን ይሰርዛል", en: "Deletes backups", om: "Kuusaa deeggarsaa haqa" }
-  ], a: 1 },
-  { q: { am: "ዲጂታል ፊርማ በዋናነት ምንን ለማረጋገጥ ይረዳል?", en: "What does a digital signature primarily help verify?", om: "Mallattoon dijitaalaa irra caalaa maal mirkaneessa?" }, o: [
-    { am: "የሰነዱን ምንጭና ትክክለኛነት", en: "The document's origin and integrity", om: "Madda fi guutummaa sanadaa" },
-    { am: "የኮምፒውተሩን ቀለም", en: "The computer's colour", om: "Halluu kompiitaraa" },
-    { am: "የኢንተርኔት ፍጥነት", en: "Internet speed", om: "Saffisa interneetii" },
-    { am: "የሰነዱን መጠን ብቻ", en: "Only the document size", om: "Hammamtaa sanadaa qofa" }
-  ], a: 0 },
-  { q: { am: "ክፍት መንግሥት ምንን ያበረታታል?", en: "What does open government promote?", om: "Mootummaan banaamaan maal jajjabeessa?" }, o: [
-    { am: "የዜጎችን ተሳትፎና ተጠያቂነት", en: "Citizen participation and accountability", om: "Hirmaannaa lammiilee fi itti gaafatamummaa" },
-    { am: "መረጃን ያለ ምክንያት መደበቅ", en: "Hiding information without reason", om: "Sababa malee odeeffannoo dhoksuu" },
-    { am: "ቅሬታን መከልከል", en: "Rejecting complaints", om: "Komii diduu" },
-    { am: "ውሳኔን ከሕዝብ መደበቅ", en: "Hiding decisions from the public", om: "Murtii uummata irraa dhoksuu" }
-  ], a: 0 },
-  { q: { am: "የዲጂታል ፕሮጀክት ሙከራ (pilot) ለምን ይጠቅማል?", en: "Why is a pilot useful in a digital project?", om: "Yaaliin jalqabaa pirojektii dijitaalaa maaliif fayyada?" }, o: [
-    { am: "ችግሮችን በትንሽ ደረጃ ለመለየትና ለማሻሻል", en: "To identify and fix problems on a small scale", om: "Rakkoo sadarkaa xiqqaatti adda baasuu fi sirreessuuf" },
-    { am: "ሁሉንም አደጋ ለመጨመር", en: "To increase all risks", om: "Balaa hunda dabaluuf" },
-    { am: "ስልጠናን ለመተው", en: "To avoid training", om: "Leenjii dhiisuuf" },
-    { am: "ወጪን ሳይመዝኑ ለመጨመር", en: "To increase costs without assessment", om: "Baasii madaallii malee dabaluuf" }
-  ], a: 0 },
-  { q: { am: "የኦንላይን ክፍያ ሥርዓት ምን መያዝ አለበት?", en: "What should an online payment system include?", om: "Sirni kaffaltii toora interneetii maal qabaachuu qaba?" }, o: [
-    { am: "የክፍያ ማረጋገጫና የቅሬታ መፍቻ ሂደት", en: "Payment confirmation and dispute resolution", om: "Mirkaneessa kaffaltii fi furmaata komii" },
-    { am: "የማይታይ የክፍያ መዝገብ", en: "An invisible payment record", om: "Galmee kaffaltii hin mul’anne" },
-    { am: "የደህንነት ቁጥጥር አለመኖር", en: "No security controls", om: "To’annoo nageenyaa dhabuu" },
-    { am: "ያለ ማረጋገጫ ግብይት", en: "Transactions without verification", om: "Mirkaneessa malee daldaluu" }
-  ], a: 0 },
-  { q: { am: "የኢ-ገቨርናንስ ስኬትን ለመለካት ተገቢው መለኪያ የትኛው ነው?", en: "Which is a suitable measure of e-governance success?", om: "Safartuun milkaa’ina E-Governance kami?" }, o: [
-    { am: "የተጠቃሚ እርካታና የአገልግሎት ጊዜ", en: "User satisfaction and service time", om: "Quufinsa fayyadamaa fi yeroo tajaajilaa" },
-    { am: "የስርዓቱ የጀርባ ቀለም", en: "The system background colour", om: "Halluu duubbee sirnichaa" },
-    { am: "የቢሮ ግድግዳ ቁመት", en: "Office wall height", om: "Dheerina dallaa waajjiraa" },
-    { am: "የማስታወቂያ ብዛት ብቻ", en: "Only the number of announcements", om: "Baay’ina beeksisaa qofa" }
-  ], a: 0 },
-  { q: { am: "ዲጂታል ሥርዓት ሲዘጋጅ የአካባቢ ቋንቋዎችን ማካተት ለምን ያስፈልጋል?", en: "Why should local languages be included when designing a digital system?", om: "Sirna dijitaalaa yeroo qopheessinu afaanota naannoo maaliif hammachiisuu qabna?" }, o: [
-    { am: "አገልግሎቱን ለብዙ ዜጎች ተደራሽና ግልጽ ለማድረግ", en: "To make the service accessible and clear to more citizens", om: "Tajaajila lammiilee hedduuf dhaqqabamaa fi ifa gochuuf" },
-    { am: "የመረጃ ጥራትን ለመቀነስ", en: "To reduce data quality", om: "Qulqullina odeeffannoo hir’isuuf" },
-    { am: "አገልግሎትን ለማዘግየት", en: "To delay services", om: "Tajaajila harkisuuf" },
-    { am: "የዜጎችን ተሳትፎ ለመከልከል", en: "To prevent citizen participation", om: "Hirmaannaa lammiilee dhorkuuf" }
-  ], a: 0 },
-  { q: { am: "የግል መረጃ ሲሰበሰብ የትኛው ተግባር ትክክል ነው?", en: "What is the correct practice when collecting personal data?", om: "Odeeffannoo dhuunfaa yeroo walitti qabnu gochi sirrii kami?" }, o: [
-    { am: "ለተገለጸና ሕጋዊ ዓላማ አስፈላጊውን ብቻ መሰብሰብ", en: "Collect only what is needed for a stated lawful purpose", om: "Kaayyoo seera qabeessaaf kan barbaachisu qofa walitti qabuu" },
-    { am: "ሁሉንም መረጃ ያለ ዓላማ መሰብሰብ", en: "Collect all data without a purpose", om: "Kaayyoo malee odeeffannoo hunda walitti qabuu" },
-    { am: "መረጃን ለማንኛውም ሰው ማስተላለፍ", en: "Share data with anyone", om: "Odeeffannoo nama kamiyyuu waliin qooduu" },
-    { am: "የመረጃ ጥበቃን መተው", en: "Ignore data protection", om: "Eegumsa odeeffannoo dhiisuu" }
-  ], a: 0 },
-  { q: { am: "የመረጃ ምትኬ (backup) ዋና ዓላማ ምንድን ነው?", en: "What is the main purpose of a data backup?", om: "Kaayyoon guddaan kuusaa deeggarsa odeeffannoo maali?" }, o: [
-    { am: "መረጃ ሲጠፋ ወይም ሲበላሽ መመለስ እንዲቻል", en: "To restore information after loss or damage", om: "Odeeffannoon yeroo badu yookaan miidhamu deebisanii argachuuf" },
-    { am: "የይለፍ ቃል ለሁሉም ማጋራት", en: "To share passwords with everyone", om: "Jecha darbii nama hundaaf qooduu" },
-    { am: "የመረጃ ጥበቃን ማቆም", en: "To stop protecting data", om: "Eegumsa odeeffannoo dhaabuu" },
-    { am: "የአገልግሎት ጊዜን ማራዘም", en: "To increase service time", om: "Yeroo tajaajilaa dheeressuu" }
-  ], a: 0 }
-
-];
-
 const ui = {
-  am: { intro: "ይህ ኮርስ የኢ-ገቨርናንስን መሠረታዊ ግንዛቤ፣ የዲጂታል አገልግሎት ንድፍ፣ የመረጃ ጥበቃና ተግባራዊ አተገባበርን ያስተምራል።", modules: "የትምህርት ሞጁሎች", complete: "ጨርሻለሁ", done: "ተጠናቋል", progress: "እድገት", quiz: "የመጨረሻ ሙከራ", submit: "መልሶችን አስገባ", retry: "እንደገና ሞክር", score: "ውጤት", pass: "አልፈሃል", fail: "ለማለፍ 70% ያስፈልጋል", mark: "የማለፊያ ውጤት", loading: "በመጫን ላይ...", saved: "እድገትህ ተቀምጧል።", error: "እድገትን ማስቀመጥ አልተቻለም።", note: "ማስታወሻ፦ ይህ የመማር ራስ-ምዘና ሙከራ ነው፤ ኦፊሴላዊ የሰርተፊኬት ፈተና አይደለም።", certificate: "ኦፊሴላዊ ሰርተፊኬት በአሁኑ ደረጃ አልተሰጠም።" },
-  en: { intro: "This course introduces e-governance foundations, digital service design, data protection, and practical implementation.", modules: "Learning modules", complete: "Mark complete", done: "Completed", progress: "Progress", quiz: "Final knowledge check", submit: "Submit answers", retry: "Try again", score: "Score", pass: "Passed", fail: "A score of 70% is required", mark: "Pass mark", loading: "Loading...", saved: "Your progress has been saved.", error: "Could not save your progress.", note: "Note: This is a learning self-assessment, not the official certificate examination.", certificate: "An official certificate has not been issued at this stage." },
-  om: { intro: "Koorsiin kun bu’uura E-Governance, saxaxa tajaajila dijitaalaa, eegumsa odeeffannoo fi hojiirra oolmaa barsiisa.", modules: "Moojuloota barnootaa", complete: "Xumurame mallatteessi", done: "Xumurameera", progress: "Adeemsa", quiz: "Qormaata beekumsaa xumuraa", submit: "Deebii ergi", retry: "Irra deebi’ii yaali", score: "Qabxii", pass: "Darbitteetta", fail: "Darbuuf 70% barbaachisa", mark: "Qabxii darbuuf", loading: "Fe'amaa jira...", saved: "Adeemsi barnootaa kee olkaa'ameera.", error: "Adeemsa olkaa'uun hin danda'amne.", note: "Hubachiisa: Kun of-madaallii barnootaati; qormaata ragaa ofiisaa miti.", certificate: "Sadarkaa kana irratti ragaan ofiisaa hin kennamne." }
+  am: { intro: "ይህ ኮርስ የኢ-ገቨርናንስን መሠረታዊ ግንዛቤ፣ የዲጂታል አገልግሎት ንድፍ፣ የመረጃ ጥበቃና ተግባራዊ አተገባበርን ያስተምራል።", modules: "የትምህርት ሞጁሎች", complete: "ጨርሻለሁ", done: "ተጠናቋል", progress: "እድገት", quiz: "የመጨረሻ ሙከራ", submit: "መልሶችን አስገባ", retry: "እንደገና ሞክር", score: "ውጤት", pass: "አልፈሃል", fail: "ለማለፍ 70% ያስፈልጋል", mark: "የማለፊያ ውጤት", loading: "በመጫን ላይ...", saved: "እድገትህ ተቀምጧል።", error: "እድገትን ማስቀመጥ አልተቻለም።", note: "ጥያቄዎቹ ከደህንነቱ የፈተና አገልጋይ ይመጣሉ፤ መልሶች በServer ይመዘናሉ።", certificate: "ለዚህ ኮርስ ሰርተፊኬት አሰጣጥ አሁን አልተፈቀደም።", examUnavailable: "የፈተና ጥያቄዎች ገና አልተዘጋጁም።", examLoading: "የፈተና ጥያቄዎችን በመጫን ላይ...", manageQuestions: "የደህንነት የፈተና ጥያቄዎችን አስተዳድር", certificateCode: "የሰርተፊኬት ቁጥር" },
+  en: { intro: "This course introduces e-governance foundations, digital service design, data protection, and practical implementation.", modules: "Learning modules", complete: "Mark complete", done: "Completed", progress: "Progress", quiz: "Final knowledge check", submit: "Submit answers", retry: "Try again", score: "Score", pass: "Passed", fail: "A score of 70% is required", mark: "Pass mark", loading: "Loading...", saved: "Your progress has been saved.", error: "Could not save your progress.", note: "Questions are delivered by the secure exam service and graded on the server.", certificate: "Certificate issuance is currently disabled for this course.", examUnavailable: "Exam questions have not been configured yet.", examLoading: "Loading secure exam questions...", manageQuestions: "Manage secure exam questions", certificateCode: "Certificate code" },
+  om: { intro: "Koorsiin kun bu’uura E-Governance, saxaxa tajaajila dijitaalaa, eegumsa odeeffannoo fi hojiirra oolmaa barsiisa.", modules: "Moojuloota barnootaa", complete: "Xumurame mallatteessi", done: "Xumurameera", progress: "Adeemsa", quiz: "Qormaata beekumsaa xumuraa", submit: "Deebii ergi", retry: "Irra deebi’ii yaali", score: "Qabxii", pass: "Darbitteetta", fail: "Darbuuf 70% barbaachisa", mark: "Qabxii darbuuf", loading: "Fe'amaa jira...", saved: "Adeemsi barnootaa kee olkaa'ameera.", error: "Adeemsa olkaa'uun hin danda'amne.", note: "Gaaffileen tajaajila qormaataa nageenya qabu irraa dhufu; deebiin server irratti madaalama.", certificate: "Kenniinsi ragaa koorsii kanaaf yeroo ammaa hin dandeessifamne.", examUnavailable: "Gaaffileen qormaataa amma hin qophoofne.", examLoading: "Gaaffilee qormaataa fe'aa jira...", manageQuestions: "Gaaffilee qormaataa nageenya qaban bulchi", certificateCode: "Lakkoofsa ragaa" }
 };
 
-export default function EGovernance({ user, language = "am" }) {
+export default function EGovernance({ user, language = "am", isAdmin = false, onManageExam }) {
   const lang = ui[language] ? language : "am";
   const t = ui[lang];
   const [completed, setCompleted] = useState([]);
   const [answers, setAnswers] = useState({});
   const [result, setResult] = useState(null);
+  const [examQuestions, setExamQuestions] = useState([]);
+  const [examLoading, setExamLoading] = useState(true);
+  const [examSaving, setExamSaving] = useState(false);
+  const [examError, setExamError] = useState("");
+  const [passingScore, setPassingScore] = useState(PASS_MARK);
   const [saving, setSaving] = useState(false);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
@@ -261,6 +143,55 @@ export default function EGovernance({ user, language = "am" }) {
     loadProgress();
     return () => { active = false; };
   }, [progressId]);
+
+  useEffect(() => {
+    let active = true;
+    async function loadSecureExam() {
+      try {
+        const data = await getExamQuestions(COURSE_ID);
+        if (!active) return;
+        setExamQuestions(Array.isArray(data.questions) ? data.questions : []);
+        setPassingScore(Number(data.course?.passingScore ?? PASS_MARK));
+      } catch (error) {
+        if (active) setExamError(error.message || t.examUnavailable);
+      } finally {
+        if (active) setExamLoading(false);
+      }
+    }
+    loadSecureExam();
+    return () => { active = false; };
+  }, [user.uid]);
+
+  useEffect(() => {
+    if (!isAdmin) return;
+    let active = true;
+    async function ensureExamCourse() {
+      try {
+        const courseRef = doc(db, "courses", COURSE_ID);
+        const courseSnap = await getDoc(courseRef);
+        if (!courseSnap.exists()) {
+          await setDoc(courseRef, {
+            title: "የኢ-ገቨርናንስ መሠረታዊ ሥልጠና",
+            titleEn: "E-Governance Foundations",
+            titleOm: "Bu’uura E-Governance",
+            description: "የኢ-ገቨርናንስ መሠረታዊ ሥልጠና",
+            descriptionEn: "E-Governance Foundations",
+            descriptionOm: "Bu’uura E-Governance",
+            passingScore: PASS_MARK,
+            certificateEnabled: false,
+            isArchived: false,
+            createdBy: user.uid,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+        }
+      } catch (error) {
+        if (active) setMessage(error.message || t.error);
+      }
+    }
+    ensureExamCourse();
+    return () => { active = false; };
+  }, [isAdmin, user.uid]);
 
   const percent = useMemo(() => Math.round((completed.length / lessons.length) * 100), [completed]);
   const toggleLesson = async (lessonId, checked) => {
@@ -287,10 +218,19 @@ export default function EGovernance({ user, language = "am" }) {
     }
   };
 
-  const submitQuiz = event => {
+  const submitQuiz = async event => {
     event.preventDefault();
-    const correct = quiz.reduce((total, item, index) => total + (Number(answers[index]) === item.a ? 1 : 0), 0);
-    setResult({ correct, total: quiz.length, score: Math.round((correct / quiz.length) * 100) });
+    if (examSaving || !examQuestions.length) return;
+    setExamSaving(true);
+    setExamError("");
+    try {
+      const submitted = await submitExam(COURSE_ID, answers, lang);
+      setResult(submitted);
+    } catch (error) {
+      setExamError(error.message || t.error);
+    } finally {
+      setExamSaving(false);
+    }
   };
 
   if (loading) return <section className="courses-section"><p>{t.loading}</p></section>;
@@ -303,8 +243,8 @@ export default function EGovernance({ user, language = "am" }) {
         <p>{t.intro}</p>
         <div className="egov-stats">
           <span>{lessons.length} {lang === "en" ? "modules" : lang === "om" ? "moojulii" : "ሞጁሎች"}</span>
-          <span>{quiz.length} {lang === "en" ? "questions" : lang === "om" ? "gaaffii" : "ጥያቄዎች"}</span>
-          <span>{t.mark}: {PASS_MARK}%</span>
+          <span>{examQuestions.length || "—"} {lang === "en" ? "questions" : lang === "om" ? "gaaffii" : "ጥያቄዎች"}</span>
+          <span>{t.mark}: {passingScore}%</span>
         </div>
       </header>
 
