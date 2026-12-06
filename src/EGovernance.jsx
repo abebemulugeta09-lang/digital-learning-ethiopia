@@ -146,52 +146,44 @@ export default function EGovernance({ user, language = "am", isAdmin = false, on
 
   useEffect(() => {
     let active = true;
-    async function loadSecureExam() {
+    async function initializeSecureExam() {
       try {
+        if (isAdmin) {
+          const courseRef = doc(db, "courses", COURSE_ID);
+          const courseSnap = await getDoc(courseRef);
+          if (!courseSnap.exists()) {
+            await setDoc(courseRef, {
+              title: "የኢ-ገቨርናንስ መሠረታዊ ሥልጠና",
+              titleEn: "E-Governance Foundations",
+              titleOm: "Bu’uura E-Governance",
+              description: "የኢ-ገቨርናንስ መሠረታዊ ሥልጠና",
+              descriptionEn: "E-Governance Foundations",
+              descriptionOm: "Bu’uura E-Governance",
+              passingScore: PASS_MARK,
+              certificateEnabled: false,
+              isArchived: false,
+              createdBy: user.uid,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+          }
+        }
         const data = await getExamQuestions(COURSE_ID);
         if (!active) return;
         setExamQuestions(Array.isArray(data.questions) ? data.questions : []);
         setPassingScore(Number(data.course?.passingScore ?? PASS_MARK));
+        setExamError("");
       } catch (error) {
         if (active) setExamError(error.message || t.examUnavailable);
       } finally {
         if (active) setExamLoading(false);
       }
     }
-    loadSecureExam();
-    return () => { active = false; };
-  }, [user.uid]);
-
-  useEffect(() => {
-    if (!isAdmin) return;
-    let active = true;
-    async function ensureExamCourse() {
-      try {
-        const courseRef = doc(db, "courses", COURSE_ID);
-        const courseSnap = await getDoc(courseRef);
-        if (!courseSnap.exists()) {
-          await setDoc(courseRef, {
-            title: "የኢ-ገቨርናንስ መሠረታዊ ሥልጠና",
-            titleEn: "E-Governance Foundations",
-            titleOm: "Bu’uura E-Governance",
-            description: "የኢ-ገቨርናንስ መሠረታዊ ሥልጠና",
-            descriptionEn: "E-Governance Foundations",
-            descriptionOm: "Bu’uura E-Governance",
-            passingScore: PASS_MARK,
-            certificateEnabled: false,
-            isArchived: false,
-            createdBy: user.uid,
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
-          });
-        }
-      } catch (error) {
-        if (active) setMessage(error.message || t.error);
-      }
-    }
-    ensureExamCourse();
+    initializeSecureExam();
     return () => { active = false; };
   }, [isAdmin, user.uid]);
+
+
 
   const percent = useMemo(() => Math.round((completed.length / lessons.length) * 100), [completed]);
   const toggleLesson = async (lessonId, checked) => {
