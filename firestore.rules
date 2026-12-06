@@ -71,12 +71,52 @@ service cloud.firestore {
         || (signedIn() && progressId.matches('^' + request.auth.uid + '_.*'));
       allow list: if isAdmin()
         || (signedIn() && resource.data.userId == request.auth.uid);
+      function isCompletionGatedCourse(courseId) {
+        return courseId in [
+          'strategic-planning-cascading-v1',
+          'e-governance-foundations-v1'
+        ];
+      }
+
+      function validFirstLessonCompletion() {
+        return request.resource.data.completedLessonIds is list
+          && request.resource.data.completedLessonIds.size() == 1
+          && request.resource.data.lastLessonCompletedAt == request.time;
+      }
+
+      function validNextLessonCompletion() {
+        return request.resource.data.completedLessonIds is list
+          && resource.data.completedLessonIds is list
+          && request.resource.data.completedLessonIds.size()
+            == resource.data.completedLessonIds.size() + 1
+          && request.resource.data.completedLessonIds.hasAll(resource.data.completedLessonIds)
+          && request.resource.data.lastLessonCompletedAt == request.time
+          && (
+            !('lastLessonCompletedAt' in resource.data)
+            || request.time >= resource.data.lastLessonCompletedAt + duration.value(90, 's')
+          );
+      }
+
       allow create: if signedIn()
-        && request.resource.data.userId == request.auth.uid;
+        && request.resource.data.userId == request.auth.uid
+        && (
+          !isCompletionGatedCourse(request.resource.data.courseId)
+          || validFirstLessonCompletion()
+        );
+
       allow update: if isAdmin()
-        || (signedIn()
+        || (
+          signedIn()
           && resource.data.userId == request.auth.uid
-          && request.resource.data.userId == resource.data.userId);
+          && request.resource.data.userId == resource.data.userId
+          && (
+            !isCompletionGatedCourse(resource.data.courseId)
+            || (
+              request.resource.data.courseId == resource.data.courseId
+              && validNextLessonCompletion()
+            )
+          )
+        );
       allow delete: if isAdmin();
     }
 
