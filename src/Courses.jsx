@@ -347,7 +347,7 @@ passingScore: score, certificateEnabled, isArchived: false, updatedAt: serverTim
 
 try {
 if (editingCourse) {
-await updateDoc(doc(db, "courses", editingCourse.id), data);
+await setDoc(doc(db, "courses", editingCourse.id), data, { merge: true });
 setCourses(previous => previous.map(course =>
 course.id === editingCourse.id ? { ...course, ...data } : course
 ));
@@ -579,7 +579,7 @@ async function archiveCourse(courseId) {
 if (!admin || !window.confirm(t.confirmArchive)) return;
 setSaving(true); setMessage("");
 try {
-await updateDoc(doc(db, "courses", courseId), { isArchived: true, updatedAt: serverTimestamp() });
+await setDoc(doc(db, "courses", courseId), { isArchived: true, updatedAt: serverTimestamp() }, { merge: true });
 setCourses(previous => previous.map(course =>
 course.id === courseId ? { ...course, isArchived: true } : course
 ));
@@ -596,7 +596,7 @@ async function restoreCourse(courseId) {
 if (!admin) return;
 setSaving(true); setMessage("");
 try {
-await updateDoc(doc(db, "courses", courseId), { isArchived: false, updatedAt: serverTimestamp() });
+await setDoc(doc(db, "courses", courseId), { isArchived: false, updatedAt: serverTimestamp() }, { merge: true });
 setCourses(previous => previous.map(course =>
 course.id === courseId ? { ...course, isArchived: false } : course
 ));
@@ -636,6 +636,20 @@ const visibleCourses = courses.filter(course =>
 course.id !== "e-governance-foundations-v1" && course.id !== "strategic-planning-cascading-v1" &&
 (showArchived ? course.isArchived === true : course.isArchived !== true)
 );
+const planningCourse = {
+id: "strategic-planning-cascading-v1",
+title: "የእቅድ፣ የስትራቴጂክ እቅድና የካስኬዲንግ ሥልጠና",
+titleEn: "Planning, Strategic Planning and Cascading",
+titleOm: "Karoora, Karoora Tarsiimoo fi Cascading",
+description: "የእቅድና የካስኬዲንግ ሙሉ ሥልጠና",
+descriptionEn: "Comprehensive planning and cascading course",
+descriptionOm: "Koorsii guutuu karooraa fi cascading",
+passingScore: 70, certificateEnabled: false,
+...(courses.find(course => course.id === "strategic-planning-cascading-v1") || {})
+};
+const showPlanningCourse = showArchived
+? planningCourse.isArchived === true
+: planningCourse.isArchived !== true;
 
 const fieldStyle = {
 width: "100%", boxSizing: "border-box", padding: "11px",
@@ -700,12 +714,17 @@ borderRadius: "6px", overflowWrap: "anywhere"
 </div>
 )}
 
-<article style={{ ...sectionStyle, border: "2px solid #0f766e" }}>
-<h3>{language === "en" ? "Planning, Strategic Planning and Cascading" : language === "om" ? "Karoora, Karoora Tarsiimoo fi Cascading" : "የእቅድ፣ የስትራቴጂክ እቅድና የካስኬዲንግ ሥልጠና"}</h3>
-<p>{language === "en" ? "An 8-module practical course covering planning fundamentals, strategic analysis, SMART goals, cascading from institution to individual, annual work plans, monitoring and evaluation." : language === "om" ? "Koorsii moojula 8 qabu waa’ee bu’uura karooraa, xiinxala tarsiimoo, galma SMART, cascading hanga nama dhuunfaatti, karoora waggaa fi hordoffii." : "የእቅድ መሠረት፣ ስትራቴጂክ ትንተና፣ SMART ግቦች፣ ከተቋም እስከ ግለሰብ Cascading፣ ዓመታዊ እቅድና ክትትል የሚያካትት 8 ሞጁል ያለው ተግባራዊ ኮርስ።"}</p>
-<p>{language === "en" ? "8 modules · 3 languages · Practical exercises · Secure final exam · 70% pass mark" : language === "om" ? "Moojula 8 · Afaanota 3 · Shaakala hojii · Qormaata nageenya qabu · 70%" : "8 ሞጁሎች · 3 ቋንቋዎች · ተግባራዊ ልምምድ · ደህንነቱ የተጠበቀ ፈተና · 70% ማለፊያ"}</p>
+{showPlanningCourse && <article style={{ ...sectionStyle, border: "2px solid #0f766e" }}>
+<h3>{getCourseTitle(planningCourse, language)}</h3>
+<p>{getCourseDescription(planningCourse, language)}</p>
+<p>{t.passing}: {planningCourse.passingScore ?? 70}%</p>
 <button type="button" onClick={() => { setMessage(""); setView("planning-course"); }}>{t.open}</button>
-</article>
+{admin && !showArchived && <>
+<button type="button" onClick={() => startEditCourse(planningCourse)}>{t.edit}</button>
+<button type="button" onClick={() => archiveCourse(planningCourse.id)} disabled={saving}>{t.delete}</button>
+</>}
+{admin && showArchived && <button type="button" onClick={() => restoreCourse(planningCourse.id)} disabled={saving}>{t.update}</button>}
+</article>}
 
 <article style={{ ...sectionStyle, border: "2px solid #2563eb" }}>
 <h3>{language === "en" ? "E-Governance Foundations" : language === "om" ? "Bu’uura E-Governance" : "የኢ-ገቨርናንስ መሠረታዊ ሥልጠና"}</h3>
@@ -713,7 +732,7 @@ borderRadius: "6px", overflowWrap: "anywhere"
 <p>{language === "en" ? "10 lessons · 3 languages · Final knowledge check · 70% pass mark" : language === "om" ? "Moojuloota 10 · Afaanota 3 · Qormaata xumuraa · Qabxii darbuuf 70%" : "10 የትምህርት ክፍሎች · 3 ቋንቋዎች · የመጨረሻ ራስ-ምዘና · የማለፊያ ነጥብ 70%"}</p>
 <button type="button" onClick={() => { setMessage(""); setView("egov-course"); }}>{t.open}</button>
 </article>
-{visibleCourses.length === 0 && <p>{t.empty}</p>}
+{visibleCourses.length === 0 && !showPlanningCourse && <p>{t.empty}</p>}
 {visibleCourses.map(course => (
 <article key={course.id} style={sectionStyle}>
 <h3>{getCourseTitle(course, language)}</h3>
@@ -740,16 +759,7 @@ borderRadius: "6px", overflowWrap: "anywhere"
 <>
 <button type="button" onClick={goBack}>{t.back}</button>
 <StrategicPlanning user={user} language={language} isAdmin={admin}
-onManageExam={() => openCourse({
-id: "strategic-planning-cascading-v1",
-title: "የእቅድ፣ የስትራቴጂክ እቅድና የካስኬዲንግ ሥልጠና",
-titleEn: "Planning, Strategic Planning and Cascading",
-titleOm: "Karoora, Karoora Tarsiimoo fi Cascading",
-description: "የእቅድና የካስኬዲንግ ሙሉ ሥልጠና",
-descriptionEn: "Comprehensive planning and cascading course",
-descriptionOm: "Koorsii guutuu karooraa fi cascading",
-passingScore: 70, certificateEnabled: false
-})}
+onManageExam={() => openCourse(planningCourse)}
 />
 </>
 )}
