@@ -48,7 +48,7 @@ const languages = {
     benefitLanguages: "አማርኛ፣ English እና Afaan Oromoo",
     benefitCertificates: "ብቁ ለሆኑ ኮርሶች ሰርተፊኬት",
     getStarted: "ነፃ መለያ ፍጠር",
-    publicNote: "ለግለሰቦችና ለተቋማት የተዘጋጀ የዲጂታል ትምህርት መድረክ።"
+    publicNote: "ለግለሰቦችና ለተቋማት የተዘጋጀ የዲጂታል ትምህርት መድረክ።",
     show: "አሳይ",
     hide: "ደብቅ",
     forgot: "የይለፍ ቃል ረሳሁ",
@@ -96,7 +96,7 @@ const languages = {
     benefitLanguages: "Amharic, English, and Afaan Oromoo",
     benefitCertificates: "Certificates for eligible courses",
     getStarted: "Create a free account",
-    publicNote: "A digital learning platform designed for individuals and institutions."
+    publicNote: "A digital learning platform designed for individuals and institutions.",
     show: "Show",
     hide: "Hide",
     forgot: "Forgot password?",
@@ -144,7 +144,7 @@ const languages = {
     benefitLanguages: "Afaan Oromoo, Afaan Amaaraa fi English",
     benefitCertificates: "Ragaa koorsiiwwan ulaagaa guutaniif",
     getStarted: "Herrega bilisaa banadhu",
-    publicNote: "Waltajjii barnootaa dijitaalaa namoota dhuunfaa fi dhaabbileeef qophaa'e."
+    publicNote: "Waltajjii barnootaa dijitaalaa namoota dhuunfaa fi dhaabbileeef qophaa'e.",
     show: "Agarsiisi",
     hide: "Dhoksi",
     forgot: "Jecha darbii irraanfatte?",
