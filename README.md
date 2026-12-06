@@ -38,7 +38,8 @@ The Worker is maintained separately in [digital-learning-ethiopia-exam-api](http
 ## Course status
 - The existing `የአመራር ጥበብ` course and its existing question bank are to be preserved.
 - The E-Governance Foundations course contains 10 learning modules in Amharic, English, and Afaan Oromo, with saved learner progress.
-- The E-Governance knowledge check currently runs as a client-side learning self-assessment. It is **not** an official examination and does **not** issue a certificate. Its question bank must be migrated to the secure Exam API before it can be used for certification.
+- The E-Governance exam now retrieves questions from the authenticated secure Exam API and submits answers for server-side grading; answer keys are not included in the frontend.
+- The E-Governance course document is created with `certificateEnabled: false`. Exam results can be recorded, but certificates are not issued unless an administrator explicitly enables certification for that course. Existing courses retain their current certificate behavior.
 - Do not treat a Vercel preview deployment as production approval. Student/admin account tests, Firestore rules deployment, secure exam integration, and certificate verification checks must be completed before production release.
 
 ## Deployment notes
