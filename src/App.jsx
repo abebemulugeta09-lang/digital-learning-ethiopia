@@ -428,6 +428,10 @@ export default function App() {
               onChange={event => setEmail(event.target.value)}
               placeholder={t.email}
               autoComplete="email"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              inputMode="email"
               required
             />
 
@@ -438,6 +442,9 @@ export default function App() {
                 onChange={event => setPassword(event.target.value)}
                 placeholder={t.password}
                 autoComplete={isRegister ? "new-password" : "current-password"}
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 minLength={6}
                 required
               />
