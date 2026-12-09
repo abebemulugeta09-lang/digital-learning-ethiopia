@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import html2canvas from "html2canvas";
+import { jsPDF } from "jspdf";
 import { collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "./firebase";
 import { QRCodeSVG } from "qrcode.react";
@@ -8,21 +10,24 @@ const translations = {
     title: "የእኔ ሰርተፊኬቶች",
     loading: "በመጫን ላይ...",
     empty: "እስካሁን ሰርተፊኬት አላገኘህም።",
-    print: "ሰርተፊኬቱን አትም",
+    print: "PDF አውርድ / አትም",
+    printError: "ሰርተፊኬቱን PDF ማድረግ አልተቻለም። እንደገና ሞክር።",
     error: "ሰርተፊኬቶችን መጫን አልተቻለም።"
   },
   en: {
     title: "My Certificates",
     loading: "Loading...",
     empty: "You have not earned a certificate yet.",
-    print: "Print certificate",
+    print: "Download / print PDF",
+    printError: "Could not create the certificate PDF. Please try again.",
     error: "Could not load certificates."
   },
   om: {
     title: "Ragaa Koo",
     loading: "Fe'amaa jira...",
     empty: "Ammaaf ragaa hin arganne.",
-    print: "Ragaa maxxansi",
+    print: "PDF buusi / maxxansi",
+    printError: "PDF ragaa uumuu hin dandeenye. Maaloo irra deebi’ii yaali.",
     error: "Ragaa fe'uun hin danda'amne."
   }
 };
@@ -44,27 +49,45 @@ export default function Certificates({ user, language = "am" }) {
   const [certificates, setCertificates] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [printError, setPrintError] = useState("");
+  const [printingId, setPrintingId] = useState("");
   const t = translations[language] || translations.am;
 
-  function printCertificate(event) {
-    const card = event.currentTarget.closest(".certificate-card");
-    if (!card) return;
+  async function printCertificate(certificate, card) {
+    const content = card?.querySelector(".certificate-content");
+    if (!content || printingId) return;
 
-    document.querySelectorAll(".certificate-card.printing").forEach(item => {
-      item.classList.remove("printing");
-    });
-
-    card.classList.add("printing");
-    document.body.classList.add("print-single-certificate");
-
-    const cleanup = () => {
-      card.classList.remove("printing");
-      document.body.classList.remove("print-single-certificate");
-      window.removeEventListener("afterprint", cleanup);
-    };
-
-    window.addEventListener("afterprint", cleanup);
-    window.print();
+    setPrintingId(certificate.id);
+    setPrintError("");
+    try {
+      // Render the actual certificate to an image first. This preserves
+      // Amharic/Oromo glyphs and the QR code in Android WebView PDFs.
+      await document.fonts?.ready;
+      const canvas = await html2canvas(content, {
+        scale: 2,
+        backgroundColor: "#ffffff",
+        useCORS: true,
+        logging: false
+      });
+      const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+      const pageWidth = 297;
+      const pageHeight = 210;
+      const margin = 8;
+      const imageWidth = pageWidth - margin * 2;
+      const imageHeight = canvas.height * imageWidth / canvas.width;
+      const fittedHeight = Math.min(imageHeight, pageHeight - margin * 2);
+      const fittedWidth = canvas.width * fittedHeight / canvas.height;
+      const x = (pageWidth - fittedWidth) / 2;
+      const y = (pageHeight - fittedHeight) / 2;
+      pdf.addImage(canvas.toDataURL("image/jpeg", 0.96), "JPEG", x, y, fittedWidth, fittedHeight);
+      const safeCode = String(certificate.certificateCode || certificate.id).replace(/[^a-z0-9_-]/gi, "-");
+      pdf.save(`Digital-Learning-Certificate-${safeCode}.pdf`);
+    } catch (err) {
+      console.error("Certificate PDF generation error:", err);
+      setPrintError(t.printError);
+    } finally {
+      setPrintingId("");
+    }
   }
 
   useEffect(() => {
@@ -108,10 +131,10 @@ export default function Certificates({ user, language = "am" }) {
       {error && <p role="alert">{error}</p>}
       {!loading && !error && certificates.length === 0 && <p>{t.empty}</p>}
 
-      <div className="certificate-list">
+      {printError && <p role="alert">{printError}</p>}\n      <div className="certificate-list">
         {certificates.map(certificate => {
           const code = certificate.certificateCode || certificate.id;
-          const verifyUrl = `${window.location.origin}/?verify=${encodeURIComponent(code)}`;
+          // Always encode the public website URL, never the Android WebView localhost origin.\n          const verifyUrl = `https://digital-learning-ethiopia-platform.vercel.app/?verify=${encodeURIComponent(code)}`;
           return (
             <article className="certificate-card" key={certificate.id}>
               <div className="certificate-content">
