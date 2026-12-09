@@ -131,10 +131,12 @@ export default function Certificates({ user, language = "am" }) {
       {error && <p role="alert">{error}</p>}
       {!loading && !error && certificates.length === 0 && <p>{t.empty}</p>}
 
-      {printError && <p role="alert">{printError}</p>}\n      <div className="certificate-list">
+      {printError && <p role="alert">{printError}</p>}
+      <div className="certificate-list">
         {certificates.map(certificate => {
           const code = certificate.certificateCode || certificate.id;
-          // Always encode the public website URL, never the Android WebView localhost origin.\n          const verifyUrl = `https://digital-learning-ethiopia-platform.vercel.app/?verify=${encodeURIComponent(code)}`;
+          // Always encode the public website URL, never the Android WebView localhost origin.
+          const verifyUrl = `https://digital-learning-ethiopia-platform.vercel.app/?verify=${encodeURIComponent(code)}`;
           return (
             <article className="certificate-card" key={certificate.id}>
               <div className="certificate-content">
