@@ -20,6 +20,7 @@ writeBatch
 import { db } from "./firebase";
 import EGovernance from "./EGovernance";
 import StrategicPlanning from "./StrategicPlanning";
+import HumanResourceDevelopment from "./HumanResourceDevelopment";
 import { getExamQuestions, submitExam, getLockedCourseIds } from "./examApi";
 
 const words = {
@@ -634,7 +635,7 @@ clearCourseForm(); clearQuestionForm();
 }
 
 const visibleCourses = courses.filter(course =>
-course.id !== "e-governance-foundations-v1" && course.id !== "strategic-planning-cascading-v1" &&
+course.id !== "e-governance-foundations-v1" && course.id !== "strategic-planning-cascading-v1" && course.id !== "human-resource-competency-institutional-development-v1" &&
 (showArchived ? course.isArchived === true : course.isArchived !== true)
 );
 const planningCourse = {
@@ -651,6 +652,18 @@ passingScore: 70, certificateEnabled: false,
 const showPlanningCourse = showArchived
 ? planningCourse.isArchived === true
 : planningCourse.isArchived !== true;
+const hrCourse = {
+id: "human-resource-competency-institutional-development-v1",
+title: "የሰው ሀብት ብቃትና ተቋማዊ እድገት",
+titleEn: "Human Resource Competency and Institutional Development",
+titleOm: "Dandeettii Qabeenya Namaa fi Guddina Dhaabbataa",
+description: "የሰው ሀብት፣ የሰራተኛ ብቃት፣ አመራርና ተቋማዊ ለውጥ የሚያስተምር 8 ሞጁል ያለው ኮርስ።",
+descriptionEn: "An eight-module course on human resources, employee competencies, leadership, and organizational change.",
+descriptionOm: "Koorsii moojuloota saddeet qabu waa'ee qabeenya namaa, dandeettii hojjettootaa, hoggansa fi jijjiirama dhaabbataa.",
+passingScore: 70, certificateEnabled: true,
+...(courses.find(course => course.id === "human-resource-competency-institutional-development-v1") || {})
+};
+const showHRCourse = showArchived ? hrCourse.isArchived === true : hrCourse.isArchived !== true;
 
 const fieldStyle = {
 width: "100%", boxSizing: "border-box", padding: "11px",
@@ -763,7 +776,18 @@ Afaan Oromoo {courseTitleOm.trim() ? "✓" : "•"}
 <p>{language === "en" ? "10 lessons · 3 languages · Final knowledge check · 70% pass mark" : language === "om" ? "Moojuloota 10 · Afaanota 3 · Qormaata xumuraa · Qabxii darbuuf 70%" : "10 የትምህርት ክፍሎች · 3 ቋንቋዎች · የመጨረሻ ራስ-ምዘና · የማለፊያ ነጥብ 70%"}</p>
 <button type="button" onClick={() => { setMessage(""); setView("egov-course"); }}>{t.open}</button>
 </article>
-{visibleCourses.length === 0 && !showPlanningCourse && <p>{t.empty}</p>}
+{showHRCourse && <article style={{ ...sectionStyle, border: "2px solid #0f766e" }}>
+<h3>{getCourseTitle(hrCourse, language)}</h3>
+<p>{getCourseDescription(hrCourse, language)}</p>
+<p>{language === "en" ? "8 modules · 3 languages · Secure final exam · 70% pass mark · Completion certificate" : language === "om" ? "Moojuloota 8 · Afaanota 3 · Qormaata nageenya qabu · 70% · Ragaa xumuraa" : "8 የትምህርት ሞጁሎች · 3 ቋንቋዎች · ደህንነቱ የተጠበቀ ፈተና · 70% ማለፊያ · ሰርተፍኬት"}</p>
+<button type="button" onClick={() => { setMessage(""); setView("hr-course"); }}>{t.open}</button>
+{admin && !showArchived && <>
+<button type="button" onClick={() => startEditCourse(hrCourse)}>{t.edit}</button>
+<button type="button" onClick={() => archiveCourse(hrCourse.id)} disabled={saving}>{t.archive}</button>
+</>}
+{admin && showArchived && <button type="button" onClick={() => restoreCourse(hrCourse.id)} disabled={saving}>{t.update}</button>}
+</article>}
+{visibleCourses.length === 0 && !showPlanningCourse && !showHRCourse && <p>{t.empty}</p>}
 {visibleCourses.map(course => (
 <article key={course.id} style={sectionStyle}>
 <h3>{getCourseTitle(course, language)}</h3>
@@ -791,6 +815,18 @@ Afaan Oromoo {courseTitleOm.trim() ? "✓" : "•"}
 <button type="button" onClick={goBack}>{t.back}</button>
 <StrategicPlanning user={user} language={language} isAdmin={admin}
 onManageExam={() => openCourse(planningCourse)}
+/>
+</>
+)}
+
+{view === "hr-course" && (
+<>
+<button type="button" onClick={goBack}>{t.back}</button>
+<HumanResourceDevelopment
+  user={user}
+  language={language}
+  isAdmin={admin}
+  onManageExam={() => openCourse(hrCourse)}
 />
 </>
 )}
