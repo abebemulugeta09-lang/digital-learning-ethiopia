@@ -74,12 +74,14 @@ service cloud.firestore {
       function isCompletionGatedCourse(courseId) {
         return courseId in [
           'strategic-planning-cascading-v1',
-          'e-governance-foundations-v1'
+          'e-governance-foundations-v1',
+          'human-resource-competency-institutional-development-v1'
         ];
       }
 
       function requiredLessonIds(courseId) {
         return courseId == 'strategic-planning-cascading-v1'
+          || courseId == 'human-resource-competency-institutional-development-v1'
           ? ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8']
           : ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10'];
       }
